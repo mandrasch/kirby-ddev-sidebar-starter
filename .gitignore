@@ -34,6 +34,12 @@ Icon
 # NEVER publish these files via Git!
 # -------------SECURITY-------------
 
+# Environment
+# ---------------
+
+/.env
+/.env.local
+
 # Cache Files
 # ---------------
 

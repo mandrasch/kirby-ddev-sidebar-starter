@@ -1,11 +1,23 @@
 <?php
 
-// Vite writes a `.dev` file while the dev server is running.
-// Staticache must not serve or write cached pages in that mode,
-// because the HTML would contain Vite dev-server URLs.
+// Load .env values before Kirby parses the configuration.
+// bnomei/kirby3-dotenv normally loads the file after config.php,
+// so we initialize it manually here to use APP_URL,
+// KIRBY_DEBUG and KIRBY_CACHE directly in the config.
+require_once __DIR__ . '/../plugins/kirby3-dotenv/global.php';
+loadenv([
+    'dir' => dirname(__DIR__, 2),
+    'file' => '.env',
+]);
+
 $viteDev = file_exists(__DIR__ . '/../../.dev');
+$appUrl = env('APP_URL') ?: null;
+$debug = filter_var(env('KIRBY_DEBUG', false), FILTER_VALIDATE_BOOLEAN);
+$kirbyCache = filter_var(env('KIRBY_CACHE', true), FILTER_VALIDATE_BOOLEAN);
 
 return [
+    'debug' => $debug,
+    'url' => $appUrl,
     'panel' => [
         'menu' => [
             'site' => [
@@ -36,7 +48,7 @@ return [
     ],
     'cache' => [
         'pages' => [
-            'active' => $viteDev === false,
+            'active' => $kirbyCache && $viteDev === false,
             'type'   => 'static',
             // The Pages page is a Panel utility and redirects on the frontend
             'ignore' => fn ($page) => $page->intendedTemplate()->name() === 'pages',
