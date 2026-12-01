@@ -1,0 +1,22 @@
+title: Home
+icon: 🏠
+
+# The home page is created through the Pages overview in the Panel.
+# It is published immediately and its slug cannot be changed.
+create:
+  status: listed
+
+options:
+  changeSlug: false
+  changeStatus: false
+  changeTemplate: false
+  delete: false
+
+fields:
+  blocks:
+    extends: fields/blocks
+
+columns:
+  - width: 1/1
+    fields:
+      - blocks

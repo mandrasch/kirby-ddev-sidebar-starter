@@ -1,6 +1,6 @@
 name: kirby-v6-ddev-demo
 type: php
-docroot: ""
+docroot: public
 php_version: "8.4"
 webserver_type: apache-fpm
 xdebug_enabled: false

@@ -11,7 +11,7 @@ fields:
     blueprints: default
     status: published
     sortable: false
-    create: false
+    create: default
 
   files:
     type: filelist

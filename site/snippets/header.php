@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><?= $site->title()->esc() ?> | <?= $page->title()->esc() ?></title>
+  <title><?= $site->title()->or('Site')->esc() ?> | <?= $page->title()->esc() ?></title>
   <?= vite()->js('index.js', ['defer' => true]) ?>
   <?= vite()->css('index.js') ?>
 </head>
@@ -11,10 +11,10 @@
   <header class="border-b border-slate-800">
     <div class="mx-auto flex max-w-4xl items-center justify-between px-6 py-5">
       <a href="<?= $site->url() ?>" class="text-lg font-semibold tracking-tight">
-        <?= $site->title()->esc() ?>
+        <?= $site->title()->or('Site')->esc() ?>
       </a>
       <nav class="flex items-center gap-5 text-sm text-slate-300">
-        <?php foreach ($site->children()->listed() as $item): ?>
+        <?php foreach ($site->children()->listed()->filter(fn ($item) => $item->isHomePage() === false) as $item): ?>
           <a href="<?= $item->url() ?>" class="hover:text-white" <?= $item->isOpen() ? 'aria-current="page"' : '' ?>>
             <?= $item->title()->esc() ?>
           </a>

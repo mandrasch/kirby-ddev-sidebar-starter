@@ -1,0 +1,3 @@
+# Content is managed on the server/local environment, not in Git.
+*
+!.gitignore

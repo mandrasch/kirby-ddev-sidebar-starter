@@ -1,27 +1,26 @@
 title: Site
 
 fields:
-  blog:
-    extends: fields/blog-posts
-    label: Blog
-    parent: kirby.page("blog")
-    status: listed
+  title:
+    type: text
+    label: Site title
 
   pages:
     type: pagelist
     label: Pages
+    parent: site
+    status: all
+    create:
+      - home
+      - default
+      - blog
     blueprints:
       except:
-        - blog
         - blog-post
         - error
-    status: all
-    create: default
 
 columns:
-  - width: 1/2
+  - width: 1/1
     fields:
-      - blog
-  - width: 1/2
-    fields:
+      - title
       - pages

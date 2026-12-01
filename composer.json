@@ -1,44 +1,48 @@
 {
-  "name": "getkirby/plainkit",
-  "description": "Kirby Plainkit",
-  "type": "project",
-  "keywords": [
-    "kirby",
-    "cms",
-    "plainkit"
-  ],
-  "authors": [
-    {
-      "name": "Bastian Allgeier",
-      "email": "bastian@getkirby.com",
-      "homepage": "https://getkirby.com"
-    }
-  ],
-  "homepage": "https://getkirby.com",
-  "support": {
-    "email": "support@getkirby.com",
-    "forum": "https://forum.getkirby.com",
-    "source": "https://github.com/getkirby/plainkit"
-  },
-  "require": {
-    "php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0",
-    "getkirby/cms": "^6.0",
-    "arnoson/kirby-vite": "^6.0",
-    "vlucas/phpdotenv": "^5.8"
-  },
-  "config": {
-    "allow-plugins": {
-      "getkirby/composer-installer": true
-    },
-    "optimize-autoloader": true
-  },
-  "scripts": {
-    "start": [
-      "Composer\\Config::disableProcessTimeout",
-      "@php -S localhost:8000 kirby/router.php"
-    ]
-  },
-  "require-dev": {
-    "getkirby/cli": "^2.1"
-  }
+	"name": "mandrasch/kirby-v6-ddev-demo",
+	"description": "Kirby 6 Composerkit demo with DDEV, Vite, Tailwind CSS and Staticache",
+	"type": "project",
+	"keywords": [
+		"kirby",
+		"cms",
+		"composerkit"
+	],
+	"license": "MIT",
+	"authors": [
+		{
+			"name": "Kirby Team",
+			"email": "mail@getkirby.com",
+			"homepage": "https://getkirby.com"
+		}
+	],
+	"homepage": "https://getkirby.com",
+	"support": {
+		"email": "support@getkirby.com",
+		"forum": "https://forum.getkirby.com",
+		"source": "https://github.com/getkirby/composerkit"
+	},
+	"require": {
+		"php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+		"getkirby/cms": "^6.0.1",
+		"arnoson/kirby-vite": "^6.0",
+		"vlucas/phpdotenv": "^5.8"
+	},
+	"config": {
+		"allow-plugins": {
+			"getkirby/composer-installer": true
+		},
+		"optimize-autoloader": true
+	},
+	"extra": {
+		"kirby-cms-path": false
+	},
+	"scripts": {
+		"start": [
+			"Composer\\Config::disableProcessTimeout",
+			"@php -S localhost:8000 -t public vendor/getkirby/cms/router.php"
+		]
+	},
+	"require-dev": {
+		"getkirby/cli": "^2.1"
+	}
 }

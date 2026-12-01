@@ -34,7 +34,7 @@ return [
         'menu' => [
             'site' => [
                 // Restore the original site dashboard button
-                'current' => fn (string $current): bool =>
+                'current' => fn (string|null $current): bool =>
                     $current === 'site' &&
                     in_array(kirby()->path(), ['', 'site'], true),
             ],
@@ -43,8 +43,11 @@ return [
                 'icon'  => 'book',
                 'label' => 'Blog',
                 'link'  => 'pages/blog',
-                'current' => fn (string $current): bool =>
+                'current' => fn (string|null $current): bool =>
                     str_contains(kirby()->path(), 'pages/blog'),
+                // Hide the entry until the blog page exists
+                'menu' => fn (...$args): bool =>
+                    kirby()->page('blog') !== null,
             ],
             '-',
             'users',

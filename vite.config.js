@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => ({
   base: mode === 'development' ? '/' : '/dist/',
 
   build: {
-    outDir: resolve(process.cwd(), 'dist'),
+    outDir: resolve(process.cwd(), 'public/dist'),
     emptyOutDir: true,
     rollupOptions: {
       input: resolve(process.cwd(), 'src/index.js'),

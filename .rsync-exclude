@@ -15,17 +15,18 @@
 /package.json
 /package-lock.json
 /vite.config.js
+/.dev
+/.vite
 
 # Server-owned content and runtime data — never overwrite
-/content/
-/media/
-/thumbs/
-/site/accounts/
-/site/sessions/
-/site/logs/
-/site/config/.license
-/site/config/env.php
+/data/storage/content/
+/data/storage/accounts/
+/data/storage/.license
+/data/runtime/logs/
+/data/runtime/sessions/
+/public/media/
 
-# site/cache is intentionally NOT excluded.
-# It contains only index.html in the repository, so rsync --delete
-# clears the remote Staticache/cache files during deployment.
+# data/runtime/cache is intentionally NOT excluded.
+# It contains only .gitkeep in the repository, so rsync --delete
+# clears stale Staticache files during deployment. They are
+# regenerated on the next request.

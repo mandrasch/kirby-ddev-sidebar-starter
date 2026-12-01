@@ -3,6 +3,9 @@ icon: book
 
 # The Blog page is the channel that holds all blog posts.
 # Editors can create and delete posts, but the channel itself stays in place.
+create:
+  status: unlisted
+
 options:
   changeSlug: false
   changeStatus: false

@@ -1,7 +1,39 @@
 # Agent guidelines
 
-These rules apply to this Kirby 6 project. They are requirements, not style
-suggestions.
+These rules apply to this Kirby 6 Composerkit project. They are requirements,
+not style suggestions.
+
+## Project layout
+
+- `public/` is the web root (`index.php`, `.htaccess`, `media/`, `dist/`).
+- `data/` contains content, accounts, cache, logs, sessions and the license.
+- `site/` contains blueprints, templates, snippets, config and plugins.
+- `vendor/` contains Composer dependencies, including the CMS in
+  `vendor/getkirby/cms` (`"kirby-cms-path": false`).
+
+There is no root `kirby/` directory. Never add one.
+
+## Content
+
+- Content lives in `data/storage/content/` and MUST NOT be committed to Git.
+- Accounts, runtime files, the license and `public/media/` MUST NOT be
+  committed either.
+- The repository ships no demo content. Home, Blog and pages are created in the
+  Panel.
+- Back up production content separately; Git only versions code.
+
+## Dependencies and updates
+
+- PHP dependencies are managed by Composer. `composer.lock` is the source of
+  truth.
+- `vendor/`, the CMS in `vendor/getkirby/cms`, and Composer-installed plugins in
+  `site/plugins/` are generated. Never edit or commit them.
+- Update with `composer update` (or `composer update getkirby/cms`), review the
+  lock diff and commit `composer.json` / `composer.lock`.
+- Do not use `kirby upgrade`, `kirby plugin:install` or the Panel update button;
+  they bypass Composer.
+- `site/plugins/staticache` is the only manually vendored plugin (Kirby 6 is not
+  supported by its Composer package yet).
 
 ## Blueprints — required
 
@@ -30,16 +62,14 @@ but new and edited blueprints MUST use the v6 format.
 ### 3. No blueprint presets
 
 - `preset: page`, `preset: pages` and `preset: files` no longer exist.
-  MUST write the full blueprint instead.
+  Write the full blueprint instead.
 
 ### 4. Shared fields stay context-free
 
 - A blueprint in `site/blueprints/fields/` MUST NOT hardcode a concrete page
   (`parent: kirby.page("...")`, `query: page("...")`, etc.).
 - Queries that target a specific page MUST be set in the blueprint that uses the
-  field, never in the shared field definition. Example: the blog pagelist is
-  shared without a parent; `site.yml` adds `parent: kirby.page("blog")` because
-  the dashboard deliberately points at the blog channel.
+  field, never in the shared field definition.
 
 ### 5. Layout
 
@@ -71,14 +101,13 @@ but new and edited blueprints MUST use the v6 format.
 
 ### 7. Panel navigation
 
-- Prefer the site dashboard, a custom Panel area/view or a route over a content
-  page for Panel navigation.
-- A content page used as a Panel utility MUST:
-  - use a reserved, non-content slug (e.g. `overview`, not `pages`),
-  - be explicitly `Status: unlisted` and locked with `options` (no slug, status,
-    template, title or delete changes),
-  - be neutralised on the frontend (redirect or 404, via template or route),
-  - be excluded from the pages cache when it can be rendered.
+- The Pages overview is a custom Panel area in `site/plugins/pages-area/`. Do not
+  create a content page just to get a Panel menu entry.
+- The Blog menu entry MUST only appear when a page with the `blog` template
+  exists.
+- If a content page is ever used as a Panel utility, it MUST use a reserved slug,
+  be explicitly `Status: unlisted`, be locked with `options`, be neutralised on
+  the frontend and be excluded from the pages cache.
 
 ## Review checklist
 
@@ -87,3 +116,4 @@ but new and edited blueprints MUST use the v6 format.
 - [ ] shared `fields/` blueprints contain no hardcoded page queries
 - [ ] blueprint ↔ template ↔ snippet coverage verified
 - [ ] Panel `sortBy` equals frontend sort
+- [ ] no content, accounts, runtime, license, media or vendor files committed

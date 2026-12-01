@@ -7,16 +7,8 @@ Icon
 # Temporary files
 # ---------------
 
-/media/*
-!/media/index.html
-
-# Frontend
-# ---------------
-
-/node_modules/
-/dist/
-/.dev
-/site/config/vite.config.php
+/public/media/*
+!/public/media/.gitkeep
 
 # Lock files
 # ---------------
@@ -30,35 +22,49 @@ Icon
 /.vscode
 /.idea
 
-# -------------SECURITY-------------
-# NEVER publish these files via Git!
-# -------------SECURITY-------------
+# Composer-managed dependencies
+# -----------------------------
+
+/vendor
+/site/plugins/kirby-vite/
+
+# Content is managed locally and on the production server.
+# It is intentionally not part of the repository.
+# -----------------------------------------------------
+
+/data/storage/content/*
+!/data/storage/content/.gitignore
+
+# Runtime files
+# -------------
+
+/data/runtime/*
+!/data/runtime/cache/.gitkeep
+!/data/runtime/logs/.gitkeep
+!/data/runtime/sessions/.gitkeep
+
+# Accounts
+# -------------
+
+/data/storage/accounts/*
+!/data/storage/accounts/.gitkeep
+
+# License
+# -------------
+
+/data/storage/.license
 
 # Environment
-# ---------------
+# -------------
 
 /.env
 /.env.local
 
-# Cache Files
-# ---------------
+# Frontend
+# -------------
 
-/site/cache/*
-!/site/cache/index.html
-
-# Accounts
-# ---------------
-
-/site/accounts/*
-!/site/accounts/index.html
-
-# Sessions
-# ---------------
-
-/site/sessions/*
-!/site/sessions/index.html
-
-# License
-# ---------------
-
-/site/config/.license
+/node_modules/
+/public/dist/
+/.dev
+/.vite
+/site/config/vite.config.php
