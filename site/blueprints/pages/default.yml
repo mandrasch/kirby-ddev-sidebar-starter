@@ -3,13 +3,7 @@ icon: 📝
 
 fields:
   blocks:
-    type: blocks
-    label: Content
-    fieldsets:
-      - headline
-      - writer
-      - textarea
-      - image
+    extends: fields/blocks
 
   pages:
     type: pagelist

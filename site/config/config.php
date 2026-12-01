@@ -29,7 +29,7 @@ return [
             'pages' => [
                 'icon'  => 'page',
                 'label' => 'Pages',
-                'link'  => 'pages/pages',
+                'link'  => 'pages/overview',
                 'current' => fn (string $current): bool =>
                     str_starts_with(kirby()->path(), 'pages/') &&
                     str_contains(kirby()->path(), 'pages/blog') === false,
@@ -51,7 +51,7 @@ return [
             'active' => $kirbyCache && $viteDev === false,
             'type'   => 'static',
             // The Pages page is a Panel utility and redirects on the frontend
-            'ignore' => fn ($page) => $page->intendedTemplate()->name() === 'pages',
+            'ignore' => fn ($page) => $page->intendedTemplate()->name() === 'overview',
         ],
     ],
 ];

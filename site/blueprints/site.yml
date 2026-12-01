@@ -2,7 +2,9 @@ title: Site
 
 fields:
   blog:
-    extends: fields/blog
+    extends: fields/blog-posts
+    label: Blog
+    parent: kirby.page("blog")
     status: listed
 
   pages:
@@ -12,7 +14,7 @@ fields:
       except:
         - blog
         - blog-post
-        - pages
+        - overview
         - error
     status: all
     create: default

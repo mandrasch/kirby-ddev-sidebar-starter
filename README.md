@@ -14,6 +14,10 @@ It demonstrates:
 
 🚧 This is work in progress 🚧
 
+## TODO
+
+- [ ] Let reviewers check for best practice
+
 ### Try Kirby for free
 
 You can try Kirby on your local machine or on a test server as long as you need to make sure it is the right tool for your next project. … and when you’re convinced, [buy your license](https://getkirby.com/buy).

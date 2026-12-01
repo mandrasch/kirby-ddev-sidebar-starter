@@ -20,5 +20,5 @@ fields:
       except:
         - blog
         - blog-post
-        - pages
+        - overview
         - error

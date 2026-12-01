@@ -1,6 +1,5 @@
 type: pagelist
-label: Blog
-parent: kirby.page("blog")
+label: Blog posts
 blueprints: blog-post
 status: all
 create: blog-post

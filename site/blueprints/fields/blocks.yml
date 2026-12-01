@@ -1,0 +1,9 @@
+# Shared blocks field for pages and blog posts.
+# Define it once here, reference it by name in the blueprints that use it.
+type: blocks
+label: Content
+fieldsets:
+  - headline
+  - writer
+  - textarea
+  - image

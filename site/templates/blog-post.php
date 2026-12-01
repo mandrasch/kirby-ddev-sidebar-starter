@@ -9,6 +9,18 @@
     </time>
   <?php endif ?>
 
+  <?php if ($author = $page->author()->toUser()): ?>
+    <p class="mt-1 text-sm text-slate-500">By <?= $author->name()->esc() ?></p>
+  <?php endif ?>
+
+  <?php if ($page->tags()->isNotEmpty()): ?>
+    <ul class="mt-4 flex flex-wrap gap-2 text-sm text-slate-400">
+      <?php foreach ($page->tags()->split(',') as $tag): ?>
+        <li>#<?= esc($tag) ?></li>
+      <?php endforeach ?>
+    </ul>
+  <?php endif ?>
+
   <div class="mt-8">
     <?= $page->blocks()->toBlocks() ?>
   </div>

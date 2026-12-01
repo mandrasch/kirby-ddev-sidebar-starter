@@ -5,19 +5,19 @@ icon: 📝
 num: date
 
 status:
-  draft: true
-  unlisted: true
-  listed: true
+  draft:
+    label: Draft
+    text: The post is still a draft and only visible in the Panel.
+  unlisted:
+    label: In Review
+    text: The post is online and reachable by its URL, but not listed in the blog.
+  listed:
+    label: Published
+    text: The post is published and listed in the blog.
 
 fields:
   blocks:
-    type: blocks
-    label: Content
-    fieldsets:
-      - headline
-      - writer
-      - textarea
-      - image
+    extends: fields/blocks
 
   date:
     type: date

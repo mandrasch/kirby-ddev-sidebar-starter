@@ -5,7 +5,7 @@
 
   <?php if ($page->children()->listed()->isNotEmpty()): ?>
     <ul class="mt-10 divide-y divide-slate-800">
-      <?php foreach ($page->children()->listed() as $post): ?>
+      <?php foreach ($page->children()->listed()->sortBy('date', 'desc') as $post): ?>
         <li class="py-5">
           <a href="<?= $post->url() ?>" class="text-xl font-semibold hover:text-white">
             <?= $post->title()->esc() ?>

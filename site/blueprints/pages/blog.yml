@@ -12,17 +12,17 @@ options:
 
 fields:
   drafts:
-    extends: fields/blog
+    extends: fields/blog-posts
     label: Drafts
     status: draft
 
   unlisted:
-    extends: fields/blog
+    extends: fields/blog-posts
     label: In Review
     status: unlisted
 
   listed:
-    extends: fields/blog
+    extends: fields/blog-posts
     label: Published
     status: listed
 
