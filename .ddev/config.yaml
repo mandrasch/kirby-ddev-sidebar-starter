@@ -2,7 +2,7 @@ name: kirby6-plainkit-cache-experiment
 type: php
 docroot: ""
 php_version: "8.4"
-webserver_type: nginx-fpm
+webserver_type: apache-fpm
 xdebug_enabled: false
 additional_hostnames: []
 additional_fqdns: []
