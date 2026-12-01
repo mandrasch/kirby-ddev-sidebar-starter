@@ -1,5 +1,24 @@
 title: Site
 
 fields:
+  notes:
+    extends: fields/notes
+    status: listed
+
   pages:
     type: pagelist
+    label: Pages
+    blueprints:
+      except:
+        - notes
+    status: published
+    sortable: false
+    create: false
+
+columns:
+  - width: 1/2
+    fields:
+      - notes
+  - width: 1/2
+    fields:
+      - pages

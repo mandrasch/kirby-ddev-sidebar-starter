@@ -1,0 +1,6 @@
+name: Textarea
+icon: text
+fields:
+  text:
+    type: textarea
+    label: Text

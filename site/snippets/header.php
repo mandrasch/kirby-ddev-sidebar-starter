@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><?= $site->title()->esc() ?> | <?= $page->title()->esc() ?></title>
+  <?= vite()->js('index.js', ['defer' => true]) ?>
+  <?= vite()->css('index.js') ?>
+</head>
+<body class="min-h-full bg-slate-950 text-slate-100 antialiased">
+  <header class="border-b border-slate-800">
+    <div class="mx-auto flex max-w-4xl items-center justify-between px-6 py-5">
+      <a href="<?= $site->url() ?>" class="text-lg font-semibold tracking-tight">
+        <?= $site->title()->esc() ?>
+      </a>
+      <nav class="flex items-center gap-5 text-sm text-slate-300">
+        <?php foreach ($site->children()->listed() as $item): ?>
+          <a href="<?= $item->url() ?>" class="hover:text-white" <?= $item->isOpen() ? 'aria-current="page"' : '' ?>>
+            <?= $item->title()->esc() ?>
+          </a>
+        <?php endforeach ?>
+        <?php if ($notes = page('notes')): ?>
+          <a href="<?= $notes->url() ?>" class="hover:text-white" <?= $notes->isOpen() ? 'aria-current="page"' : '' ?>>
+            <?= $notes->title()->esc() ?>
+          </a>
+        <?php endif ?>
+      </nav>
+    </div>
+  </header>
+  <main class="mx-auto max-w-4xl px-6 py-12">

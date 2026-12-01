@@ -10,6 +10,14 @@ Icon
 /media/*
 !/media/index.html
 
+# Frontend
+# ---------------
+
+/node_modules/
+/dist/
+/.dev
+/site/config/vite.config.php
+
 # Lock files
 # ---------------
 

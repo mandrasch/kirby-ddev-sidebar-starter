@@ -24,9 +24,12 @@ RewriteEngine on
 
 # Kirby Staticache: serve statically cached pages directly.
 # Cache files are stored in site/cache/<host>/pages/<page-uri>/index.html.
+# Skip the static cache while the Vite dev server is running (.dev exists).
+RewriteCond %{DOCUMENT_ROOT}/.dev !-f
 RewriteCond %{DOCUMENT_ROOT}/site/cache/%{SERVER_NAME}/pages/%{REQUEST_URI}/index.html -f
 RewriteRule ^(.*) %{DOCUMENT_ROOT}/site/cache/%{SERVER_NAME}/pages/%{REQUEST_URI}/index.html [END]
 
+RewriteCond %{DOCUMENT_ROOT}/.dev !-f
 RewriteCond %{DOCUMENT_ROOT}/site/cache/%{SERVER_NAME}/pages/%{REQUEST_URI} -f
 RewriteRule ^(.*) %{DOCUMENT_ROOT}/site/cache/%{SERVER_NAME}/pages/%{REQUEST_URI} [END]
 

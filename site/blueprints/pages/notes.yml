@@ -1,0 +1,36 @@
+title: Notes
+icon: 📖
+
+# The Notes page is the channel that holds all note entries.
+# Editors can create and delete notes, but the channel itself stays in place.
+options:
+  changeSlug: false
+  changeStatus: false
+  changeTemplate: false
+  changeTitle: false
+  delete: false
+
+fields:
+  drafts:
+    extends: fields/notes
+    label: Drafts
+    status: draft
+
+  unlisted:
+    extends: fields/notes
+    label: In Review
+    status: unlisted
+
+  listed:
+    extends: fields/notes
+    label: Published
+    status: listed
+
+columns:
+  - width: 1/3
+    fields:
+      - drafts
+      - unlisted
+  - width: 2/3
+    fields:
+      - listed

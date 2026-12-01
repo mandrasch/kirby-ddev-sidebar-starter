@@ -1,0 +1,8 @@
+type: pagelist
+label: Notes
+parent: kirby.page("notes")
+blueprints: note
+status: all
+create: note
+sortBy: date desc
+empty: No notes yet

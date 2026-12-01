@@ -1,1 +1,10 @@
-<h1><?= $page->title() ?></h1>
+<?php snippet('header') ?>
+
+<article>
+  <h1 class="text-4xl font-bold tracking-tight"><?= $page->title()->esc() ?></h1>
+  <div class="mt-8">
+    <?= $page->blocks()->toBlocks() ?>
+  </div>
+</article>
+
+<?php snippet('footer') ?>

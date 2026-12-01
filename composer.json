@@ -22,7 +22,8 @@
   },
   "require": {
     "php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0",
-    "getkirby/cms": "^6.0"
+    "getkirby/cms": "^6.0",
+    "arnoson/kirby-vite": "^6.0"
   },
   "config": {
     "allow-plugins": {
@@ -35,5 +36,8 @@
       "Composer\\Config::disableProcessTimeout",
       "@php -S localhost:8000 kirby/router.php"
     ]
+  },
+  "require-dev": {
+    "getkirby/cli": "^2.1"
   }
 }

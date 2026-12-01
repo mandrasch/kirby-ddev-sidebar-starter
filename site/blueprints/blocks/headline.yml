@@ -1,0 +1,7 @@
+name: Headline
+icon: text
+label: "{{ text }}"
+fields:
+  text:
+    type: text
+    label: Headline

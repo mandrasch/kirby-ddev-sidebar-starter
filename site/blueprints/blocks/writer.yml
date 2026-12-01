@@ -1,0 +1,7 @@
+name: Writer
+icon: pen
+fields:
+  text:
+    type: writer
+    label: Text
+    inline: false

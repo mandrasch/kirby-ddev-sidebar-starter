@@ -1,16 +1,20 @@
 title: Default Page
+icon: 📝
 
 fields:
-  text:
-    type: textarea
-    size: huge
+  blocks:
+    type: blocks
+    label: Content
+    fieldsets:
+      - headline
+      - writer
+      - textarea
+      - image
 
-  # Fixed pages section: no sorting, no new pages, published pages only
   pages:
     type: pagelist
     label: Pages
     blueprints: default
-    layout: list
     status: published
     sortable: false
     create: false
@@ -18,35 +22,13 @@ fields:
   files:
     type: filelist
 
-  blocks:
-    type: blocks
-    label: Content
-    fieldsets:
-      - type: content
-        name: Content
-        icon: text
-        preview: fields
-        wysiwyg: true
-        fields:
-          headline:
-            type: text
-            label: Headline
-          text:
-            type: textarea
-            label: Textarea
-          write:
-            type: writer
-            label: Writer
-          headlineEnd:
-            type: text
-            label: Headline
-
 columns:
-  - width: 2/3
+  main:
+    width: 2/3
     fields:
-      - text
       - blocks
-  - width: 1/3
+  sidebar:
+    width: 1/3
     fields:
       - pages
       - files
