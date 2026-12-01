@@ -130,6 +130,7 @@ This writes the manifest and hashed assets to `public/dist/`. The Vite/Kirby hel
 
 - **Pages** is a project-specific custom Panel area/view in `site/plugins/pages-area/`. It lists top-level pages and opens the core page creation dialog.
 - **Blog** is a custom Panel menu entry pointing at the `/blog` channel. It only appears once a page with the `blog` template exists.
+- Only one blog page can be created. A `page.create:before` hook blocks additional pages with the `blog` template.
 - Kirby has no built-in `/panel/pages` overview; see the TODO at the top for general solutions.
 
 ## Staticache

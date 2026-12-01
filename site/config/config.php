@@ -30,6 +30,28 @@ $kirbyCache = filter_var(env('KIRBY_CACHE', true), FILTER_VALIDATE_BOOLEAN);
 return [
     'debug' => $debug,
     'url' => $appUrl,
+    'hooks' => [
+        // Allow the first blog page, but block any additional one
+        'page.create:before' => function ($page, array $input) {
+            if ($page->intendedTemplate()->name() !== 'blog') {
+                return;
+            }
+
+            $existing = $page->site()
+                ->index(true)
+                ->filter(
+                    fn ($existingPage) =>
+                        $existingPage->is($page) === false &&
+                        $existingPage->intendedTemplate()->name() === 'blog'
+                );
+
+            if ($existing->isNotEmpty() === true) {
+                throw new \Kirby\Exception\Exception(
+                    message: 'Only one blog page is allowed.'
+                );
+            }
+        },
+    ],
     'panel' => [
         'menu' => [
             'site' => [
