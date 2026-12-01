@@ -38,6 +38,8 @@ return [
         'pages' => [
             'active' => $viteDev === false,
             'type'   => 'static',
+            // The Pages page is a Panel utility and redirects on the frontend
+            'ignore' => fn ($page) => $page->intendedTemplate()->name() === 'pages',
         ],
     ],
 ];
