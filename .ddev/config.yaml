@@ -10,6 +10,9 @@ database:
     type: mariadb
     version: "11.8"
 omit_containers: [db]
+upload_dirs:
+    - data/storage/content
+    - public/media
 use_dns_when_possible: true
 composer_version: "2"
 web_environment: []
