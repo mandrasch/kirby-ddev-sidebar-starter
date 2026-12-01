@@ -9,7 +9,10 @@ return [
     'panel' => [
         'menu' => [
             'site' => [
-                // Keep the site entry inactive while viewing the Notes channel
+                // The site dashboard is the pages overview in this project
+                'icon'  => 'page',
+                'label' => 'Pages',
+                // Keep the Pages entry inactive while viewing the Notes channel
                 'current' => fn (string $current): bool =>
                     $current === 'site' &&
                     str_contains(kirby()->path(), 'pages/notes') === false,

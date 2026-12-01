@@ -61,7 +61,7 @@ This writes the manifest and hashed assets to `dist/`. The Vite/Kirby helper gen
 - `content/notes/notes.txt` creates the `/notes` page.
 - The Notes page is fixed for editors (`changeSlug: false`, `changeStatus: false`, `changeTemplate: false`, `changeTitle: false`, `delete: false`).
 - Note entries are normal child pages and can be created and deleted by editors.
-- The Panel sidebar gets a direct **Notes** menu item via the `panel.menu` option in `site/config/config.php`.
+- The Panel sidebar gets **Pages** and **Notes** menu items via the `panel.menu` option in `site/config/config.php`. The Pages entry opens the site dashboard, which contains the page lists.
 - `content/notes/1_welcome/welcome.txt` is a sample note; delete it if you don’t need it.
 
 ### Content blocks
