@@ -20,14 +20,14 @@ return [
                 'link'  => 'pages/pages',
                 'current' => fn (string $current): bool =>
                     str_starts_with(kirby()->path(), 'pages/') &&
-                    str_contains(kirby()->path(), 'pages/notes') === false,
+                    str_contains(kirby()->path(), 'pages/blog') === false,
             ],
-            'notes' => [
+            'blog' => [
                 'icon'  => 'book',
-                'label' => 'Notes',
-                'link'  => 'pages/notes',
+                'label' => 'Blog',
+                'link'  => 'pages/blog',
                 'current' => fn (string $current): bool =>
-                    str_contains(kirby()->path(), 'pages/notes'),
+                    str_contains(kirby()->path(), 'pages/blog'),
             ],
             '-',
             'users',

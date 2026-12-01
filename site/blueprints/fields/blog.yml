@@ -1,0 +1,8 @@
+type: pagelist
+label: Blog
+parent: kirby.page("blog")
+blueprints: blog-post
+status: all
+create: blog-post
+sortBy: date desc
+empty: No blog posts yet

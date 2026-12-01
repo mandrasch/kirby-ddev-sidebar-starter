@@ -1,22 +1,28 @@
-<img src="http://getkirby.com/assets/images/github/plainkit.jpg" width="300">
+# Kirby 6 DDEV Demo
 
-**Kirby: the CMS that adapts to any project, loved by developers and editors alike.**
-The Plainkit is a minimal Kirby setup with the basics you need to start a project from scratch. It is the ideal choice if you are already familiar with Kirby and want to start step-by-step.
+A small Kirby 6 project based on the official Plainkit. It adds example content, a Blog channel, a blocks-based page builder, Staticache, Vite + Tailwind CSS and DDEV-specific configuration.
 
-You can learn more about Kirby at [getkirby.com](https://getkirby.com).
+It demonstrates:
 
-### Try Kirby for free
+- Kirby 6 blueprints with root-level fields and field-based layouts
+- A Blog channel with pagelists for drafts, review and published posts
+- Inline blocks for headlines, writer, textarea and images
+- Staticache with Apache `.htaccess`
+- Vite 8 + Tailwind CSS 4 running through DDEV
+- Custom Panel menu entries for Pages and Blog
 
-You can try Kirby and the Plainkit on your local machine or on a test server as long as you need to make sure it is the right tool for your next project. … and when you’re convinced, [buy your license](https://getkirby.com/buy).
+## Quick start
 
-### Get going
+```bash
+ddev start
+ddev npm install
+ddev npm run build
+```
 
-Read our guide on [how to get started with Kirby](https://getkirby.com/docs/guide/quickstart).
+Open:
 
-You can [download the latest version](https://github.com/getkirby/plainkit/archive/main.zip) of the Plainkit.
-If you are familiar with Git, you can clone Kirby's Plainkit repository from Github.
-
-    git clone https://github.com/getkirby/plainkit.git
+- Site: `https://kirby-v6-ddev-demo.ddev.site`
+- Panel: `https://kirby-v6-ddev-demo.ddev.site/panel`
 
 ## Frontend: Vite + Tailwind CSS
 
@@ -33,8 +39,8 @@ ddev npm install
 ddev npm run dev
 ```
 
-- Kirby site: `https://kirby6-plainkit-cache-experiment.ddev.site`
-- Vite dev server: `https://kirby6-plainkit-cache-experiment.ddev.site:5173`
+- Kirby site: `https://kirby-v6-ddev-demo.ddev.site`
+- Vite dev server: `https://kirby-v6-ddev-demo.ddev.site:5173`
 
 While Vite is running, it creates a `.dev` file. Staticache is automatically disabled in that mode, so cached HTML never contains Vite dev-server URLs.
 
@@ -51,29 +57,29 @@ This writes the manifest and hashed assets to `dist/`. The Vite/Kirby helper gen
 <?= vite()->css('index.js') ?>
 ```
 
-### Pages and Notes in the Panel
+## Pages and Blog in the Panel
 
-The Panel sidebar contains **Site**, **Pages** and **Notes**:
+The Panel sidebar contains **Site**, **Pages** and **Blog**:
 
 - **Site** is the original site dashboard.
 - **Pages** opens `/panel/pages/pages`, a fixed utility page with a pages-only pagelist and the page **Add** button.
-- **Notes** opens `/panel/pages/notes`, the Notes channel.
+- **Blog** opens `/panel/pages/blog`, the Blog channel.
 
 The Pages utility page is unlisted and non-deletable. Its frontend URL `/pages` redirects to the home page. Add buttons are restored on the Pages pagelists.
 
-`/notes` is a Kirby page that works like a channel/section:
+`/blog` is a Kirby page that works like a channel/section:
 
-- `site/blueprints/pages/notes.yml` defines the channel and its three pagelists: drafts, in review and published.
-- `site/blueprints/pages/note.yml` defines the note entries with the shared blocks field.
-- `site/blueprints/fields/notes.yml` is the reusable pagelist used on the Notes page and on the dashboard.
-- `content/notes/notes.txt` creates the `/notes` page.
-- The Notes page is fixed for editors (`changeSlug: false`, `changeStatus: false`, `changeTemplate: false`, `changeTitle: false`, `delete: false`).
-- Note entries are normal child pages and can be created and deleted by editors.
-- `content/notes/1_welcome/note.txt` is a sample note; delete it if you don’t need it.
+- `site/blueprints/pages/blog.yml` defines the channel and its three pagelists: drafts, in review and published.
+- `site/blueprints/pages/blog-post.yml` defines the blog posts with the shared blocks field.
+- `site/blueprints/fields/blog.yml` is the reusable pagelist used on the Blog page and on the dashboard.
+- `content/blog/blog.txt` creates the `/blog` page.
+- The Blog page is fixed for editors (`changeSlug: false`, `changeStatus: false`, `changeTemplate: false`, `changeTitle: false`, `delete: false`).
+- Blog posts are normal child pages and can be created and deleted by editors.
+- `content/blog/1_welcome/blog-post.txt` is a sample post; delete it if you don’t need it.
 
-### Content blocks
+## Content blocks
 
-Pages and notes share a blocks field with four block types:
+Pages and blog posts share a blocks field with four block types:
 
 - Headline — supports H2, H3, H4 and H5
 - Writer
@@ -116,7 +122,7 @@ Staticache caches the rendered HTML, including the hashed Vite asset URLs. Alway
 
    ```bash
    ddev exec bash -c \
-     'KIRBY_HOST=kirby6-plainkit-cache-experiment.ddev.site vendor/bin/kirby clear:cache pages'
+     'KIRBY_HOST=kirby-v6-ddev-demo.ddev.site vendor/bin/kirby clear:cache pages'
    ```
 
    As a fallback without the Kirby CLI:
@@ -129,24 +135,24 @@ Staticache caches the rendered HTML, including the hashed Vite asset URLs. Alway
 
    ```bash
    curl -sk -o /dev/null -w 'first request: %{time_total}s\n' \
-     https://kirby6-plainkit-cache-experiment.ddev.site/
+     https://kirby-v6-ddev-demo.ddev.site/
    ```
 
 6. Request it again (cache hit – Apache serves the static file):
 
    ```bash
    curl -sk -o /dev/null -w 'second request: %{time_total}s\n' \
-     https://kirby6-plainkit-cache-experiment.ddev.site/
+     https://kirby-v6-ddev-demo.ddev.site/
    ```
 
 7. Verify that the response came from Staticache:
 
    ```bash
-   curl -sk https://kirby6-plainkit-cache-experiment.ddev.site/ | tail -n 1
+   curl -sk https://kirby-v6-ddev-demo.ddev.site/ | tail -n 1
    # <!-- static 2026-12-01T10:54:04+01:00 -->
 
    find site/cache -path '*/pages/*' -type f
-   # site/cache/kirby6-plainkit-cache-experiment.ddev.site/pages/index.html
+   # site/cache/kirby-v6-ddev-demo.ddev.site/pages/index.html
    ```
 
    The `<!-- static … -->` comment is appended to cached HTML files by the plugin.
@@ -155,7 +161,7 @@ Staticache caches the rendered HTML, including the hashed Vite asset URLs. Alway
 
    ```bash
    ddev exec bash -c \
-     'KIRBY_HOST=kirby6-plainkit-cache-experiment.ddev.site vendor/bin/kirby clear:cache pages'
+     'KIRBY_HOST=kirby-v6-ddev-demo.ddev.site vendor/bin/kirby clear:cache pages'
    ```
 
    Saving content in the Panel flushes the pages cache automatically. The cache folder is ignored by Git.
@@ -168,19 +174,29 @@ Staticache caches the rendered HTML, including the hashed Vite asset URLs. Alway
 
 Staticache serves cached HTML before Kirby runs. Logged-in users can therefore receive cached pages as well, and any response that differs per visitor or request should be excluded with the plugin's `cache.pages.ignore` option. Also note that this is a page cache only: Panel requests and asset files are not cached by these rules.
 
-## What's Kirby?
+## How was this created
 
--   **[getkirby.com](https://getkirby.com)** – Get to know the CMS.
--   **[Try it](https://getkirby.com/try)** – Take a test ride with our online demo. Or download one of our kits to get started.
--   **[Documentation](https://getkirby.com/docs/guide)** – Read the official guide, reference and cookbook recipes.
--   **[Issues](https://github.com/getkirby/kirby/issues)** – Report bugs and other problems.
--   **[Feedback](https://feedback.getkirby.com)** – You have an idea for Kirby? Share it.
--   **[Forum](https://forum.getkirby.com)** – Whenever you get stuck, don't hesitate to reach out for questions and support.
--   **[Discord](https://chat.getkirby.com)** – Hang out and meet the community.
--   **[Mastodon](https://mastodon.social/@getkirby)** – Spread the word.
--   **[Bluesky](https://bsky.app/profile/getkirby.com)** – Spread the word.
+Installed via Plainkit:
 
----
+```bash
+mkdir kirby-v6-ddev-demo && cd kirby-v6-ddev-demo && ddev config --php-version=8.4 --omit-containers=db && ddev composer create-project getkirby/plainkit . && ddev launch /panel
+```
 
-© 2009 Bastian Allgeier
+Adjusted the Vite config for DDEV usage and installed plugins like Staticache.
+
+## How would this be deployed
+
+In a real project, the `content/` folder would not be tracked in Git. It is tracked in this demo repository only so the example pages and blog posts work immediately after cloning.
+
+For deployment, build the frontend assets (`ddev npm run build` or `npm run build` in CI), deploy the `dist/` folder, run `composer install --no-dev`, and configure Staticache / `.htaccess` (or the equivalent nginx rules) on the target server. Content would be managed separately, e.g. with backups, rsync or a content sync workflow.
+
+## License
+
+© Bastian Allgeier
 [getkirby.com](https://getkirby.com) · [License agreement](https://getkirby.com/license)
+
+For production pages, a Kirby license is required.
+
+### Try Kirby for free
+
+You can try Kirby and the Plainkit on your local machine or on a test server as long as you need to make sure it is the right tool for your next project. … and when you’re convinced, [buy your license](https://getkirby.com/buy).

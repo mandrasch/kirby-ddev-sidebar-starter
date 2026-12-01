@@ -1,8 +1,8 @@
 title: Site
 
 fields:
-  notes:
-    extends: fields/notes
+  blog:
+    extends: fields/blog
     status: listed
 
   pages:
@@ -10,8 +10,8 @@ fields:
     label: Pages
     blueprints:
       except:
-        - notes
-        - note
+        - blog
+        - blog-post
         - pages
         - error
     status: all
@@ -20,7 +20,7 @@ fields:
 columns:
   - width: 1/2
     fields:
-      - notes
+      - blog
   - width: 1/2
     fields:
       - pages

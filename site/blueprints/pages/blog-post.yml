@@ -1,7 +1,7 @@
-title: Note
+title: Blog Post
 icon: 📝
 
-# Sort notes by their date when they are published
+# Sort posts by their date when they are published
 num: date
 
 status:

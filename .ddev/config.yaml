@@ -1,4 +1,4 @@
-name: kirby6-plainkit-cache-experiment
+name: kirby-v6-ddev-demo
 type: php
 docroot: ""
 php_version: "8.4"

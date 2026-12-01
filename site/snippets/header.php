@@ -19,9 +19,9 @@
             <?= $item->title()->esc() ?>
           </a>
         <?php endforeach ?>
-        <?php if ($notes = page('notes')): ?>
-          <a href="<?= $notes->url() ?>" class="hover:text-white" <?= $notes->isOpen() ? 'aria-current="page"' : '' ?>>
-            <?= $notes->title()->esc() ?>
+        <?php if ($blog = page('blog')): ?>
+          <a href="<?= $blog->url() ?>" class="hover:text-white" <?= $blog->isOpen() ? 'aria-current="page"' : '' ?>>
+            <?= $blog->title()->esc() ?>
           </a>
         <?php endif ?>
       </nav>

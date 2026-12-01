@@ -18,7 +18,7 @@ fields:
     create: default
     blueprints:
       except:
-        - notes
-        - note
+        - blog
+        - blog-post
         - pages
         - error

@@ -1,8 +1,8 @@
-title: Notes
-icon: 📖
+title: Blog
+icon: book
 
-# The Notes page is the channel that holds all note entries.
-# Editors can create and delete notes, but the channel itself stays in place.
+# The Blog page is the channel that holds all blog posts.
+# Editors can create and delete posts, but the channel itself stays in place.
 options:
   changeSlug: false
   changeStatus: false
@@ -12,17 +12,17 @@ options:
 
 fields:
   drafts:
-    extends: fields/notes
+    extends: fields/blog
     label: Drafts
     status: draft
 
   unlisted:
-    extends: fields/notes
+    extends: fields/blog
     label: In Review
     status: unlisted
 
   listed:
-    extends: fields/notes
+    extends: fields/blog
     label: Published
     status: listed
 
