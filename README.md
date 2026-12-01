@@ -8,7 +8,7 @@ It demonstrates:
 - A Blog channel with pagelists for drafts, review and published posts
 - Inline blocks for headlines, writer, textarea and images
 - Staticache with Apache `.htaccess`
-- Environment-based configuration via `.env` (DotEnv)
+- Environment-based configuration via `.env` (phpdotenv)
 - Vite 8 + Tailwind CSS 4 running through DDEV
 - Custom Panel menu entries for Pages and Blog
 
@@ -17,6 +17,7 @@ It demonstrates:
 ## TODO
 
 - [ ] Let reviewers check for best practice
+- [ ] Find a general solution for a Pages overview in the Panel. Kirby has no built-in `/panel/pages` list. This demo uses a project-specific custom Panel area/view in `site/plugins/pages-area/`. Alternatives: [Kirby Explorer](https://plugins.getkirby.com/kirbydesk/kirby-explorer) and [Blueprint Areas](https://plugins.getkirby.com/grommasdietz/blueprint-areas).
 
 ### Try Kirby for free
 
@@ -38,7 +39,7 @@ Open:
 
 ## Environment variables
 
-The project uses [bnomei/kirby3-dotenv](https://github.com/bnomei/kirby3-dotenv) to load a root `.env` file. Copy the example file once:
+The project uses [vlucas/phpdotenv](https://github.com/vlucas/phpdotenv) directly to load `.env` and `.env.local` in `site/config/config.php`. The setup is based on the [Kirby Baukasten configuration](https://github.com/tobimori/kirby-baukasten/blob/main/site/config/config.php). Copy the example file once:
 
 ```bash
 cp .env.example .env
@@ -46,7 +47,7 @@ cp .env.example .env
 
 `.env` is ignored by Git. It is loaded manually in `site/config/config.php` before Kirby parses the configuration. The tracked `.env.example` already contains the DDEV URL and the default debug/cache flags.
 
-The DotEnv plugin can overwrite existing environment variables. In production, either do not deploy `.env` and set the variables on the server, or make sure the `.env` file contains the production values.
+The loader uses phpdotenv's immutable mode, so environment variables already set by the server take precedence. In production, either do not deploy `.env` and set the variables on the server, or make sure the `.env` file contains the production values.
 
 | Variable | Purpose |
 | --- | --- |
@@ -90,6 +91,12 @@ This writes the manifest and hashed assets to `dist/`. The Vite/Kirby helper gen
 <?= vite()->css('index.js') ?>
 ```
 
+## Panel navigation
+
+- **Pages** is a project-specific custom Panel area/view in `site/plugins/pages-area/`. It lists top-level pages and opens the core page creation dialog.
+- **Blog** is a custom Panel menu entry pointing at the `/blog` channel.
+- Kirby has no built-in `/panel/pages` overview; see the TODO at the top for general solutions.
+
 ## Staticache cache experiment
 
 This demo is set up to experiment with [Staticache](https://plugins.getkirby.com/getkirby/staticache). Staticache renders pages once and stores the result as a static HTML file. The web server can then serve that file directly without booting Kirby.
@@ -98,7 +105,7 @@ This demo is set up to experiment with [Staticache](https://plugins.getkirby.com
 
 - `site/plugins/staticache` – the plugin. Version 2.1.0 is installed manually because its Composer package still declares Kirby 3–5 support, although the plugin itself works with Kirby 6.
 - `site/config/config.php` – enables the pages cache with the `static` driver when `KIRBY_CACHE=true`, except while Vite’s `.dev` file exists.
-- `site/plugins/kirby3-dotenv` – loads `.env` and provides the `env()` helper.
+- `vlucas/phpdotenv` + `site/config/config.php` – loads `.env` and `.env.local` and defines the `env()` helper.
 - `.env` / `.env.example` – `APP_URL`, `KIRBY_DEBUG` and `KIRBY_CACHE`. `.env` is ignored by Git.
 - `.htaccess` – serves matching files from `site/cache/<host>/pages/` before Kirby handles the request, but skips the static cache while `.dev` exists.
 - `.ddev/config.yaml` – DDEV uses Apache, so the `.htaccess` integration is active locally.
@@ -186,15 +193,37 @@ Installed via Plainkit:
 mkdir kirby-v6-ddev-demo && cd kirby-v6-ddev-demo && ddev config --php-version=8.4 --omit-containers=db && ddev composer create-project getkirby/plainkit . && ddev launch /panel
 ```
 
-Adjusted the Vite config for DDEV usage and installed plugins like Staticache, Kirby DotEnv and Kirby Vite.
+Adjusted the Vite config for DDEV usage, installed plugins like Staticache and Kirby Vite, and added DotEnv support with phpdotenv.
 
 ## How would this be deployed
 
 In a real project, the `content/` folder would not be tracked in Git. It is tracked in this demo repository only so the example pages and blog posts work immediately after cloning.
 
-For deployment, build the frontend assets (`ddev npm run build` or `npm run build` in CI), deploy the `dist/` folder, run `composer install --no-dev`, and configure Staticache / `.htaccess` (or the equivalent nginx rules) on the target server. Set `APP_URL`, `KIRBY_DEBUG=false` and `KIRBY_CACHE=true` as real environment variables, or deploy a `.env` file that stays out of Git.
+The GitHub Actions workflow in `.github/workflows/deploy.yml` deploys on every push to `main` and via manual dispatch. It:
 
-Content would be managed separately, e.g. with backups, rsync or a content sync workflow.
+- installs production Composer dependencies
+- builds the Vite assets with Node 24
+- rsyncs the app with `--delete` using `.rsync-exclude`
+
+Required repository secrets:
+
+- `RSYNC_HOST`
+- `RSYNC_USER`
+- `RSYNC_SSH_KEY`
+- `RSYNC_PATH` — remote document root, ending with `/`
+- `RSYNC_PORT` — optional, defaults to `22`
+
+The exclude file protects server-owned data:
+
+- `content/` and `media/`
+- `site/accounts/` and `site/sessions/`
+- `.env`, `site/config/.license` and `site/config/env.php`
+
+`site/cache` is intentionally included so rsync `--delete` removes stale Staticache files during deployment.
+
+For the first deployment, create the remote `.env` (`APP_URL`, `KIRBY_DEBUG=false`, `KIRBY_CACHE=true`), the Kirby license, the initial accounts and the editorial content. `media/` is generated by Kirby.
+
+Content is managed separately, e.g. with backups, rsync or a content sync workflow. Configure Staticache / `.htaccess` (or equivalent nginx rules) on the target server.
 
 ## Other demo / starterkits
 

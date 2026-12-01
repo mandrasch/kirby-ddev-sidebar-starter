@@ -11,10 +11,9 @@ class ComposerStaticInitf1dd4cfac12bdd5c24efd72d7983bf82
         'a4a119a56e50fbb293281d9a48007e0e' => __DIR__ . '/..' . '/symfony/polyfill-php80/bootstrap.php',
         '5897ea0ac4cccf14d323035e65887801' => __DIR__ . '/..' . '/symfony/polyfill-php82/bootstrap.php',
         '320cde22f66dd4f5d3fd621d3e88b98f' => __DIR__ . '/..' . '/symfony/polyfill-ctype/bootstrap.php',
-        '0e6d7bf4a5811bfa5cf40c5ccd6fae6a' => __DIR__ . '/..' . '/symfony/polyfill-mbstring/bootstrap.php',
         'e69f7f6ee287b969198c3c9d6777bd38' => __DIR__ . '/..' . '/symfony/polyfill-intl-normalizer/bootstrap.php',
+        '0e6d7bf4a5811bfa5cf40c5ccd6fae6a' => __DIR__ . '/..' . '/symfony/polyfill-mbstring/bootstrap.php',
         'f598d06aa772fa33d905e87be6398fb1' => __DIR__ . '/..' . '/symfony/polyfill-intl-idn/bootstrap.php',
-        'e3f711cfc55679047ca6ded2932af6d9' => __DIR__ . '/../..' . '/site/plugins/kirby3-dotenv/global.php',
         'f864ae44e8154e5ff6f4eec32f46d37f' => __DIR__ . '/../..' . '/kirby/config/setup.php',
         '87988fc7b1c1f093da22a1a3de972f3a' => __DIR__ . '/../..' . '/kirby/config/helpers.php',
     );
@@ -74,7 +73,6 @@ class ComposerStaticInitf1dd4cfac12bdd5c24efd72d7983bf82
         ),
         'B' =>
         array (
-            'Bnomei\\' => 7,
             'Base32\\' => 7,
         ),
     );
@@ -184,10 +182,6 @@ class ComposerStaticInitf1dd4cfac12bdd5c24efd72d7983bf82
         array (
             0 => __DIR__ . '/..' . '/composer/semver/src',
         ),
-        'Bnomei\\' =>
-        array (
-            0 => __DIR__ . '/../..' . '/site/plugins/kirby3-dotenv/classes',
-        ),
         'Base32\\' =>
         array (
             0 => __DIR__ . '/..' . '/christian-riesen/base32/src',
@@ -227,7 +221,6 @@ class ComposerStaticInitf1dd4cfac12bdd5c24efd72d7983bf82
         'Attribute' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
         'Base32\\Base32' => __DIR__ . '/..' . '/christian-riesen/base32/src/Base32.php',
         'Base32\\Base32Hex' => __DIR__ . '/..' . '/christian-riesen/base32/src/Base32Hex.php',
-        'Bnomei\\DotEnv' => __DIR__ . '/../..' . '/site/plugins/kirby3-dotenv/classes/DotEnv.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'Composer\\Semver\\Comparator' => __DIR__ . '/..' . '/composer/semver/src/Comparator.php',
         'Composer\\Semver\\CompilingMatcher' => __DIR__ . '/..' . '/composer/semver/src/CompilingMatcher.php',

@@ -1,0 +1,57 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: dom, libxml, simplexml, mbstring, gd, zip
+          tools: composer:v2
+          coverage: none
+
+      - name: Install Composer dependencies
+        run: composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-progress
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build assets
+        run: npm run build
+
+      - name: Deploy via rsync
+        uses: burnett01/rsync-deployments@v9
+        with:
+          switches: -avzr --delete --exclude-from=.rsync-exclude
+          path: ./
+          remote_path: ${{ secrets.RSYNC_PATH }}
+          remote_host: ${{ secrets.RSYNC_HOST }}
+          remote_user: ${{ secrets.RSYNC_USER }}
+          remote_key: ${{ secrets.RSYNC_SSH_KEY }}
+          remote_port: ${{ secrets.RSYNC_PORT || '22' }}

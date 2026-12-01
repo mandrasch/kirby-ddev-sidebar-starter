@@ -1,0 +1,31 @@
+# Version control and local tooling
+/.git/
+/.github/
+/.ddev/
+/.gitignore
+/.editorconfig
+/.env
+/.env.local
+/.env.example
+/.rsync-exclude
+/AGENTS.md
+/README.md
+/node_modules/
+/src/
+/package.json
+/package-lock.json
+/vite.config.js
+
+# Server-owned content and runtime data — never overwrite
+/content/
+/media/
+/thumbs/
+/site/accounts/
+/site/sessions/
+/site/logs/
+/site/config/.license
+/site/config/env.php
+
+# site/cache is intentionally NOT excluded.
+# It contains only index.html in the repository, so rsync --delete
+# clears the remote Staticache/cache files during deployment.

@@ -1,14 +1,26 @@
 <?php
 
+use Dotenv\Dotenv;
+
 // Load .env values before Kirby parses the configuration.
-// bnomei/kirby3-dotenv normally loads the file after config.php,
-// so we initialize it manually here to use APP_URL,
-// KIRBY_DEBUG and KIRBY_CACHE directly in the config.
-require_once __DIR__ . '/../plugins/kirby3-dotenv/global.php';
-loadenv([
-    'dir' => dirname(__DIR__, 2),
-    'file' => '.env',
-]);
+// Based on the Kirby Baukasten setup:
+// https://github.com/tobimori/kirby-baukasten/blob/main/site/config/config.php
+Dotenv::createImmutable(
+    dirname(__DIR__, 2),
+    ['.env', '.env.local'],
+    false
+)->safeLoad();
+
+if (!function_exists('env')) {
+    function env(string $key, mixed $default = null): mixed
+    {
+        $value = getenv($key);
+
+        return $value !== false
+            ? $value
+            : $_ENV[$key] ?? $_SERVER[$key] ?? $default;
+    }
+}
 
 $viteDev = file_exists(__DIR__ . '/../../.dev');
 $appUrl = env('APP_URL') ?: null;
@@ -26,14 +38,7 @@ return [
                     $current === 'site' &&
                     in_array(kirby()->path(), ['', 'site'], true),
             ],
-            'pages' => [
-                'icon'  => 'page',
-                'label' => 'Pages',
-                'link'  => 'pages/overview',
-                'current' => fn (string $current): bool =>
-                    str_starts_with(kirby()->path(), 'pages/') &&
-                    str_contains(kirby()->path(), 'pages/blog') === false,
-            ],
+            'pages',
             'blog' => [
                 'icon'  => 'book',
                 'label' => 'Blog',
@@ -50,8 +55,6 @@ return [
         'pages' => [
             'active' => $kirbyCache && $viteDev === false,
             'type'   => 'static',
-            // The Pages page is a Panel utility and redirects on the frontend
-            'ignore' => fn ($page) => $page->intendedTemplate()->name() === 'overview',
         ],
     ],
 ];

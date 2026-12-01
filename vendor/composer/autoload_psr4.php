@@ -31,6 +31,5 @@ return array(
     'GrahamCampbell\\ResultType\\' => array($vendorDir . '/graham-campbell/result-type/src'),
     'Dotenv\\' => array($vendorDir . '/vlucas/phpdotenv/src'),
     'Composer\\Semver\\' => array($vendorDir . '/composer/semver/src'),
-    'Bnomei\\' => array($baseDir . '/site/plugins/kirby3-dotenv/classes'),
     'Base32\\' => array($vendorDir . '/christian-riesen/base32/src'),
 );
