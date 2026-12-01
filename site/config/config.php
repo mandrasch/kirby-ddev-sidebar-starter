@@ -6,6 +6,26 @@
 $viteDev = file_exists(__DIR__ . '/../../.dev');
 
 return [
+    'panel' => [
+        'menu' => [
+            'site' => [
+                // Keep the site entry inactive while viewing the Notes channel
+                'current' => fn (string $current): bool =>
+                    $current === 'site' &&
+                    str_contains(kirby()->path(), 'pages/notes') === false,
+            ],
+            'notes' => [
+                'icon'  => 'book',
+                'label' => 'Notes',
+                'link'  => 'pages/notes',
+                'current' => fn (string $current): bool =>
+                    str_contains(kirby()->path(), 'pages/notes'),
+            ],
+            '-',
+            'users',
+            'system',
+        ],
+    ],
     'cache' => [
         'pages' => [
             'active' => $viteDev === false,
