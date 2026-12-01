@@ -11,9 +11,11 @@ fields:
     blueprints:
       except:
         - notes
-    status: published
-    sortable: false
-    create: false
+        - note
+        - pages
+        - error
+    status: all
+    create: default
 
 columns:
   - width: 1/2

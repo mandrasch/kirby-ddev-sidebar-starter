@@ -1,5 +1,7 @@
 name: Textarea
 icon: text
+preview: fields
+wysiwyg: true
 fields:
   text:
     type: textarea

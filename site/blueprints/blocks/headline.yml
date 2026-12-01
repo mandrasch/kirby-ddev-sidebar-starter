@@ -1,7 +1,19 @@
 name: Headline
 icon: text
 label: "{{ text }}"
+preview: fields
+wysiwyg: true
 fields:
   text:
     type: text
     label: Headline
+  level:
+    type: select
+    label: Level
+    width: 1/3
+    default: h2
+    options:
+      h2: H2
+      h3: H3
+      h4: H4
+      h5: H5

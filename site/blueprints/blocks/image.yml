@@ -1,0 +1,19 @@
+name: Image
+icon: image
+preview: fields
+wysiwyg: true
+fields:
+  image:
+    type: filepicker
+    label: Image
+    query: model.images
+    multiple: false
+    uploads:
+      template: blocks/image
+  alt:
+    type: text
+    label: Alternative text
+  caption:
+    type: textarea
+    label: Caption
+    size: medium

@@ -51,7 +51,15 @@ This writes the manifest and hashed assets to `dist/`. The Vite/Kirby helper gen
 <?= vite()->css('index.js') ?>
 ```
 
-### Notes channel
+### Pages and Notes in the Panel
+
+The Panel sidebar contains **Site**, **Pages** and **Notes**:
+
+- **Site** is the original site dashboard.
+- **Pages** opens `/panel/pages/pages`, a fixed utility page with a pages-only pagelist and the page **Add** button.
+- **Notes** opens `/panel/pages/notes`, the Notes channel.
+
+The Pages utility page is unlisted and non-deletable. Its frontend URL `/pages` redirects to the home page. Add buttons are restored on the Pages pagelists.
 
 `/notes` is a Kirby page that works like a channel/section:
 
@@ -61,19 +69,18 @@ This writes the manifest and hashed assets to `dist/`. The Vite/Kirby helper gen
 - `content/notes/notes.txt` creates the `/notes` page.
 - The Notes page is fixed for editors (`changeSlug: false`, `changeStatus: false`, `changeTemplate: false`, `changeTitle: false`, `delete: false`).
 - Note entries are normal child pages and can be created and deleted by editors.
-- The Panel sidebar gets **Pages** and **Notes** menu items via the `panel.menu` option in `site/config/config.php`. The Pages entry opens the site dashboard, which contains the page lists.
-- `content/notes/1_welcome/welcome.txt` is a sample note; delete it if you don’t need it.
+- `content/notes/1_welcome/note.txt` is a sample note; delete it if you don’t need it.
 
 ### Content blocks
 
 Pages and notes share a blocks field with four block types:
 
-- Headline
+- Headline — supports H2, H3, H4 and H5
 - Writer
 - Textarea
 - Image
 
-The block blueprints live in `site/blueprints/blocks/`; their frontend snippets live in `site/snippets/blocks/`.
+All block types use inline field previews (`preview: fields` + `wysiwyg: true`), so their content can be edited directly in the block instead of in a drawer. The block blueprints live in `site/blueprints/blocks/`; their frontend snippets live in `site/snippets/blocks/`.
 
 ## Staticache cache experiment
 

@@ -1,7 +1,8 @@
 name: Writer
 icon: pen
+preview: fields
+wysiwyg: true
 fields:
   text:
     type: writer
     label: Text
-    inline: false
