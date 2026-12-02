@@ -66,19 +66,21 @@ Roles and page creation rights are explained in [Behind the quick start](#behind
 
 Open the panel to create your admin user:
 
-- https://<folder-name>.ddev.site/panel
+- `ddev launch /panel`
 
-### Vi(t)ew your site
+### 4. View your site
 
-To view your site, run `Vite`
+To view your site, run `Vite` ...
 
 ```bash
 ddev npm run dev
 ```
 
-and open your site:
+... and open your site:
 
-- https://<folder-name>.ddev.site/
+- `ddev launch`
+
+This will open https://kirby-v6-ddev-demo.ddev.site in your browser. Have fun!
 
 ## Technical documentation
 
@@ -92,7 +94,7 @@ and open your site:
 
 **Creation rights.** Both admins and editors can create generic **Default** pages from the **Pages** tab of the site view. The required **Home**, **Blog** and **Error** pages are never created in the Panel: they are seeded with the commands in [Create the required pages](#2-create-the-required-pages), and recovery means re-running them (locally or via SSH on the server). The **Blog** channel page itself stays locked (creation admin-only as defense in depth, deletion locked for everyone).
 
-### Why do i need to create required pages on first install/deploy?
+**Why do I need to create required pages on first install/deploy?**
 
 - **A blueprint is only a schema.** It defines fields, sections and options for a template — it does not create a page. A page exists only once there is a folder and content file under `data/storage/content/`.
 - **Content is not in Git.** The repository ships blueprints, templates and snippets, but no content — it lives on the server and is excluded from Git. A fresh clone or first deployment therefore has the `home` and `blog` blueprints but none of the pages they describe.
