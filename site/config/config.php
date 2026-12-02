@@ -60,7 +60,16 @@ return [
     'tobimori.seo' => $seoOptions,
     'panel' => [
         'menu' => [
-            'site',
+            'site' => [
+                // Highlight the Site entry only on the site view itself,
+                // not while editing pages (blog views highlight
+                // "Blog posts"). Note that kirby()->path() is the full
+                // request path and includes the panel slug,
+                // e.g. "panel/site" or "panel/pages/blog".
+                'current' => fn (string|null $current): bool =>
+                    $current === 'site' &&
+                    in_array(kirby()->path(), ['panel', 'panel/site'], true),
+            ],
             // Links to the blog page's Panel view once it exists.
             // Required pages like the blog channel are seeded once via
             // the README commands — not through this menu.

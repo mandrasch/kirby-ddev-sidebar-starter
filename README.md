@@ -220,9 +220,9 @@ Kirby's full-page cache is switched by a single environment variable (`site/conf
 
 ## Deployment
 
-NOT TESTED YET!
+DISABLED — the GitHub Actions workflow currently runs only manually (no push trigger) until it is verified against a real server.
 
-The GitHub Actions workflow in `.github/workflows/deploy.yml` installs Composer and npm dependencies, builds the assets and deploys via rsync.
+The workflow in `.github/workflows/deploy.yml` installs Composer and npm dependencies, builds the assets and deploys via rsync.
 
 `.rsync-exclude` protects server-owned data.
 

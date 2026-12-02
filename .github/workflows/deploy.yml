@@ -1,9 +1,8 @@
 name: Deploy
 
 on:
-  push:
-    branches:
-      - main
+  # Disabled for now: only manual runs via workflow_dispatch until the
+  # workflow is verified against a real server (see README TODO).
   workflow_dispatch:
 
 concurrency:
