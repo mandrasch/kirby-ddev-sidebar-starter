@@ -108,11 +108,12 @@ but new and edited blueprints MUST use the v6 format.
 ### 7. Panel navigation
 
 - There is no custom Pages area and no custom Panel plugin. The built-in site
-  view is the dashboard: the first tab (**Overview**) holds the site title and
-  the recent posts widget, the second tab (**Pages**) holds the pages overview
-  (the `pages` pagelist field on `site/blueprints/site.yml`). Both sidebar
-  entries (`site` and `site?tab=pages`) are defined in
-  `site/config/config.php`. Do not create a content page just to get a
+  view is the dashboard (labeled **Dashboard** via the blueprint title in
+  `site/blueprints/site.yml`): the first tab (**Pages**) holds the pages
+  overview (the `pages` pagelist field) and is the default landing, the
+  second tab (**Settings**) holds the site title, the third tab is the SEO
+  plugin's. The Dashboard sidebar entry links to the site view and is
+  highlighted only there. Do not create a content page just to get a
   Panel menu entry.
 - The Blog menu entry links to the blog page's Panel view (`pages/blog`) and
   is defined in `site/config/config.php`. It only appears once the blog page
@@ -122,9 +123,10 @@ but new and edited blueprints MUST use the v6 format.
   and, identically, on the server's first deployment via SSH. The commands are
   blueprint-coupled; see the sync rule in section 6.
 - Deletion of the blog page is locked for everyone (`options.delete: false`):
-  the Recent blog posts list on the Overview tab resolves it as `parent`, so
-  removing it would break the site view. The site view deliberately does NOT
-  offer creating the required pages — recovery is re-running the seed commands.
+  it is the channel that carries all posts and the target of the Blog posts
+  sidebar entry — deleting it would orphan the whole posts workflow. The site
+  view deliberately does NOT offer creating the required pages — recovery is
+  re-running the seed commands.
   Creation rights stay admin-only via the role map (`options.create`) as
   defense in depth; editors can neither create nor delete the channel page,
   they just work within it (create and edit posts). Role restrictions MUST use

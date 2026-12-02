@@ -1,16 +1,16 @@
-title: Site
+title: Dashboard
 
 fields:
   title:
     type: text
     label: Site title
 
-  # The pages overview: all top-level pages, on their own full-width tab
-  # of the site view. Only generic "Default" pages are creatable here
-  # (admins only, role map in site/blueprints/pages/default.yml). The
-  # required Home, Blog and Error pages are seeded with the bash commands
-  # from the README instead — recovery is re-running those commands,
-  # never the Panel.
+  # The pages overview: all top-level pages, on the first tab of the
+  # site view (the default landing). Generic "Default" pages are
+  # creatable here by admins and editors alike. The required Home,
+  # Blog and Error pages are seeded with the bash commands from the
+  # README instead — recovery is re-running those commands, never the
+  # Panel.
   pages:
     type: pagelist
     label: Pages
@@ -22,34 +22,9 @@ fields:
       except:
         - blog-post
 
-  # The five most recently published posts, shown on the Overview tab of
-  # the site view. The `parent` gives the list heading its native link to
-  # the blog page's Panel view — the blog page is therefore a required
-  # page and is seeded with the bash commands from the README
-  # ("Create the required pages") before the first Panel visit.
-  recentPosts:
-    type: pagelist
-    label: Recent blog posts
-    parent: kirby.page('blog')
-    blueprints: blog-post
-    status: listed
-    sortBy: date desc
-    limit: 5
-    create: false
-    empty: No blog posts yet
-
 tabs:
-  # The default tab and landing view: site title + recent posts.
-  overview:
-    label: Overview
-    columns:
-      main:
-        width: 1/1
-        fields:
-          - title
-          - recentPosts
-  # The pages list gets its own tab with the full column width.
-  # The sidebar entry "Pages" links here via `site?tab=pages`.
+  # The first tab and default landing: the full-width pages list.
+  # The sidebar's Dashboard entry opens the site view right here.
   pages:
     label: Pages
     columns:
@@ -57,6 +32,14 @@ tabs:
         width: 1/1
         fields:
           - pages
+  # Site-level settings: the site title.
+  settings:
+    label: Settings
+    columns:
+      main:
+        width: 1/1
+        fields:
+          - title
   # SEO defaults for the whole site (meta templates, descriptions, social
   # images, robots). Pages without their own SEO fields fall back to these.
   seo: seo

@@ -60,25 +60,16 @@ return [
     'tobimori.seo' => $seoOptions,
     'panel' => [
         'menu' => [
+            // The site view is the dashboard. Its label comes from the
+            // blueprint title in site/blueprints/site.yml ("Dashboard"),
+            // its default tab is the pages overview. Highlight it only on
+            // the site view itself — page views highlight their own
+            // entries (e.g. "Blog posts").
             'site' => [
-                // Highlight the Site entry on the site view's Overview tab
-                // (the default), not while editing pages and not when the
-                // Pages tab is open (that highlights "Pages"). Note that
-                // kirby()->path() is the full request path and includes the
-                // panel slug, e.g. "panel/site" or "panel/pages/blog".
+                'label' => 'Dashboard',
                 'current' => fn (string|null $current): bool =>
                     $current === 'site' &&
-                    in_array(kirby()->path(), ['panel', 'panel/site'], true) &&
-                    kirby()->request()->get('tab') !== 'pages',
-            ],
-            // The full-width pages list on the second tab of the site view.
-            'pages' => [
-                'icon'  => 'page',
-                'label' => 'Pages',
-                'link'  => 'site?tab=pages',
-                'current' => fn (string|null $current): bool =>
-                    in_array(kirby()->path(), ['panel', 'panel/site'], true) &&
-                    kirby()->request()->get('tab') === 'pages',
+                    in_array(kirby()->path(), ['panel', 'panel/site'], true),
             ],
             // Links to the blog page's Panel view once it exists.
             // Required pages like the blog channel are seeded once via

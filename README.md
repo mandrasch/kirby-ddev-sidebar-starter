@@ -58,7 +58,7 @@ mkdir -p data/storage/content/error && printf 'Title: Page not found\n\n----\n\n
 
 **No seeding needed for roles.** The `editor` role exists automatically — every file in `site/blueprints/users/*.yml` registers a role. Users themselves are created in the Panel: the first one becomes the admin, an editor can be added afterwards (Users area → Add).
 
-**Creation rights.** The **Pages** tab of the site view only offers creating generic **Default** pages, and only admins can actually create them (role map in `site/blueprints/pages/default.yml` — editors work on existing pages and blog posts). The required **Home**, **Blog** and **Error** pages are never created in the Panel: they are seeded with the commands above, and recovery means re-running them (locally or via SSH on the server).
+**Creation rights.** Both admins and editors can create generic **Default** pages from the **Pages** tab of the site view. The required **Home**, **Blog** and **Error** pages are never created in the Panel: they are seeded with the commands above, and recovery means re-running them (locally or via SSH on the server). The **Blog** channel page itself stays locked (creation admin-only as defense in depth, deletion locked for everyone).
 
 ### Claim your admin user
 
@@ -84,7 +84,7 @@ and open your site:
 
 - **A blueprint is only a schema.** It defines fields, sections and options for a template — it does not create a page. A page exists only once there is a folder and content file under `data/storage/content/`.
 - **Content is not in Git.** The repository ships blueprints, templates and snippets, but no content — it lives on the server and is excluded from Git. A fresh clone or first deployment therefore has the `home` and `blog` blueprints but none of the pages they describe.
-- **The Panel depends on them.** The _Recent blog posts_ list on the site view resolves `parent: kirby.page('blog')` while its props are rendered, without a per-field safety net, so a missing blog page breaks the site view — the very screen you would use to create it.
+- **The Panel depends on them.** The _Blog posts_ sidebar entry links to the blog page's Panel view and every post is created as its child — without the seeded blog page, there is no entry point for the posts workflow at all.
 - **Seeding is the content step the blueprint cannot do.** Three filesystem writes create the pages before the first Panel visit — no PHP, no DDEV, idempotent — the same approach as the [Kirby Baukasten](https://github.com/tobimori/kirby-baukasten) template, identical locally and over SSH on first deployment.
 - **The file layout carries what the blueprint cannot.** `0_home/` sets the Home page's sort position, the bare `blog/` and `error/` folders create those pages as unlisted, the file names (`home.txt`/`blog.txt`/`error.txt`) select the template, and the literal UUIDs keep references stable. Without the error page, Kirby answers 404s with a plain-text exception message instead of the site layout.
 
