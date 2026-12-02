@@ -13,6 +13,7 @@ Made by a developer who worked with Craft CMS beforehand.
 ## TODO
 
 - [ ] Implement good content blocks builder, use JS support for block rendering? (e.g. test image gallery)
+- [ ] Decide between Writer or textarea
 - [ ] Menu integration (plugin?)
 - [ ] Let reviewers check for best practice
 - [ ] Verify deployment works (GitHub action)
