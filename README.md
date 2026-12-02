@@ -40,19 +40,19 @@ You can try Kirby on your local machine or on a test server as long as you need 
 
 ## Quick start
 
+### 1. Install dependencies
+
 ```bash
-cp .env.local.example .env
-ddev start
-ddev composer install
-ddev npm install
+cp .env.local.example .env && \
+ddev start && \
+ddev composer install && \
+ddev npm install && \
 ddev npm run build
 ```
 
-**Environment files.** Two committed templates cover the two contexts: `.env.local.example` for local DDEV development and `.env.production.example` for production servers (see [Deployment](#deployment)). Copy the matching one to `.env` — gitignored and never deployed. An optional `.env.local` overrides single values per checkout; it loads after `.env`, e.g. to flip `KIRBY_ENVIRONMENT` for a cache test (see [Caching](#caching)).
+The environment files and the checkout-derived project URL are explained in [Behind the quick start](#behind-the-quick-start).
 
-**Multi-checkout friendly.** `name:` is omitted from the tracked `.ddev/config.yaml`, so each checkout's DDEV project — and its URL, `https://<folder-name>.ddev.site` — is derived from the checkout folder's name (keep folder names hostname-safe: lowercase letters, numbers, dashes). Inside DDEV, `site/config/config.php` reads the site URL from DDEV's `DDEV_PRIMARY_URL` (`IS_DDEV_PROJECT` is always set in a container), so the local `.env` needs no `APP_URL` and a second checkout works out of the box. Outside DDEV, `APP_URL` from `.env` is used.
-
-### Create the required pages
+### 2. Create the required pages
 
 ```bash
 mkdir -p data/storage/content/0_home && printf 'Title: Home\n\n----\n\nUuid: home\n' > data/storage/content/0_home/home.txt
@@ -60,11 +60,9 @@ mkdir -p data/storage/content/blog && printf 'Title: Blog\n\n----\n\nUuid: blog\
 mkdir -p data/storage/content/error && printf 'Title: Page not found\n\n----\n\nUuid: error\n\n----\n\nText: The requested page could not be found.\n' > data/storage/content/error/error.txt
 ```
 
-**No seeding needed for roles.** The `editor` role exists automatically — every file in `site/blueprints/users/*.yml` registers a role. Users themselves are created in the Panel: the first one becomes the admin, an editor can be added afterwards (Users area → Add).
+Roles and page creation rights are explained in [Behind the quick start](#behind-the-quick-start).
 
-**Creation rights.** Both admins and editors can create generic **Default** pages from the **Pages** tab of the site view. The required **Home**, **Blog** and **Error** pages are never created in the Panel: they are seeded with the commands above, and recovery means re-running them (locally or via SSH on the server). The **Blog** channel page itself stays locked (creation admin-only as defense in depth, deletion locked for everyone).
-
-### Claim your admin user
+### 3. Claim your admin user
 
 Open the panel to create your admin user:
 
@@ -83,6 +81,16 @@ and open your site:
 - https://<folder-name>.ddev.site/
 
 ## Technical documentation
+
+### Behind the quick start
+
+**Environment files.** Two committed templates cover the two contexts: `.env.local.example` for local DDEV development and `.env.production.example` for production servers (see [Deployment](#deployment)). Copy the matching one to `.env` — gitignored and never deployed. An optional `.env.local` overrides single values per checkout; it loads after `.env`, e.g. to flip `KIRBY_ENVIRONMENT` for a cache test (see [Caching](#caching)).
+
+**Multi-checkout friendly.** `name:` is omitted from the tracked `.ddev/config.yaml`, so each checkout's DDEV project — and its URL, `https://<folder-name>.ddev.site` — is derived from the checkout folder's name (keep folder names hostname-safe: lowercase letters, numbers, dashes). Inside DDEV, `site/config/config.php` reads the site URL from DDEV's `DDEV_PRIMARY_URL` (`IS_DDEV_PROJECT` is always set in a container), so the local `.env` needs no `APP_URL` and a second checkout works out of the box. Outside DDEV, `APP_URL` from `.env` is used.
+
+**No seeding needed for roles.** The `editor` role exists automatically — every file in `site/blueprints/users/*.yml` registers a role. Users themselves are created in the Panel: the first one becomes the admin, an editor can be added afterwards (Users area → Add).
+
+**Creation rights.** Both admins and editors can create generic **Default** pages from the **Pages** tab of the site view. The required **Home**, **Blog** and **Error** pages are never created in the Panel: they are seeded with the commands in [Create the required pages](#2-create-the-required-pages), and recovery means re-running them (locally or via SSH on the server). The **Blog** channel page itself stays locked (creation admin-only as defense in depth, deletion locked for everyone).
 
 ### Why do i need to create required pages on first install/deploy?
 
@@ -173,7 +181,7 @@ ddev npm install
 ddev npm run build
 ```
 
-Then re-run the commands from [Create the required pages](#create-the-required-pages); Kirby asks you to create a new admin on the next Panel visit.
+Then re-run the commands from [Create the required pages](#2-create-the-required-pages); Kirby asks you to create a new admin on the next Panel visit.
 
 This reset is destructive and not recoverable — content is never versioned (see above), so pull the production content down first if you need it. On the server, never run `git clean -fdx`: `data/` holds persistent production content there (see [Deployment](#deployment)).
 
@@ -229,13 +237,13 @@ Kirby's cache is switched by a single environment variable (`site/config/config.
 
 ## Plugins
 
-| Plugin                                       | What it adds                                                                 | Notes                                                                                                                                   |
-| -------------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `arnoson/kirby-vite` — Vite                  | `vite()` helper, dev server, manifest assets                                 | Composer; see [Frontend](#frontend-vite--tailwind-css)                                                                                  |
+| Plugin                                       | What it adds                                                                 | Notes                                                                                                                                                                                         |
+| -------------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `arnoson/kirby-vite` — Vite                  | `vite()` helper, dev server, manifest assets                                 | Composer; see [Frontend](#frontend-vite--tailwind-css)                                                                                                                                        |
 | `tobimori/kirby-seo` — SEO                   | Meta, Open Graph, JSON-LD, SEO tab on `home`, `default`, `blog`, `blog-post` | Paid for public servers; license in `data/storage/.tm-licenses` (ignored); canonical base from the site URL (`DDEV_PRIMARY_URL` in DDEV, `APP_URL` on servers); currently pinned to `^3.0@rc` |
-| `distantnative/retour-for-kirby` — Redirects | Retour area: redirect rules + 404 log                                        | `site/config/retour.yml` is server-owned (ignored, excluded from deploys)                                                               |
-| `sylvainjule/backups` — Backups              | Backups area: create, download, delete ZIPs                                  | Archives in `data/storage/backups/` (excluded from deploys); temp downloads in `public/assets/backups-temp/`                            |
-| `bnomei/kirby-janitor` — Janitor             | Backup engine and `janitor` field type                                       | Required by Backups; `getkirby/cli` is a direct (non-dev) dependency of this project for that reason                                    |
+| `distantnative/retour-for-kirby` — Redirects | Retour area: redirect rules + 404 log                                        | `site/config/retour.yml` is server-owned (ignored, excluded from deploys)                                                                                                                     |
+| `sylvainjule/backups` — Backups              | Backups area: create, download, delete ZIPs                                  | Archives in `data/storage/backups/` (excluded from deploys); temp downloads in `public/assets/backups-temp/`                                                                                  |
+| `bnomei/kirby-janitor` — Janitor             | Backup engine and `janitor` field type                                       | Required by Backups; `getkirby/cli` is a direct (non-dev) dependency of this project for that reason                                                                                          |
 
 ## Deployment
 
@@ -244,15 +252,6 @@ DISABLED — the GitHub Actions workflow currently runs only manually (no push t
 The workflow in `.github/workflows/deploy.yml` installs Composer and npm dependencies, builds the assets and deploys via rsync.
 
 `.rsync-exclude` protects server-owned data.
-
-- `data/storage/content/` — content
-- `data/storage/accounts/` — Panel users
-- `data/storage/.license` — license
-- `data/storage/.tm-licenses`, `data/storage/.seo-license` — plugin licenses (SEO)
-- `data/storage/backups/` — backup archives
-- `site/config/retour.yml` — redirects managed in the Panel
-- `data/runtime/logs/`, `data/runtime/sessions/` — runtime state
-- `public/media/` — generated thumbnails
 
 On the server, `data/` must be a persistent directory. With zero-downtime/release deploys, add `data/` (and `public/media/`) as shared directories. Never run `rsync --delete` or `git clean -fdx` over `data/` without excluding it.
 
@@ -267,6 +266,10 @@ Then set `APP_URL` in that file to your domain (`KIRBY_DEBUG=false` and `KIRBY_E
 ## How was this created
 
 ```bash
+mkdir kirby-v6-ddev
+cd kirby-v6-ddev/
+ddev config --php-version=8.4 --omit-containers=db --webserver-type=apache-fpm
+ddev start
 ddev composer create-project getkirby/composerkit .
 ddev composer require arnoson/kirby-vite vlucas/phpdotenv
 ddev composer require getkirby/cli
