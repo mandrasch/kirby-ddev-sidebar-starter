@@ -5,11 +5,12 @@ fields:
     type: text
     label: Site title
 
-  # The built-in pages overview: all top-level pages. Only generic
-  # "Default" pages are creatable here (admins only, role map in
-  # site/blueprints/pages/default.yml). The required Home, Blog and
-  # Error pages are seeded with the bash commands from the README
-  # instead — recovery is re-running those commands, never the Panel.
+  # The pages overview: all top-level pages, on their own full-width tab
+  # of the site view. Only generic "Default" pages are creatable here
+  # (admins only, role map in site/blueprints/pages/default.yml). The
+  # required Home, Blog and Error pages are seeded with the bash commands
+  # from the README instead — recovery is re-running those commands,
+  # never the Panel.
   pages:
     type: pagelist
     label: Pages
@@ -21,11 +22,11 @@ fields:
       except:
         - blog-post
 
-  # The five most recently published posts, shown on the site dashboard.
-  # The `parent` gives the list heading its native link to the blog page's
-  # Panel view — the blog page is therefore a required page and is seeded
-  # with the bash commands from the README ("Required pages and roles")
-  # before the first Panel visit.
+  # The five most recently published posts, shown on the Overview tab of
+  # the site view. The `parent` gives the list heading its native link to
+  # the blog page's Panel view — the blog page is therefore a required
+  # page and is seeded with the bash commands from the README
+  # ("Create the required pages") before the first Panel visit.
   recentPosts:
     type: pagelist
     label: Recent blog posts
@@ -38,18 +39,24 @@ fields:
     empty: No blog posts yet
 
 tabs:
-  content:
-    label: Content
+  # The default tab and landing view: site title + recent posts.
+  overview:
+    label: Overview
     columns:
       main:
-        width: 2/3
+        width: 1/1
         fields:
           - title
-          - pages
-      recent:
-        width: 1/3
-        fields:
           - recentPosts
+  # The pages list gets its own tab with the full column width.
+  # The sidebar entry "Pages" links here via `site?tab=pages`.
+  pages:
+    label: Pages
+    columns:
+      main:
+        width: 1/1
+        fields:
+          - pages
   # SEO defaults for the whole site (meta templates, descriptions, social
   # images, robots). Pages without their own SEO fields fall back to these.
   seo: seo

@@ -61,14 +61,24 @@ return [
     'panel' => [
         'menu' => [
             'site' => [
-                // Highlight the Site entry only on the site view itself,
-                // not while editing pages (blog views highlight
-                // "Blog posts"). Note that kirby()->path() is the full
-                // request path and includes the panel slug,
-                // e.g. "panel/site" or "panel/pages/blog".
+                // Highlight the Site entry on the site view's Overview tab
+                // (the default), not while editing pages and not when the
+                // Pages tab is open (that highlights "Pages"). Note that
+                // kirby()->path() is the full request path and includes the
+                // panel slug, e.g. "panel/site" or "panel/pages/blog".
                 'current' => fn (string|null $current): bool =>
                     $current === 'site' &&
-                    in_array(kirby()->path(), ['panel', 'panel/site'], true),
+                    in_array(kirby()->path(), ['panel', 'panel/site'], true) &&
+                    kirby()->request()->get('tab') !== 'pages',
+            ],
+            // The full-width pages list on the second tab of the site view.
+            'pages' => [
+                'icon'  => 'page',
+                'label' => 'Pages',
+                'link'  => 'site?tab=pages',
+                'current' => fn (string|null $current): bool =>
+                    in_array(kirby()->path(), ['panel', 'panel/site'], true) &&
+                    kirby()->request()->get('tab') === 'pages',
             ],
             // Links to the blog page's Panel view once it exists.
             // Required pages like the blog channel are seeded once via
@@ -78,7 +88,7 @@ return [
                 'label' => 'Blog posts',
                 'link'  => 'pages/blog',
                 'current' => fn (string|null $current): bool =>
-                    str_contains(kirby()->path(), 'pages/blog'),
+                    preg_match('#^panel/pages/blog(/|\+|$)#', kirby()->path()) === 1,
                 'menu' => fn (...$args): bool =>
                     kirby()->page('blog') !== null,
             ],

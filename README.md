@@ -24,7 +24,7 @@ Made by a developer who worked with Craft CMS beforehand.
 - [ ] simplestats?
 - [ ] cookie consent?
 - [ ] Log viewer: re-check if a logging + log viewer combo (e.g. kirbylog + periscope) is useful to inspect `error.log`-style logs; if so, wire `kirbylog()` to actual error events first (both removed — nothing ever wrote a log file).
-- [ ] Sub-pages: check if children of a Default page can be surfaced another way (e.g. a Panel menu entry linking to the page view) — the sidebar pages list was removed because its create button could never show up.
+- [ ] Sub-pages: if a section page should really have children, the sidebar pagelist on its blueprint (configured correctly this time: `status: all` + blueprint `create:`) plus frontend rendering is the follow-up. A sidebar link to any page's Panel view stays possible via a `panel.menu` entry (same pattern as the Blog posts entry).
 - [ ] Blog channel page: consider adding content fields (intro text) for editors.
 - [ ] `num: date` vs `num: datetime` for posts — same-day posts share a day-level sorting number.
 - [ ] Frontend polish: responsive images for image blocks (`srcset` + `thumbs` config, `loading="lazy"`, `width`/`height`).
@@ -58,7 +58,7 @@ mkdir -p data/storage/content/error && printf 'Title: Page not found\n\n----\n\n
 
 **No seeding needed for roles.** The `editor` role exists automatically — every file in `site/blueprints/users/*.yml` registers a role. Users themselves are created in the Panel: the first one becomes the admin, an editor can be added afterwards (Users area → Add).
 
-**Creation rights.** The Pages overview only offers creating generic **Default** pages, and only admins can actually create them (role map in `site/blueprints/pages/default.yml` — editors work on existing pages and blog posts). The required **Home**, **Blog** and **Error** pages are never created in the Panel: they are seeded with the commands above, and recovery means re-running them (locally or via SSH on the server).
+**Creation rights.** The **Pages** tab of the site view only offers creating generic **Default** pages, and only admins can actually create them (role map in `site/blueprints/pages/default.yml` — editors work on existing pages and blog posts). The required **Home**, **Blog** and **Error** pages are never created in the Panel: they are seeded with the commands above, and recovery means re-running them (locally or via SSH on the server).
 
 ### Claim your admin user
 
