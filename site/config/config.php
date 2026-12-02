@@ -3,6 +3,8 @@
 use Dotenv\Dotenv;
 
 // Load .env values before Kirby parses the configuration.
+// Copy .env.local.example (DDEV) or .env.production.example (server)
+// to .env; an optional .env.local overrides values from .env.
 // Based on the Kirby Baukasten setup:
 // https://github.com/tobimori/kirby-baukasten/blob/main/site/config/config.php
 Dotenv::createImmutable(
@@ -22,7 +24,15 @@ if (!function_exists('env')) {
     }
 }
 
-$appUrl = env('APP_URL') ?: null;
+// Site URL. Inside a DDEV container IS_DDEV_PROJECT is always set and
+// DDEV_PRIMARY_URL carries the URL of this checkout's own project —
+// `name:` is omitted from .ddev/config.yaml, so each checkout's project
+// name is its folder name and no .env edit is needed per checkout.
+// Outside DDEV (production deploys) APP_URL from .env is used instead.
+$isDdev = env('IS_DDEV_PROJECT') === 'true';
+$appUrl = $isDdev
+    ? (env('DDEV_PRIMARY_URL') ?: null)
+    : (env('APP_URL') ?: null);
 $debug = filter_var(env('KIRBY_DEBUG', false), FILTER_VALIDATE_BOOLEAN);
 
 // Environment switch: `production` on the server, `local` in development.
@@ -34,8 +44,9 @@ $debug = filter_var(env('KIRBY_DEBUG', false), FILTER_VALIDATE_BOOLEAN);
 $environment = env('KIRBY_ENVIRONMENT', 'production');
 $isProduction = $environment === 'production';
 
-// SEO defaults. The canonical base is only set when APP_URL is configured,
-// so a missing environment variable never produces an empty canonical URL.
+// SEO defaults. The canonical base is only set when a site URL is
+// configured (DDEV_PRIMARY_URL in DDEV, APP_URL elsewhere), so a missing
+// environment variable never produces an empty canonical URL.
 $seoOptions = [
     'locale' => 'en_US',
 ];

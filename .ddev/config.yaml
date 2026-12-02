@@ -1,4 +1,3 @@
-name: kirby-v6-ddev-demo
 type: php
 docroot: public
 php_version: "8.4"
@@ -7,20 +6,20 @@ xdebug_enabled: false
 additional_hostnames: []
 additional_fqdns: []
 database:
-    type: mariadb
-    version: "11.8"
+  type: mariadb
+  version: "11.8"
 omit_containers: [db]
 upload_dirs:
-    - data/storage/content
-    - public/media
+  - data/storage/content
+  - public/media
 use_dns_when_possible: true
 composer_version: "2"
 web_environment: []
 web_extra_exposed_ports:
-    - name: vite
-      container_port: 5173
-      http_port: 5172
-      https_port: 5173
+  - name: vite
+    container_port: 5173
+    http_port: 5172
+    https_port: 5173
 nodejs_version: "24"
 corepack_enable: false
 

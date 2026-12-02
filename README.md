@@ -41,12 +41,16 @@ You can try Kirby on your local machine or on a test server as long as you need 
 ## Quick start
 
 ```bash
-cp .env.example .env
+cp .env.local.example .env
 ddev start
 ddev composer install
 ddev npm install
 ddev npm run build
 ```
+
+**Environment files.** Two committed templates cover the two contexts: `.env.local.example` for local DDEV development and `.env.production.example` for production servers (see [Deployment](#deployment)). Copy the matching one to `.env` — gitignored and never deployed. An optional `.env.local` overrides single values per checkout; it loads after `.env`, e.g. to flip `KIRBY_ENVIRONMENT` for a cache test (see [Caching](#caching)).
+
+**Multi-checkout friendly.** `name:` is omitted from the tracked `.ddev/config.yaml`, so each checkout's DDEV project — and its URL, `https://<folder-name>.ddev.site` — is derived from the checkout folder's name (keep folder names hostname-safe: lowercase letters, numbers, dashes). Inside DDEV, `site/config/config.php` reads the site URL from DDEV's `DDEV_PRIMARY_URL` (`IS_DDEV_PROJECT` is always set in a container), so the local `.env` needs no `APP_URL` and a second checkout works out of the box. Outside DDEV, `APP_URL` from `.env` is used.
 
 ### Create the required pages
 
@@ -64,7 +68,7 @@ mkdir -p data/storage/content/error && printf 'Title: Page not found\n\n----\n\n
 
 Open the panel to create your admin user:
 
-- https://kirby-v6-ddev-demo.ddev.site/panel
+- https://<folder-name>.ddev.site/panel
 
 ### Vi(t)ew your site
 
@@ -76,7 +80,7 @@ ddev npm run dev
 
 and open your site:
 
-- https://kirby-v6-ddev-demo.ddev.site/
+- https://<folder-name>.ddev.site/
 
 ## Technical documentation
 
@@ -96,19 +100,19 @@ Clean install from the public repository in a throwaway folder. Run it from a sc
 DIR="kirby6-fresh-$(date +%Y%m%d-%H%M%S)" && \
 mkdir "$DIR" && cd "$DIR" && \
 git clone --depth 1 https://github.com/mandrasch/kirby-v6-ddev-demo.git . && \
-printf 'name: %s\n' "$DIR" > .ddev/config.local.yaml && \
-cp .env.example .env && \
+cp .env.local.example .env && \
 mkdir -p data/storage/content/0_home && printf 'Title: Home\n\n----\n\nUuid: home\n' > data/storage/content/0_home/home.txt && \
 mkdir -p data/storage/content/blog && printf 'Title: Blog\n\n----\n\nUuid: blog\n' > data/storage/content/blog/blog.txt && \
 mkdir -p data/storage/content/error && printf 'Title: Page not found\n\n----\n\nUuid: error\n\n----\n\nText: The requested page could not be found.\n' > data/storage/content/error/error.txt && \
 ddev start -y && \
-ddev exec 'sed -i "s|^APP_URL=.*|APP_URL=$DDEV_PRIMARY_URL|" .env' && \
 ddev composer install && \
 ddev npm install && \
 ddev npm run build && \
 echo 'Nice, ready to launch!' && \
 ddev launch /panel
 ```
+
+No name override and no `.env` URL edit are needed: the project takes the timestamped folder's name, and the site URL comes from `DDEV_PRIMARY_URL` inside the container.
 
 Cleanup once you are done — run this **inside the test folder**, since `ddev delete` acts on the project in the current directory:
 
@@ -163,7 +167,7 @@ git clean -fdx
 Bring the project back up as after a fresh clone:
 
 ```bash
-cp .env.example .env
+cp .env.local.example .env
 ddev composer install
 ddev npm install
 ddev npm run build
@@ -185,8 +189,8 @@ Vite runs inside the DDEV web container and is exposed through DDEV's router:
 ddev npm run dev
 ```
 
-- Kirby site: `https://kirby-v6-ddev-demo.ddev.site`
-- Vite dev server: `https://kirby-v6-ddev-demo.ddev.site:5173`
+- Kirby site: `https://<folder-name>.ddev.site`
+- Vite dev server: `https://<folder-name>.ddev.site:5173`
 
 While the dev server runs, `vite-plugin-kirby` writes a `.dev` file in the project root (`VITE_SERVER=…`). The `vite()` helper uses its presence to choose between the dev server and the built assets. The file is generated, gitignored and excluded from deploys. If it is left behind after a crash, the site still points at port 5173 and renders unstyled when Vite is not running — delete `.dev` or run `ddev npm run build`. See the [plugin docs](https://github.com/arnoson/kirby-vite) for details.
 
@@ -228,7 +232,7 @@ Kirby's cache is switched by a single environment variable (`site/config/config.
 | Plugin                                       | What it adds                                                                 | Notes                                                                                                                                   |
 | -------------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `arnoson/kirby-vite` — Vite                  | `vite()` helper, dev server, manifest assets                                 | Composer; see [Frontend](#frontend-vite--tailwind-css)                                                                                  |
-| `tobimori/kirby-seo` — SEO                   | Meta, Open Graph, JSON-LD, SEO tab on `home`, `default`, `blog`, `blog-post` | Paid for public servers; license in `data/storage/.tm-licenses` (ignored); canonical base from `APP_URL`; currently pinned to `^3.0@rc` |
+| `tobimori/kirby-seo` — SEO                   | Meta, Open Graph, JSON-LD, SEO tab on `home`, `default`, `blog`, `blog-post` | Paid for public servers; license in `data/storage/.tm-licenses` (ignored); canonical base from the site URL (`DDEV_PRIMARY_URL` in DDEV, `APP_URL` on servers); currently pinned to `^3.0@rc` |
 | `distantnative/retour-for-kirby` — Redirects | Retour area: redirect rules + 404 log                                        | `site/config/retour.yml` is server-owned (ignored, excluded from deploys)                                                               |
 | `sylvainjule/backups` — Backups              | Backups area: create, download, delete ZIPs                                  | Archives in `data/storage/backups/` (excluded from deploys); temp downloads in `public/assets/backups-temp/`                            |
 | `bnomei/kirby-janitor` — Janitor             | Backup engine and `janitor` field type                                       | Required by Backups; `getkirby/cli` is a direct (non-dev) dependency of this project for that reason                                    |
@@ -255,10 +259,10 @@ On the server, `data/` must be a persistent directory. With zero-downtime/releas
 The server's `.env` is never deployed (it is excluded like your local one) — create it yourself on the first deployment:
 
 ```bash
-APP_URL=https://your-domain.tld
-KIRBY_DEBUG=false
-KIRBY_ENVIRONMENT=production
+cp .env.production.example .env
 ```
+
+Then set `APP_URL` in that file to your domain (`KIRBY_DEBUG=false` and `KIRBY_ENVIRONMENT=production` ship in the template). `IS_DDEV_PROJECT` is never set outside a DDEV container, so the server reliably takes the `APP_URL` branch in `site/config/config.php`.
 
 ## How was this created
 
