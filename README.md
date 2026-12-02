@@ -5,12 +5,12 @@ A small Kirby 6 project based on the official [Composerkit](https://github.com/g
 It demonstrates:
 
 - Kirby 6 blueprints with root-level fields and field-based layouts
-- A Blog channel with pagelists for drafts, review and published posts
+- A Blog channel page with native pagelists for drafts, review and published posts, set up by admins once and enforced with role-based blueprint options
 - Inline blocks for headlines, writer, textarea and images
 - Staticache served before Kirby boots (PHP loader)
 - Environment-based configuration via `.env` (phpdotenv)
 - Vite 8 + Tailwind CSS 4 running through DDEV
-- A custom Pages Panel area and a Blog menu entry
+- The built-in site view as the pages overview (with a recent-posts list) and a conditional Blog sidebar entry
 - A fully Composer-managed install: `public/` docroot, CMS in `vendor/`, no `kirby/` folder
 
 🚧 This is work in progress 🚧
@@ -18,7 +18,8 @@ It demonstrates:
 ## TODO
 
 - [ ] Let reviewers check for best practice
-- [ ] Find a general solution for a Pages overview in the Panel. Kirby has no built-in `/panel/pages` list. This demo uses a project-specific custom Panel area/view in `site/plugins/pages-area/`. Alternatives: [Kirby Explorer](https://plugins.getkirby.com/kirbydesk/kirby-explorer) and [Blueprint Areas](https://plugins.getkirby.com/grommasdietz/blueprint-areas).
+- [x] Is the custom panel area style for blog a good solution? My main goal: Blog posts should have their own sidebar menu entry (like Craft CMS does). — resolved: no custom area or dialog anymore. The **Blog posts** sidebar entry links to the blog page's Panel view (only shown once the page exists), the channel page is created by admins through the ordinary create dialog, and role restrictions are native blueprint options.
+- [x] Find a general solution for a Pages overview in the Panel — resolved for this demo: the custom `/panel/pages` area was removed. The built-in site view (`/panel/site`, the `pages` pagelist on `site.yml`) is the pages overview. For larger page trees, [Kirby Explorer](https://plugins.getkirby.com/kirbydesk/kirby-explorer) and [Blueprint Areas](https://plugins.getkirby.com/grommasdietz/blueprint-areas) are still worth a look.
 
 ### Try Kirby for free
 
@@ -41,9 +42,25 @@ Open:
 
 There is **no demo content**. On the first visit to the Panel, Kirby asks you to create an admin account. Then create the site structure in the Panel:
 
-1. Create a **Home** page with the **Home** template.
-2. Create a **Blog** page with the **Blog** template.
-3. Add blog posts under the Blog page.
+1. Create a **Home** page with the **Home** template (via the **Pages** list on the site view).
+2. Create a **Blog** page with the **Blog** template. **One page with the Blog template must be created first** — it is the channel that holds all blog posts and is created exactly once per environment. The create dialog forces the slug to `blog` and creates it as unlisted.
+3. Add blog posts on the blog page (**Drafts**, **In Review**, **Published**).
+
+## Roles and required pages
+
+Required pages like the Blog channel are part of the setup, not of the daily editorial work: **admins create them once after setup, editors never do.** Editors can't delete them either — they just work within them, drafting, reviewing and publishing posts. Both rules are enforced with native, role-based blueprint options on `site/blueprints/pages/blog.yml`, not with custom code:
+
+```yaml
+options:
+  delete:
+    '*': false
+    admin: true
+  create:
+    '*': false
+    admin: true
+```
+
+The Panel reads the same options to decide which buttons to show: editors don't see the channel page's delete button, and the server rejects editor attempts to create or delete it with a clear permission error. (Editors still *see* "Blog" in the create dialog's template dropdown — Kirby lists accepted blueprints regardless of role — but submitting it fails for them.) Editors can still create posts under the blog page as usual.
 
 Until a Home page exists, `/` returns Kirby's "home page does not exist" error. That is expected for a clean install.
 
@@ -77,6 +94,30 @@ This is a common Kirby workflow when editors work in the Panel. Guides and examp
 - [Contentsync plugin](https://github.com/zephir/kirby-contentsync) — `kirby content:sync` pulls content from the server to local.
 - [kirby-deploy](https://github.com/arnoson/kirby-deploy) — deploy code and pull content.
 - [Kirby Cookbook: Git-based FTP deploys](https://getkirby.com/docs/cookbook/development-deployment/git-based-ftp-deployment).
+
+### Start fresh
+
+To reset a local environment to a clean install (no pages, no posts, no Panel users, no cached HTML), delete the runtime data. In this Composerkit layout there is no classic `content/` folder: pages, site settings and uploaded files live in `data/storage/content/`, and "uploads" are the generated media versions in `public/media/` (files uploaded via the Panel are stored inside their page folders in the content storage).
+
+```bash
+# pages, site settings, drafts and uploaded files
+rm -rf data/storage/content/*
+
+# Panel user accounts (Kirby asks you to create a new admin afterwards)
+rm -rf data/storage/accounts/*
+
+# generated thumbnails and media versions
+rm -rf public/media/*
+
+# Staticache HTML and other caches
+rm -rf data/runtime/cache/*
+ddev exec vendor/bin/kirby clear:cache pages
+
+# optional: log out everywhere
+rm -rf data/runtime/sessions/*
+```
+
+The `*` globs keep the tracked `.gitignore` and `.gitkeep` files in place, so the repository stays clean. This reset is destructive and not recoverable from Git — content is never versioned (see above), so pull the production content down first if you need it. The license file (`data/storage/.license`) is not touched.
 
 ## Environment variables
 
@@ -128,10 +169,10 @@ This writes the manifest and hashed assets to `public/dist/`. The Vite/Kirby hel
 
 ## Panel navigation
 
-- **Pages** is a project-specific custom Panel area/view in `site/plugins/pages-area/`. It lists top-level pages and opens the core page creation dialog.
-- **Blog** is a custom Panel menu entry pointing at the `/blog` channel. It only appears once a page with the `blog` template exists.
-- Only one blog page can be created. A `page.create:before` hook blocks additional pages with the `blog` template.
-- Kirby has no built-in `/panel/pages` overview; see the TODO at the top for general solutions.
+- **Site** is the pages overview in built-in Kirby style: the `pages` pagelist on `site.yml` lists all top-level pages and creates new ones with the **Home**, **Default** or **Blog** template. The **Recent blog posts** list in the sidebar shows the five most recently published posts — its query is null-safe, so it shows an empty state until the blog page and posts exist. There is no custom `/panel/pages` area.
+- **Blog posts** in the sidebar links to the blog page's Panel view (`/panel/pages/blog`) — a native page view with three pagelists: **Drafts**, **In Review** and **Published** (sorted by date descending). The entry only appears once the blog page exists.
+- The blog page is a required page in the "Roles and required pages" sense: admins create it once through the ordinary create dialog (the blueprint forces the slug to `blog` and creates it as unlisted), and only admins can delete it. Editors can't create or delete it at all — the restrictions are native role maps in `site/blueprints/pages/blog.yml`, not custom code or hooks. The page itself is locked for everyone: no slug, status, template or title changes, no duplicate.
+- Posts are children of the blog page, so their URLs are `/blog/<slug>` and they appear in sitemaps and canonicals without any custom routes.
 
 ## Staticache
 
@@ -247,7 +288,7 @@ ddev composer require arnoson/kirby-vite vlucas/phpdotenv
 ddev composer require --dev getkirby/cli
 ```
 
-Then the Blog blueprints, blocks, the custom Pages Panel area, Staticache and the Vite/Tailwind setup were added.
+Then the Blog blueprints, blocks, Staticache and the Vite/Tailwind setup were added.
 
 ## License
 

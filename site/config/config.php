@@ -30,44 +30,25 @@ $kirbyCache = filter_var(env('KIRBY_CACHE', true), FILTER_VALIDATE_BOOLEAN);
 return [
     'debug' => $debug,
     'url' => $appUrl,
-    'hooks' => [
-        // Allow the first blog page, but block any additional one
-        'page.create:before' => function ($page, array $input) {
-            if ($page->intendedTemplate()->name() !== 'blog') {
-                return;
-            }
-
-            $existing = $page->site()
-                ->index(true)
-                ->filter(
-                    fn ($existingPage) =>
-                        $existingPage->is($page) === false &&
-                        $existingPage->intendedTemplate()->name() === 'blog'
-                );
-
-            if ($existing->isNotEmpty() === true) {
-                throw new \Kirby\Exception\Exception(
-                    message: 'Only one blog page is allowed.'
-                );
-            }
-        },
-    ],
     'panel' => [
         'menu' => [
             'site' => [
-                // Restore the original site dashboard button
+                // Highlight the Site entry only on the site view itself,
+                // not while editing pages (blog views highlight "Blog posts")
                 'current' => fn (string|null $current): bool =>
                     $current === 'site' &&
                     in_array(kirby()->path(), ['', 'site'], true),
             ],
-            'pages',
+            // Links to the blog page's Panel view once it exists.
+            // Required pages like the blog channel are created by admins
+            // once after setup (see the role map in
+            // site/blueprints/pages/blog.yml) — not through this menu.
             'blog' => [
                 'icon'  => 'book',
-                'label' => 'Blog',
+                'label' => 'Blog posts',
                 'link'  => 'pages/blog',
                 'current' => fn (string|null $current): bool =>
                     str_contains(kirby()->path(), 'pages/blog'),
-                // Hide the entry until the blog page exists
                 'menu' => fn (...$args): bool =>
                     kirby()->page('blog') !== null,
             ],

@@ -5,6 +5,9 @@ fields:
     type: text
     label: Site title
 
+  # The built-in pages overview: all top-level pages. The blog page is
+  # creatable through this list, but only admins can actually create it
+  # (role map in site/blueprints/pages/blog.yml).
   pages:
     type: pagelist
     label: Pages
@@ -19,8 +22,25 @@ fields:
         - blog-post
         - error
 
+  # The five most recently published posts, shown on the site dashboard.
+  # The query is null-safe: before the blog page exists, the list simply
+  # shows its empty state instead of an error. Its sort (date desc)
+  # matches the channel lists and the frontend (templates/blog.php).
+  recentPosts:
+    type: pagelist
+    label: Recent blog posts
+    query: site.index.filterBy('template', 'blog-post').listed().sortBy('date', 'desc')
+    limit: 5
+    create: false
+    empty: No blog posts yet
+
 columns:
-  - width: 1/1
+  main:
+    width: 2/3
     fields:
       - title
       - pages
+  recent:
+    width: 1/3
+    fields:
+      - recentPosts

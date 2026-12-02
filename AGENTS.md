@@ -19,7 +19,8 @@ There is no root `kirby/` directory. Never add one.
 - Accounts, runtime files, the license and `public/media/` MUST NOT be
   committed either.
 - The repository ships no demo content. Home, Blog and pages are created in the
-  Panel.
+  Panel. Required channel pages like the Blog page are created by admins once
+  after setup, not by editors (see "Panel navigation").
 - Back up production content separately; Git only versions code.
 
 ## Dependencies and updates
@@ -96,15 +97,26 @@ but new and edited blueprints MUST use the v6 format.
 - Every value read in a template MUST exist in the corresponding blueprint.
 - Every block blueprint in `site/blueprints/blocks/<type>.yml` MUST have a
   matching `site/snippets/blocks/<type>.php`.
-- Sorting MUST match: the `sortBy` of a `pagelist` and the frontend sort
-  (`$page->children()->sortBy(...)`) MUST use the same key and direction.
+- Sorting MUST match: the `sortBy` of a `pagelist` (e.g. the blog lists in
+  `site/blueprints/pages/blog.yml`) and the frontend sort MUST use the same
+  key and direction.
 
 ### 7. Panel navigation
 
-- The Pages overview is a custom Panel area in `site/plugins/pages-area/`. Do not
-  create a content page just to get a Panel menu entry.
-- The Blog menu entry MUST only appear when a page with the `blog` template
+- There is no custom Pages area and no custom Panel plugin. The built-in site
+  view (the `pages` pagelist field on `site/blueprints/site.yml`) is the pages
+  overview. Do not create a content page just to get a Panel menu entry.
+- The Blog menu entry links to the blog page's Panel view (`pages/blog`) and
+  is defined in `site/config/config.php`. It only appears once the blog page
   exists.
+- Required channel pages like the blog page are created by admins once after
+  setup via the ordinary create dialog, not by editors; editors can't delete
+  them either, they just work within them (create and edit posts). This is
+  enforced with native role maps on the page blueprint (`options.create` and
+  `options.delete` in `site/blueprints/pages/blog.yml`). Role restrictions
+  MUST use these options, not custom hooks or custom dialogs.
+- In practice only one page with the `blog` template exists. Do not create
+  additional pages with the `blog` template.
 - If a content page is ever used as a Panel utility, it MUST use a reserved slug,
   be explicitly `Status: unlisted`, be locked with `options`, be neutralised on
   the frontend and be excluded from the pages cache.

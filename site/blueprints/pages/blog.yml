@@ -2,16 +2,29 @@ title: Blog
 icon: book
 
 # The Blog page is the channel that holds all blog posts.
-# Editors can create and delete posts, but the channel itself stays in place.
+# Required channel pages like this one are set up by admins once after
+# the installation, not by editors: editors can't create or delete the
+# channel page, they just work within it. Both rules are enforced with
+# native, role-based blueprint options (see below). The ordinary create
+# dialog forces the slug to `blog` via `create.slug`.
 create:
   status: unlisted
+  slug: blog
 
 options:
   changeSlug: false
   changeStatus: false
   changeTemplate: false
   changeTitle: false
-  delete: false
+  duplicate: false
+  # Admins set the channel up and can remove it again;
+  # every other role can neither create nor delete it
+  delete:
+    '*': false
+    admin: true
+  create:
+    '*': false
+    admin: true
 
 fields:
   drafts:
