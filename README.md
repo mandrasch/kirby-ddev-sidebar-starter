@@ -138,26 +138,40 @@ This is a common Kirby workflow when editors work in the Panel. Guides and examp
 
 ### Start fresh
 
-To reset a local environment to a clean install (no pages, no posts, no Panel users, no cached HTML), delete the runtime data. In this Composerkit layout there is no classic `content/` folder: pages, site settings and uploaded files live in `data/storage/content/`, and "uploads" are the generated media versions in `public/media/` (files uploaded via the Panel are stored inside their page folders in the content storage).
+To reset a local environment to the state of a fresh clone (no pages, no posts, no Panel users, no caches, no dependencies, no `.env`), remove everything that Git does not track:
 
 ```bash
-# pages, site settings, drafts and uploaded files
-rm -rf data/storage/content/*
+# preview everything that would be removed (dry run, deletes nothing)
+git clean -ndx
 
-# Panel user accounts (Kirby asks you to create a new admin afterwards)
-rm -rf data/storage/accounts/*
-
-# generated thumbnails and media versions
-rm -rf public/media/*
-
-# caches
-rm -rf data/runtime/cache/*
-
-# optional: log out everywhere
-rm -rf data/runtime/sessions/*
+# actually reset: all untracked and ignored files and directories
+git clean -fdx
 ```
 
-The `*` globs keep the tracked `.gitignore` and `.gitkeep` files in place, so the repository stays clean. This reset is destructive and not recoverable from Git — content is never versioned (see above), so pull the production content down first if you need it. The license file (`data/storage/.license`) is not touched. After a reset, re-run the commands from [Create the required pages](#create-the-required-pages) to restore the seeded Home, Blog and Error pages.
+`git clean` never touches tracked files — the reset only deletes what the repository does not manage:
+
+- `data/storage/content/` — pages, site settings, drafts and uploaded files (in this Composerkit layout there is no classic `content/` folder)
+- `data/storage/accounts/` — Panel user accounts
+- `data/storage/backups/` — backup archives
+- `data/runtime/` — caches, logs, sessions
+- `public/media/` — generated thumbnails and media versions
+- `public/dist/`, `vendor/`, `node_modules/`, the Composer-installed plugins in `site/plugins/` — built assets and installed dependencies
+- `.env` and a leftover `.dev` Vite marker
+- the generated parts of `.ddev/` (docker-compose files, mutagen data — `ddev start` recreates them; the tracked `config.yaml` stays)
+- `data/storage/.license` and plugin licenses — **the Kirby license key is deleted too and must be re-entered in the Panel**
+
+Bring the project back up as after a fresh clone:
+
+```bash
+cp .env.example .env
+ddev composer install
+ddev npm install
+ddev npm run build
+```
+
+Then re-run the commands from [Create the required pages](#create-the-required-pages); Kirby asks you to create a new admin on the next Panel visit.
+
+This reset is destructive and not recoverable — content is never versioned (see above), so pull the production content down first if you need it. On the server, never run `git clean -fdx`: `data/` holds persistent production content there (see [Deployment](#deployment)).
 
 ## Frontend: Vite + Tailwind CSS
 
