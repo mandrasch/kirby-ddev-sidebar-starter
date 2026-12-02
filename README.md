@@ -88,7 +88,7 @@ and open your site:
 - **Seeding is the content step the blueprint cannot do.** Three filesystem writes create the pages before the first Panel visit — no PHP, no DDEV, idempotent — the same approach as the [Kirby Baukasten](https://github.com/tobimori/kirby-baukasten) template, identical locally and over SSH on first deployment.
 - **The file layout carries what the blueprint cannot.** `0_home/` sets the Home page's sort position, the bare `blog/` and `error/` folders create those pages as unlisted, the file names (`home.txt`/`blog.txt`/`error.txt`) select the template, and the literal UUIDs keep references stable. Without the error page, Kirby answers 404s with a plain-text exception message instead of the site layout.
 
-## Fresh install test
+### Fresh install test
 
 Clean install from the public repository in a throwaway folder. Run it from a scratch directory such as `~/my-web-projects`, **not** from inside this repository:
 
@@ -118,7 +118,7 @@ ddev delete -Oy
 
 That removes the containers and unregisters the project from the DDEV project list. The folder itself stays on disk; delete it manually if you want.
 
-## Content is not in Git
+### Content is not in Git
 
 The project follows the "content lives on the server" workflow:
 
@@ -136,7 +136,7 @@ This is a common Kirby workflow when editors work in the Panel. Guides and examp
 - [kirby-deploy](https://github.com/arnoson/kirby-deploy) — deploy code and pull content.
 - [Kirby Cookbook: Git-based FTP deploys](https://getkirby.com/docs/cookbook/development-deployment/git-based-ftp-deployment).
 
-### Start fresh
+### Reset the repo
 
 To reset a local environment to the state of a fresh clone (no pages, no posts, no Panel users, no caches, no dependencies, no `.env`), remove everything that Git does not track:
 
@@ -173,13 +173,11 @@ Then re-run the commands from [Create the required pages](#create-the-required-p
 
 This reset is destructive and not recoverable — content is never versioned (see above), so pull the production content down first if you need it. On the server, never run `git clean -fdx`: `data/` holds persistent production content there (see [Deployment](#deployment)).
 
-## Frontend: Vite + Tailwind CSS
+### Frontend: Vite + Tailwind CSS within DDEV
 
 The frontend is built with Vite 8 and Tailwind CSS 4 using [arnoson/kirby-vite](https://github.com/arnoson/kirby-vite).
 
 On a fresh checkout, run `ddev npm install` and `ddev npm run build` once before opening the site.
-
-### Local development with DDEV
 
 Vite runs inside the DDEV web container and is exposed through DDEV's router:
 
@@ -192,7 +190,7 @@ ddev npm run dev
 
 While the dev server runs, `vite-plugin-kirby` writes a `.dev` file in the project root (`VITE_SERVER=…`). The `vite()` helper uses its presence to choose between the dev server and the built assets. The file is generated, gitignored and excluded from deploys. If it is left behind after a crash, the site still points at port 5173 and renders unstyled when Vite is not running — delete `.dev` or run `ddev npm run build`. See the [plugin docs](https://github.com/arnoson/kirby-vite) for details.
 
-### Production build
+#### Production build
 
 ```bash
 ddev npm run build
@@ -205,9 +203,11 @@ This writes the manifest and hashed assets to `public/dist/`. The Vite/Kirby hel
 <?= vite()->css('index.js') ?>
 ```
 
-## Caching
+### Caching
 
-Kirby's full-page cache is switched by a single environment variable (`site/config/config.php`):
+TODO: This is not staticache yet
+
+Kirby's cache is switched by a single environment variable (`site/config/config.php`):
 
 ```php
 'cache' => [
