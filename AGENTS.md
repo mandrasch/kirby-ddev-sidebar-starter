@@ -33,8 +33,6 @@ There is no root `kirby/` directory. Never add one.
   lock diff and commit `composer.json` / `composer.lock`.
 - Do not use `kirby upgrade`, `kirby plugin:install` or the Panel update button;
   they bypass Composer.
-- `site/plugins/staticache` is the only manually vendored plugin (Kirby 6 is not
-  supported by its Composer package yet).
 
 ## Blueprints — required
 

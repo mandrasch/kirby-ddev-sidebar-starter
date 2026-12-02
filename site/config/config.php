@@ -22,10 +22,8 @@ if (!function_exists('env')) {
     }
 }
 
-$viteDev = file_exists(__DIR__ . '/../../.dev');
 $appUrl = env('APP_URL') ?: null;
 $debug = filter_var(env('KIRBY_DEBUG', false), FILTER_VALIDATE_BOOLEAN);
-$kirbyCache = filter_var(env('KIRBY_CACHE', true), FILTER_VALIDATE_BOOLEAN);
 
 // SEO defaults. The canonical base is only set when APP_URL is configured,
 // so a missing environment variable never produces an empty canonical URL.
@@ -87,12 +85,6 @@ return [
             '-',
             'users',
             'system',
-        ],
-    ],
-    'cache' => [
-        'pages' => [
-            'active' => $kirbyCache && $viteDev === false,
-            'type'   => 'static',
         ],
     ],
 ];

@@ -1,6 +1,6 @@
 {
 	"name": "mandrasch/kirby-v6-ddev-demo",
-	"description": "Kirby 6 Composerkit demo with DDEV, Vite, Tailwind CSS and Staticache",
+	"description": "Kirby 6 Composerkit demo with DDEV, Vite and Tailwind CSS",
 	"type": "project",
 	"keywords": [
 		"kirby",

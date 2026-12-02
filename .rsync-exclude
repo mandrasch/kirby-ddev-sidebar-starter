@@ -30,7 +30,6 @@
 /data/runtime/sessions/
 /public/media/
 
-# data/runtime/cache is intentionally NOT excluded.
-# It contains only .gitkeep in the repository, so rsync --delete
-# clears stale Staticache files during deployment. They are
-# regenerated on the next request.
+# data/runtime/cache is intentionally NOT excluded so rsync --delete
+# clears stale cache files during deployment. They are regenerated
+# on the next request.
