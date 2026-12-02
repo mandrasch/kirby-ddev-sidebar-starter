@@ -14,7 +14,7 @@ Made by a developer who worked with Craft CMS beforehand.
 
 - [ ] Let reviewers check for best practice
 - [ ] Verify deployment works (GitHub action)
-- [ ] Add Staticache back once [2.2.0](https://github.com/getkirby/staticache/pull/45) ships Kirby 6 support — then install it with Composer instead of the vendored 2.1.0 copy.
+- [ ] Add Staticache back once [2.2.0](https://github.com/getkirby/staticache/pull/45) ships Kirby 6 support — then install it with Composer.
 
 ### Try Kirby for free
 
