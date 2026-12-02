@@ -11,6 +11,7 @@ It demonstrates:
 - Environment-based configuration via `.env` (phpdotenv)
 - Vite 8 + Tailwind CSS 4 running through DDEV
 - The built-in site view as the pages overview (with a recent-posts list) and a conditional Blog sidebar entry
+- Composer-managed plugins for SEO, redirects, backups and log viewing
 - A fully Composer-managed install: `public/` docroot, CMS in `vendor/`, no `kirby/` folder
 
 🚧 This is work in progress 🚧
@@ -18,7 +19,7 @@ It demonstrates:
 ## TODO
 
 - [ ] Let reviewers check for best practice
-- [x] Is the custom panel area style for blog a good solution? My main goal: Blog posts should have their own sidebar menu entry (like Craft CMS does). — resolved: no custom area or dialog anymore. The **Blog posts** sidebar entry links to the blog page's Panel view (only shown once the page exists), the channel page is created by admins through the ordinary create dialog, and role restrictions are native blueprint options.
+- [x] Is the custom panel area style for blog a good solution? My main goal: Blog posts should have their own sidebar menu entry (like Craft CMS does). — resolved: no custom area or dialog anymore. The **Blog posts** sidebar entry links to the blog page's Panel view (only shown once the page exists), the required channel page is seeded with the README commands (admin-only create dialog as fallback), and role restrictions are native blueprint options.
 - [x] Find a general solution for a Pages overview in the Panel — resolved for this demo: the custom `/panel/pages` area was removed. The built-in site view (`/panel/site`, the `pages` pagelist on `site.yml`) is the pages overview. For larger page trees, [Kirby Explorer](https://plugins.getkirby.com/kirbydesk/kirby-explorer) and [Blueprint Areas](https://plugins.getkirby.com/grommasdietz/blueprint-areas) are still worth a look.
 
 ### Try Kirby for free
@@ -73,6 +74,14 @@ options:
 The Panel reads the same options to decide which buttons to show: nobody sees a delete button for the blog page, and the server rejects any attempt to delete it. Editors can neither create nor delete the channel page — they just work within it, drafting, reviewing and publishing posts. (Editors still *see* "Blog" in the create dialog's template dropdown — Kirby lists accepted blueprints regardless of role — but submitting it fails for them.)
 
 Until the required pages are created, `/` returns Kirby's "home page does not exist" error. That is expected before step 1.
+
+### Editors
+
+An **Editor** role ships with the project (`site/blueprints/users/editor.yml`). Kirby 6 itself only provides the `admin` and `nobody` roles, so this blueprint is what makes an editor account possible at all.
+
+Editors can log in, edit all existing pages and posts, create, edit and publish blog posts. They have **no** access to the Users or System areas, cannot rename the site, and cannot change a page's template. Creation of the required pages and of generic Default pages is admin-only via the native `options.create` role maps in `home.yml`, `default.yml` and `blog.yml` — the sidebar hides the matching entries automatically, because `panel.menu` entries are filtered by the role's `access` permissions.
+
+To test the role locally: create a user with the **Editor** role in the Panel, log in with it in a separate browser profile, and delete the account afterwards. Accounts live in `data/storage/accounts/` and are never committed or deployed.
 
 ## Project structure
 
@@ -181,8 +190,39 @@ This writes the manifest and hashed assets to `public/dist/`. The Vite/Kirby hel
 
 - **Site** is the pages overview in built-in Kirby style: the `pages` pagelist on `site.yml` lists all top-level pages and creates new ones with the **Home**, **Default** or **Blog** template. The **Recent blog posts** list in the sidebar shows the five most recently published posts, and its heading links to the blog page's Panel view natively (via `parent:` — the same mechanism the Kirby starterkit uses for its section links). That link is why the blog page is a required, seeded page. There is no custom `/panel/pages` area.
 - **Blog posts** in the sidebar links to the blog page's Panel view (`/panel/pages/blog`) — a native page view with three pagelists: **Drafts**, **In Review** and **Published** (sorted by date descending). The entry only appears once the blog page exists.
-- The blog page is a required page in the "Roles and required pages" sense: admins create it once through the ordinary create dialog (the blueprint forces the slug to `blog` and creates it as unlisted), and only admins can delete it. Editors can't create or delete it at all — the restrictions are native role maps in `site/blueprints/pages/blog.yml`, not custom code or hooks. The page itself is locked for everyone: no slug, status, template or title changes, no duplicate.
+- The blog page is a required page: it is seeded with the commands above before the first Panel visit, and its blueprint keeps creation as an admin-only fallback (forced slug `blog`, created as unlisted). Deletion is locked for everyone, because the site view's *Recent blog posts* list resolves it as its `parent`. Editors can neither create nor delete it — the restrictions are native role maps in `site/blueprints/pages/blog.yml`, not custom code or hooks.
 - Posts are children of the blog page, so their URLs are `/blog/<slug>` and they appear in sitemaps and canonicals without any custom routes.
+
+## Plugins
+
+All plugins are installed with Composer and land in `site/plugins/` via `getkirby/composer-installer`. That folder is generated and ignored by Git — never edit a plugin there, change its version in `composer.json` instead. `composer install --no-dev` on the server installs them because they are production dependencies.
+
+### SEO — `tobimori/kirby-seo`
+
+- Pinned to `^3.0@rc`: version 2.x refuses to boot on Kirby 6, 3.0 is the first Kirby 6 line and is currently a release candidate.
+- It is **paid for public servers**. Local usage needs no license; activate your license in the Panel under **SEO → Activate**. The signed license file is `data/storage/.tm-licenses` (ignored by Git, excluded from deploys) — activate on the server after the first deployment.
+- `site/config/config.php` sets the canonical base from `APP_URL` and `locale: en_US`. The canonical base is only set when `APP_URL` exists, so a missing variable never produces an empty canonical.
+- `site/snippets/header.php` renders `snippet('seo/head')` (title, description, canonical, robots, Open Graph) and `site/snippets/footer.php` renders `snippet('seo/schemas')` (Schema.org/JSON-LD, a no-op unless `spatie/schema-org` is installed).
+- The site blueprint carries the global SEO tab; `home`, `default`, `blog` and `blog-post` each add their own `seo` tab for page-level overrides. Fields left empty fall back through the plugin's meta cascade.
+
+### Redirects — `distantnative/retour-for-kirby`
+
+- Adds a **Retour** area: rule-based redirects (wildcards, status codes) plus a 404 log of requests that hit nothing.
+- Redirects are stored in `site/config/retour.yml`. That file is **server-owned**: it is ignored by Git and excluded from the rsync deployment, because redirects are managed in the Panel on the live site. The 404 database lives in `data/runtime/logs/retour/log.sqlite` (runtime, ignored).
+- After adding or changing redirects, clear the Staticache pages cache (`ddev exec vendor/bin/kirby clear:cache pages`). Staticache serves already-rendered HTML before Kirby boots, so a cached URL would otherwise ignore the new redirect until the cache is flushed.
+
+### Backups — `sylvainjule/backups` + `bnomei/kirby-janitor`
+
+- Adds a **Backups** area to create, download and delete backups. `sylvainjule/backups` calls Janitor internally, so `bnomei/kirby-janitor` is required (and also available for the `janitor` Panel field type).
+- Backups are ZIPs of Janitor's default roots: `data/storage/accounts/` and `data/storage/content/`. Code is not included — it lives in Git. Archives are written to `data/storage/backups/`; the download button creates a temporary copy in `public/assets/backups-temp/` and removes it when you leave the view.
+- Both paths are ignored by Git, and `data/storage/backups/` is excluded from deployments so `rsync --delete` can never remove your archives.
+- Janitor needs the Kirby CLI, which is why `getkirby/cli` is a production dependency in practice (it is listed as a dev dependency; Janitor requires it transitively).
+
+### Logs — `gearsdigital/periscope-for-kirby` + `johannschopplich/kirbylog`
+
+- **Logs** area reads the `*.log` files in `data/runtime/logs/` (the `logs` root configured in `public/index.php`) with level filters, search and raw download.
+- `kirbylog($value, 'error')` from any template, controller or hook appends an entry to `data/runtime/logs/<Y-m-d>.log`, which is exactly the format the viewer expects.
+- Kirby 6 does not write exception logs to files by itself (failed logins go to `data/storage/accounts/.logins`), so this area only fills up once you log something.
 
 ## Staticache
 
@@ -272,9 +312,11 @@ Commit `composer.json` and `composer.lock` after updates. `vendor/`, the CMS in 
 
 **Do not use** `kirby upgrade`, `kirby plugin:install` or the Panel update button in this setup. Those are for manual/download installs and bypass `composer.lock`.
 
-`getkirby/cli` is installed as a dev dependency and works with the `public/index.php` layout, e.g. for clearing caches.
+`getkirby/cli` is installed as a dev dependency and works with the `public/index.php` layout, e.g. for clearing caches. It is also required at runtime by Janitor (backups), which is why it is present on servers after `composer install --no-dev`.
 
 `site/plugins/staticache` is the single manually vendored plugin. When its Composer package supports Kirby 6, it can be installed with Composer and the folder removed.
+
+Composer-managed plugins: `tobimori/kirby-seo` (`^3.0@rc`), `distantnative/retour-for-kirby`, `sylvainjule/backups`, `bnomei/kirby-janitor`, `gearsdigital/periscope-for-kirby` and `johannschopplich/kirbylog`. Add or upgrade them with `ddev composer require` / `ddev composer update` and commit `composer.json` plus `composer.lock`.
 
 ## Deployment
 
@@ -283,6 +325,9 @@ The GitHub Actions workflow in `.github/workflows/deploy.yml` installs Composer 
 - `data/storage/content/` — content
 - `data/storage/accounts/` — Panel users
 - `data/storage/.license` — license
+- `data/storage/.tm-licenses`, `data/storage/.seo-license` — plugin licenses (SEO)
+- `data/storage/backups/` — backup archives
+- `site/config/retour.yml` — redirects managed in the Panel
 - `data/runtime/logs/`, `data/runtime/sessions/` — runtime state
 - `public/media/` — generated thumbnails
 
@@ -296,6 +341,9 @@ On the server, `data/` must be a persistent directory. With zero-downtime/releas
 ddev composer create-project getkirby/composerkit .
 ddev composer require arnoson/kirby-vite vlucas/phpdotenv
 ddev composer require --dev getkirby/cli
+ddev composer require tobimori/kirby-seo:^3.0@rc distantnative/retour-for-kirby \
+  sylvainjule/backups bnomei/kirby-janitor gearsdigital/periscope-for-kirby \
+  johannschopplich/kirbylog
 ```
 
 Then the Blog blueprints, blocks, Staticache and the Vite/Tailwind setup were added.

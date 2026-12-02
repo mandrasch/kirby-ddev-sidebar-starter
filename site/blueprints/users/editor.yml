@@ -1,0 +1,24 @@
+title: Editor
+description: Writes and publishes content. No access to users, system or site settings.
+
+# Native role permissions (Kirby 6 categories). Page-level restrictions stay
+# on the blueprints themselves (options.create / options.delete), e.g. the
+# required Home and Blog pages are admin-only to create.
+permissions:
+  access:
+    account: true
+    panel: true
+    site: true
+    users: false
+    system: false
+    languages: false
+  site:
+    changeTitle: false
+    update: false
+  users:
+    access: false
+    create: false
+    delete: false
+    changeRole: false
+  pages:
+    changeTemplate: false

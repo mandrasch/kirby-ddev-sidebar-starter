@@ -22,6 +22,10 @@
 /data/storage/content/
 /data/storage/accounts/
 /data/storage/.license
+/data/storage/.tm-licenses
+/data/storage/.seo-license
+/data/storage/backups/
+/site/config/retour.yml
 /data/runtime/logs/
 /data/runtime/sessions/
 /public/media/

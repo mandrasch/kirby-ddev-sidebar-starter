@@ -4,5 +4,7 @@
       © <?= date('Y') ?> <?= $site->title()->or('Site')->esc() ?>
     </div>
   </footer>
+  <?php // Schema.org / JSON-LD output (a no-op unless spatie/schema-org is installed) ?>
+  <?= snippet('seo/schemas') ?>
 </body>
 </html>

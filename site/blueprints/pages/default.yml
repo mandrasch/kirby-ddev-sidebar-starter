@@ -1,6 +1,13 @@
 title: Default Page
 icon: 📝
 
+options:
+  # content editors work with existing pages; new generic pages are
+  # created by admins only
+  create:
+    '*': false
+    admin: true
+
 fields:
   blocks:
     extends: fields/blocks
@@ -16,13 +23,17 @@ fields:
   files:
     type: filelist
 
-columns:
-  main:
-    width: 2/3
-    fields:
-      - blocks
-  sidebar:
-    width: 1/3
-    fields:
-      - pages
-      - files
+tabs:
+  content:
+    label: Content
+    columns:
+      main:
+        width: 2/3
+        fields:
+          - blocks
+      sidebar:
+        width: 1/3
+        fields:
+          - pages
+          - files
+  seo: seo

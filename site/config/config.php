@@ -27,9 +27,33 @@ $appUrl = env('APP_URL') ?: null;
 $debug = filter_var(env('KIRBY_DEBUG', false), FILTER_VALIDATE_BOOLEAN);
 $kirbyCache = filter_var(env('KIRBY_CACHE', true), FILTER_VALIDATE_BOOLEAN);
 
+// SEO defaults. The canonical base is only set when APP_URL is configured,
+// so a missing environment variable never produces an empty canonical URL.
+$seoOptions = [
+    'locale' => 'en_US',
+];
+
+if ($appUrl !== null) {
+    $seoOptions['canonical'] = ['base' => $appUrl];
+}
+
 return [
     'debug' => $debug,
     'url' => $appUrl,
+    // SEO plugin (tobimori/kirby-seo). Canonical, locale and the generated
+    // metadata are configured here; the Panel tab is added per blueprint.
+    'tobimori.seo' => $seoOptions,
+    // Log viewer (gearsdigital/periscope-for-kirby). Shows the daily files
+    // written by kirbylog() in data/runtime/logs (Kirby's `logs` root).
+    'gearsdigital.periscope' => [
+        'folders' => [
+            [
+                'label'   => 'Kirby',
+                'path'    => fn () => kirby()->root('logs'),
+                'pattern' => '*.log',
+            ],
+        ],
+    ],
     'panel' => [
         'menu' => [
             'site' => [
@@ -52,6 +76,14 @@ return [
                 'menu' => fn (...$args): bool =>
                     kirby()->page('blog') !== null,
             ],
+            '-',
+            // Plugin areas. Area access permissions and their own `menu`
+            // callbacks hide them for roles without access; entries whose
+            // plugin is not installed are skipped automatically.
+            'retour',
+            'backups',
+            'seo',
+            'log-viewer',
             '-',
             'users',
             'system',

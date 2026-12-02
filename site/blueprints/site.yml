@@ -38,13 +38,19 @@ fields:
     create: false
     empty: No blog posts yet
 
-columns:
-  main:
-    width: 2/3
-    fields:
-      - title
-      - pages
-  recent:
-    width: 1/3
-    fields:
-      - recentPosts
+tabs:
+  content:
+    label: Content
+    columns:
+      main:
+        width: 2/3
+        fields:
+          - title
+          - pages
+      recent:
+        width: 1/3
+        fields:
+          - recentPosts
+  # SEO defaults for the whole site (meta templates, descriptions, social
+  # images, robots). Pages without their own SEO fields fall back to these.
+  seo: seo

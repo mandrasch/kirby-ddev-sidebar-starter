@@ -11,12 +11,22 @@ options:
   changeStatus: false
   changeTemplate: false
   delete: false
+  # required page: admins seed it (README) or re-create it through the
+  # create dialog, editors never create it
+  create:
+    '*': false
+    admin: true
 
 fields:
   blocks:
     extends: fields/blocks
 
-columns:
-  - width: 1/1
-    fields:
-      - blocks
+tabs:
+  content:
+    label: Content
+    columns:
+      main:
+        width: 1/1
+        fields:
+          - blocks
+  seo: seo

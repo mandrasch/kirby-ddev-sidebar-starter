@@ -28,6 +28,15 @@ Icon
 /vendor
 /site/plugins/kirby-vite/
 
+# Composer-installed plugins
+# (see composer.json, never edited or committed)
+/site/plugins/kirby-seo/
+/site/plugins/retour/
+/site/plugins/backups/
+/site/plugins/kirby-janitor/
+/site/plugins/periscope-for-kirby/
+/site/plugins/kirbylog/
+
 # Content is managed locally and on the production server.
 # It is intentionally not part of the repository.
 # -----------------------------------------------------
@@ -53,6 +62,18 @@ Icon
 # -------------
 
 /data/storage/.license
+/data/storage/.tm-licenses
+/data/storage/.seo-license
+
+# Plugin runtime data
+# -------------
+
+# Janitor backups (accounts + content, never public)
+/data/storage/backups/
+# Backups plugin: temporary download copies
+/public/assets/backups-temp/
+# Retour redirects are managed in the Panel on the server
+/site/config/retour.yml
 
 # Environment
 # -------------

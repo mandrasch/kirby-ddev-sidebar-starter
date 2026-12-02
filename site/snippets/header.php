@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><?= $site->title()->or('Site')->esc() ?> | <?= $page->title()->esc() ?></title>
+  <?php // title, meta description, canonical, robots and Open Graph tags ?>
+  <?= snippet('seo/head') ?>
   <?= vite()->js('index.js', ['defer' => true]) ?>
   <?= vite()->css('index.js') ?>
 </head>
