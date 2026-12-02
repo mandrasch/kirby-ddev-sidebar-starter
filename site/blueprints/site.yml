@@ -26,6 +26,7 @@ fields:
   # The query is null-safe: before the blog page exists, the list simply
   # shows its empty state instead of an error. Its sort (date desc)
   # matches the channel lists and the frontend (templates/blog.php).
+  # The help link opens the blog page's Panel view (full page reload).
   recentPosts:
     type: pagelist
     label: Recent blog posts
@@ -33,6 +34,7 @@ fields:
     limit: 5
     create: false
     empty: No blog posts yet
+    help: "[Manage all posts](/panel/pages/blog)"
 
 columns:
   main:
