@@ -18,9 +18,9 @@ There is no root `kirby/` directory. Never add one.
 - Content lives in `data/storage/content/` and MUST NOT be committed to Git.
 - Accounts, runtime files, the license and `public/media/` MUST NOT be
   committed either.
-- The repository ships no demo content. Home, Blog and pages are created in the
-  Panel. Required channel pages like the Blog page are created by admins once
-  after setup, not by editors (see "Panel navigation").
+- The repository ships no demo content. Required pages (Home, Blog) are seeded
+  with the bash commands documented in the README ("Required pages and roles")
+  before the first Panel visit; all other pages are created in the Panel.
 - Back up production content separately; Git only versions code.
 
 ## Dependencies and updates
@@ -100,6 +100,11 @@ but new and edited blueprints MUST use the v6 format.
 - Sorting MUST match: the `sortBy` of a `pagelist` (e.g. the blog lists in
   `site/blueprints/pages/blog.yml`) and the frontend sort MUST use the same
   key and direction.
+- The required-pages seed commands in the README's install instructions
+  mirror the blueprints. Whenever a required page's slug, template, intended
+  status or the set of required pages itself changes in a blueprint, the
+  README commands MUST be updated in the same change. Check them in every
+  change that touches `site/blueprints/pages/*`.
 
 ### 7. Panel navigation
 
@@ -109,12 +114,17 @@ but new and edited blueprints MUST use the v6 format.
 - The Blog menu entry links to the blog page's Panel view (`pages/blog`) and
   is defined in `site/config/config.php`. It only appears once the blog page
   exists.
-- Required channel pages like the blog page are created by admins once after
-  setup via the ordinary create dialog, not by editors; editors can't delete
-  them either, they just work within them (create and edit posts). This is
-  enforced with native role maps on the page blueprint (`options.create` and
-  `options.delete` in `site/blueprints/pages/blog.yml`). Role restrictions
-  MUST use these options, not custom hooks or custom dialogs.
+- Required pages (Home, Blog) are seeded with the bash commands in the README
+  ("Required pages and roles") before the first Panel visit — locally and,
+  identically, on the server's first deployment via SSH. The commands are
+  blueprint-coupled; see the sync rule in section 6.
+- Deletion of the blog page is locked for everyone (`options.delete: false`):
+  the Recent blog posts list on the site view resolves it as `parent`, so
+  removing it would break the site view. Creation stays admin-only via the
+  role map (`options.create`) as the Panel fallback to seeding; editors can
+  neither create nor delete the channel page, they just work within it
+  (create and edit posts). Role restrictions MUST use native options, not
+  custom hooks or custom dialogs.
 - In practice only one page with the `blog` template exists. Do not create
   additional pages with the `blog` template.
 - If a content page is ever used as a Panel utility, it MUST use a reserved slug,
@@ -128,4 +138,5 @@ but new and edited blueprints MUST use the v6 format.
 - [ ] shared `fields/` blueprints contain no hardcoded page queries
 - [ ] blueprint ↔ template ↔ snippet coverage verified
 - [ ] Panel `sortBy` equals frontend sort
+- [ ] README seed commands match the required-page blueprints
 - [ ] no content, accounts, runtime, license, media or vendor files committed

@@ -23,18 +23,20 @@ fields:
         - error
 
   # The five most recently published posts, shown on the site dashboard.
-  # The query is null-safe: before the blog page exists, the list simply
-  # shows its empty state instead of an error. Its sort (date desc)
-  # matches the channel lists and the frontend (templates/blog.php).
-  # The help link opens the blog page's Panel view (full page reload).
+  # The `parent` gives the list heading its native link to the blog page's
+  # Panel view — the blog page is therefore a required page and is seeded
+  # with the bash commands from the README ("Required pages and roles")
+  # before the first Panel visit.
   recentPosts:
     type: pagelist
     label: Recent blog posts
-    query: site.index.filterBy('template', 'blog-post').listed().sortBy('date', 'desc')
+    parent: kirby.page('blog')
+    blueprints: blog-post
+    status: listed
+    sortBy: date desc
     limit: 5
     create: false
     empty: No blog posts yet
-    help: "[Manage all posts](/panel/pages/blog)"
 
 columns:
   main:

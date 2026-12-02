@@ -5,7 +5,7 @@ A small Kirby 6 project based on the official [Composerkit](https://github.com/g
 It demonstrates:
 
 - Kirby 6 blueprints with root-level fields and field-based layouts
-- A Blog channel page with native pagelists for drafts, review and published posts, set up by admins once and enforced with role-based blueprint options
+- A Blog channel page with native pagelists for drafts, review and published posts, seeded as a required page and protected by role-based blueprint options
 - Inline blocks for headlines, writer, textarea and images
 - Staticache served before Kirby boots (PHP loader)
 - Environment-based configuration via `.env` (phpdotenv)
@@ -40,29 +40,39 @@ Open:
 - Site: `https://kirby-v6-ddev-demo.ddev.site`
 - Panel: `https://kirby-v6-ddev-demo.ddev.site/panel`
 
-There is **no demo content**. On the first visit to the Panel, Kirby asks you to create an admin account. Then create the site structure in the Panel:
+There is **no demo content**. Create the required pages first, then open the Panel:
 
-1. Create a **Home** page with the **Home** template (via the **Pages** list on the site view).
-2. Create a **Blog** page with the **Blog** template. **One page with the Blog template must be created first** — it is the channel that holds all blog posts and is created exactly once per environment. The create dialog forces the slug to `blog` and creates it as unlisted.
+1. Run the two bash commands from the **Required pages and roles** section below — they create the **Home** and **Blog** pages.
+2. Open the Panel. On the first visit, Kirby asks you to create an admin account.
 3. Add blog posts on the blog page (**Drafts**, **In Review**, **Published**).
 
-## Roles and required pages
+## Required pages and roles
 
-Required pages like the Blog channel are part of the setup, not of the daily editorial work: **admins create them once after setup, editors never do.** Editors can't delete them either — they just work within them, drafting, reviewing and publishing posts. Both rules are enforced with native, role-based blueprint options on `site/blueprints/pages/blog.yml`, not with custom code:
+**Home** and **Blog** are required pages — the Panel itself depends on them: the *Recent blog posts* list on the site view resolves `parent: kirby.page('blog')` when its props are rendered, and Kirby renders field props without a per-field safety net, so a missing blog page would break the whole site view (the very screen you'd need to fix it). Both pages are therefore **seeded with bash before the first Panel visit** — the same approach as the [Kirby Baukasten](https://github.com/tobimori/kirby-baukasten):
 
-```yaml
-options:
-  delete:
-    '*': false
-    admin: true
-  create:
-    '*': false
-    admin: true
+```bash
+mkdir -p data/storage/content/0_home && printf 'Title: Home\n\n----\n\nUuid: home\n' > data/storage/content/0_home/home.txt
+mkdir -p data/storage/content/blog && printf 'Title: Blog\n\n----\n\nUuid: blog\n' > data/storage/content/blog/blog.txt
 ```
 
-The Panel reads the same options to decide which buttons to show: editors don't see the channel page's delete button, and the server rejects editor attempts to create or delete it with a clear permission error. (Editors still *see* "Blog" in the create dialog's template dropdown — Kirby lists accepted blueprints regardless of role — but submitting it fails for them.) Editors can still create posts under the blog page as usual.
+Plain filesystem writes — no PHP, no DDEV involved: run them in the project root locally, and identically on the server's **first deployment via SSH**. `0_home/` creates a listed Home page (the number is its sort position), the bare `blog/` folder creates the unlisted channel page; the content file name encodes the template (`home.txt`/`blog.txt`), and the literal UUIDs are the baukasten-proven pattern. The commands are idempotent — re-run them any time, including after a [start fresh](#start-fresh) reset.
 
-Until a Home page exists, `/` returns Kirby's "home page does not exist" error. That is expected for a clean install.
+**Why seeding instead of creating pages manually in the Panel?** That works too — admins may create both pages via the ordinary create dialog, and the role maps below govern it — but then the recent-posts list would have to fall back to a defensive query and its link would become a plain anchor that reloads the page instead of navigating within the Panel. Seeding buys zero-touch kickoffs on every clone **and** the native heading link, which is the right trade for a base template with repeated deployments.
+
+The channel page is required infrastructure either way, so its blueprint locks it down:
+
+```yaml
+# site/blueprints/pages/blog.yml
+options:
+  delete: false        # required page: seeded, never deleted via the Panel
+  create:
+    '*': false         # editors can't create the channel page
+    admin: true        # admins may re-create it via the create dialog (fallback)
+```
+
+The Panel reads the same options to decide which buttons to show: nobody sees a delete button for the blog page, and the server rejects any attempt to delete it. Editors can neither create nor delete the channel page — they just work within it, drafting, reviewing and publishing posts. (Editors still *see* "Blog" in the create dialog's template dropdown — Kirby lists accepted blueprints regardless of role — but submitting it fails for them.)
+
+Until the required pages are created, `/` returns Kirby's "home page does not exist" error. That is expected before step 1.
 
 ## Project structure
 
@@ -117,7 +127,7 @@ ddev exec vendor/bin/kirby clear:cache pages
 rm -rf data/runtime/sessions/*
 ```
 
-The `*` globs keep the tracked `.gitignore` and `.gitkeep` files in place, so the repository stays clean. This reset is destructive and not recoverable from Git — content is never versioned (see above), so pull the production content down first if you need it. The license file (`data/storage/.license`) is not touched.
+The `*` globs keep the tracked `.gitignore` and `.gitkeep` files in place, so the repository stays clean. This reset is destructive and not recoverable from Git — content is never versioned (see above), so pull the production content down first if you need it. The license file (`data/storage/.license`) is not touched. After a reset, re-run the required-pages commands from [Required pages and roles](#required-pages-and-roles) to restore the seeded Home and Blog pages.
 
 ## Environment variables
 
@@ -169,7 +179,7 @@ This writes the manifest and hashed assets to `public/dist/`. The Vite/Kirby hel
 
 ## Panel navigation
 
-- **Site** is the pages overview in built-in Kirby style: the `pages` pagelist on `site.yml` lists all top-level pages and creates new ones with the **Home**, **Default** or **Blog** template. The **Recent blog posts** list in the sidebar shows the five most recently published posts — its query is null-safe, so it shows an empty state until the blog page and posts exist — and its **Manage all posts** link opens the blog page's Panel view. There is no custom `/panel/pages` area.
+- **Site** is the pages overview in built-in Kirby style: the `pages` pagelist on `site.yml` lists all top-level pages and creates new ones with the **Home**, **Default** or **Blog** template. The **Recent blog posts** list in the sidebar shows the five most recently published posts, and its heading links to the blog page's Panel view natively (via `parent:` — the same mechanism the Kirby starterkit uses for its section links). That link is why the blog page is a required, seeded page. There is no custom `/panel/pages` area.
 - **Blog posts** in the sidebar links to the blog page's Panel view (`/panel/pages/blog`) — a native page view with three pagelists: **Drafts**, **In Review** and **Published** (sorted by date descending). The entry only appears once the blog page exists.
 - The blog page is a required page in the "Roles and required pages" sense: admins create it once through the ordinary create dialog (the blueprint forces the slug to `blog` and creates it as unlisted), and only admins can delete it. Editors can't create or delete it at all — the restrictions are native role maps in `site/blueprints/pages/blog.yml`, not custom code or hooks. The page itself is locked for everyone: no slug, status, template or title changes, no duplicate.
 - Posts are children of the blog page, so their URLs are `/blog/<slug>` and they appear in sitemaps and canonicals without any custom routes.
