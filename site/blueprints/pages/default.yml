@@ -1,12 +1,10 @@
 title: Default Page
 icon: 📝
 
-options:
-  # content editors work with existing pages; new generic pages are
-  # created by admins only
-  create:
-    '*': false
-    admin: true
+# Generic pages are creatable by admins and editors alike — the
+# default `options.create` (true for every role) applies. Only the
+# required pages (Home, Blog, Error) are locked on their own blueprints
+# and seeded via the README instead.
 
 fields:
   blocks:
