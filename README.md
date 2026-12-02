@@ -12,9 +12,26 @@ Made by a developer who worked with Craft CMS beforehand.
 
 ## TODO
 
+- [ ] Implement good content blocks builder, use JS support for block rendering? (e.g. test image gallery)
+- [ ] Menu integration (plugin?)
 - [ ] Let reviewers check for best practice
 - [ ] Verify deployment works (GitHub action)
-- [ ] Add Staticache back once [2.2.0](https://github.com/getkirby/staticache/pull/45) ships Kirby 6 support — then install it with Composer.
+- [ ] Add Staticache back once [2.2.0](https://github.com/getkirby/staticache/pull/45) ships Kirby 6 support — then install it with Composer and replace the `cache.pages` fallback from the [Caching](#caching) section.
+- [ ] Replace `tobimori/kirby-seo ^3.0@rc` with the stable release once it ships.
+- [ ] compare SEO solutions, e.g. https://github.com/bnomei/kirby-seo
+- [ ] multi-language; or not needed? enable optionally?
+- [ ] simplestats?
+- [ ] cookie consent?
+- [ ] Log viewer: re-check if a logging + log viewer combo (e.g. kirbylog + periscope) is useful to inspect `error.log`-style logs; if so, wire `kirbylog()` to actual error events first (both removed — nothing ever wrote a log file).
+- [ ] Sub-pages: check if children of a Default page can be surfaced another way (e.g. a Panel menu entry linking to the page view) — the sidebar pages list was removed because its create button could never show up.
+- [ ] Blog channel page: consider adding content fields (intro text) for editors.
+- [ ] `num: date` vs `num: datetime` for posts — same-day posts share a day-level sorting number.
+- [ ] Frontend polish: responsive images for image blocks (`srcset` + `thumbs` config, `loading="lazy"`, `width`/`height`).
+- [ ] Add a favicon.
+- [ ] `home.php` duplicates `default.php`; the page title `<h1>` can double up with a first headline block.
+- [ ] `blog.php`: filter listed children by the `blog-post` template.
+- [ ] Localized date output — `F j, Y` is English-only.
+- [ ] Blog post `author` field: default to the current user.
 
 ### Try Kirby for free
 
@@ -30,16 +47,25 @@ ddev npm install
 ddev npm run build
 ```
 
-Create the required pages via bash:
+### Create the required pages
 
 ```bash
 mkdir -p data/storage/content/0_home && printf 'Title: Home\n\n----\n\nUuid: home\n' > data/storage/content/0_home/home.txt
 mkdir -p data/storage/content/blog && printf 'Title: Blog\n\n----\n\nUuid: blog\n' > data/storage/content/blog/blog.txt
+mkdir -p data/storage/content/error && printf 'Title: Page not found\n\n----\n\nUuid: error\n\n----\n\nText: The requested page could not be found.\n' > data/storage/content/error/error.txt
 ```
+
+**No seeding needed for roles.** The `editor` role exists automatically — every file in `site/blueprints/users/*.yml` registers a role. Users themselves are created in the Panel: the first one becomes the admin, an editor can be added afterwards (Users area → Add).
+
+**Creation rights.** The Pages overview only offers creating generic **Default** pages, and only admins can actually create them (role map in `site/blueprints/pages/default.yml` — editors work on existing pages and blog posts). The required **Home**, **Blog** and **Error** pages are never created in the Panel: they are seeded with the commands above, and recovery means re-running them (locally or via SSH on the server).
+
+### Claim your admin user
 
 Open the panel to create your admin user:
 
 - https://kirby-v6-ddev-demo.ddev.site/panel
+
+### Vi(t)ew your site
 
 To view your site, run `Vite`
 
@@ -51,17 +77,19 @@ and open your site:
 
 - https://kirby-v6-ddev-demo.ddev.site/
 
-### Why do i need to create required pages?
+## Technical documentation
+
+### Why do i need to create required pages on first install/deploy?
 
 - **A blueprint is only a schema.** It defines fields, sections and options for a template — it does not create a page. A page exists only once there is a folder and content file under `data/storage/content/`.
 - **Content is not in Git.** The repository ships blueprints, templates and snippets, but no content — it lives on the server and is excluded from Git. A fresh clone or first deployment therefore has the `home` and `blog` blueprints but none of the pages they describe.
 - **The Panel depends on them.** The _Recent blog posts_ list on the site view resolves `parent: kirby.page('blog')` while its props are rendered, without a per-field safety net, so a missing blog page breaks the site view — the very screen you would use to create it.
-- **Seeding is the content step the blueprint cannot do.** Two filesystem writes create the pages before the first Panel visit — no PHP, no DDEV, idempotent — the same approach as the [Kirby Baukasten](https://github.com/tobimori/kirby-baukasten) template, identical locally and over SSH on first deployment.
-- **The file layout carries what the blueprint cannot.** `0_home/` sets the Home page's sort position, the bare `blog/` folder creates the channel page as unlisted, the file names (`home.txt`/`blog.txt`) select the template, and the literal UUIDs keep references stable.
+- **Seeding is the content step the blueprint cannot do.** Three filesystem writes create the pages before the first Panel visit — no PHP, no DDEV, idempotent — the same approach as the [Kirby Baukasten](https://github.com/tobimori/kirby-baukasten) template, identical locally and over SSH on first deployment.
+- **The file layout carries what the blueprint cannot.** `0_home/` sets the Home page's sort position, the bare `blog/` and `error/` folders create those pages as unlisted, the file names (`home.txt`/`blog.txt`/`error.txt`) select the template, and the literal UUIDs keep references stable. Without the error page, Kirby answers 404s with a plain-text exception message instead of the site layout.
 
 ## Fresh install test
 
-Simulates a clean install from the public repository in a throwaway folder. Run it from a scratch directory such as `~/my-web-projects`, **not** from inside this repository:
+Clean install from the public repository in a throwaway folder. Run it from a scratch directory such as `~/my-web-projects`, **not** from inside this repository:
 
 ```bash
 DIR="kirby6-fresh-$(date +%Y%m%d-%H%M%S)" && \
@@ -71,6 +99,7 @@ printf 'name: %s\n' "$DIR" > .ddev/config.local.yaml && \
 cp .env.example .env && \
 mkdir -p data/storage/content/0_home && printf 'Title: Home\n\n----\n\nUuid: home\n' > data/storage/content/0_home/home.txt && \
 mkdir -p data/storage/content/blog && printf 'Title: Blog\n\n----\n\nUuid: blog\n' > data/storage/content/blog/blog.txt && \
+mkdir -p data/storage/content/error && printf 'Title: Page not found\n\n----\n\nUuid: error\n\n----\n\nText: The requested page could not be found.\n' > data/storage/content/error/error.txt && \
 ddev start -y && \
 ddev exec 'sed -i "s|^APP_URL=.*|APP_URL=$DDEV_PRIMARY_URL|" .env' && \
 ddev composer install && \
@@ -79,11 +108,6 @@ ddev npm run build && \
 echo 'Nice, ready to launch!' && \
 ddev launch /panel
 ```
-
-- The clone tests the pushed state of `main`.
-- `DIR` becomes the DDEV project name; the pinned `name` in `.ddev/config.yaml` is overridden in the gitignored `.ddev/config.local.yaml`, so the test can run alongside the original project.
-- `APP_URL` is corrected inside the container (`ddev exec`), so the block works on macOS and Linux.
-- The seed commands mirror [Required pages and roles](#required-pages-and-roles); update both when the required pages change.
 
 Cleanup once you are done — run this **inside the test folder**, since `ddev delete` acts on the project in the current directory:
 
@@ -132,7 +156,7 @@ rm -rf data/runtime/cache/*
 rm -rf data/runtime/sessions/*
 ```
 
-The `*` globs keep the tracked `.gitignore` and `.gitkeep` files in place, so the repository stays clean. This reset is destructive and not recoverable from Git — content is never versioned (see above), so pull the production content down first if you need it. The license file (`data/storage/.license`) is not touched. After a reset, re-run the required-pages commands from [Required pages and roles](#required-pages-and-roles) to restore the seeded Home and Blog pages.
+The `*` globs keep the tracked `.gitignore` and `.gitkeep` files in place, so the repository stays clean. This reset is destructive and not recoverable from Git — content is never versioned (see above), so pull the production content down first if you need it. The license file (`data/storage/.license`) is not touched. After a reset, re-run the commands from [Create the required pages](#create-the-required-pages) to restore the seeded Home, Blog and Error pages.
 
 ## Frontend: Vite + Tailwind CSS
 
@@ -151,6 +175,8 @@ ddev npm run dev
 - Kirby site: `https://kirby-v6-ddev-demo.ddev.site`
 - Vite dev server: `https://kirby-v6-ddev-demo.ddev.site:5173`
 
+While the dev server runs, `vite-plugin-kirby` writes a `.dev` file in the project root (`VITE_SERVER=…`). The `vite()` helper uses its presence to choose between the dev server and the built assets. The file is generated, gitignored and excluded from deploys. If it is left behind after a crash, the site still points at port 5173 and renders unstyled when Vite is not running — delete `.dev` or run `ddev npm run build`. See the [plugin docs](https://github.com/arnoson/kirby-vite) for details.
+
 ### Production build
 
 ```bash
@@ -164,24 +190,33 @@ This writes the manifest and hashed assets to `public/dist/`. The Vite/Kirby hel
 <?= vite()->css('index.js') ?>
 ```
 
-## Panel navigation
+## Caching
 
-- **Site** is the pages overview in built-in Kirby style: the `pages` pagelist on `site.yml` lists all top-level pages and creates new ones with the **Home**, **Default** or **Blog** template. The **Recent blog posts** list in the sidebar shows the five most recently published posts, and its heading links to the blog page's Panel view natively (via `parent:` — the same mechanism the Kirby starterkit uses for its section links). That link is why the blog page is a required, seeded page. There is no custom `/panel/pages` area.
-- **Blog posts** in the sidebar links to the blog page's Panel view (`/panel/pages/blog`) — a native page view with three pagelists: **Drafts**, **In Review** and **Published** (sorted by date descending). The entry only appears once the blog page exists.
-- The blog page is a required page: it is seeded with the commands above before the first Panel visit, and its blueprint keeps creation as an admin-only fallback (forced slug `blog`, created as unlisted). Deletion is locked for everyone, because the site view's _Recent blog posts_ list resolves it as its `parent`. Editors can neither create nor delete it — the restrictions are native role maps in `site/blueprints/pages/blog.yml`, not custom code or hooks.
-- Posts are children of the blog page, so their URLs are `/blog/<slug>` and they appear in sitemaps and canonicals without any custom routes.
+Kirby's full-page cache is switched by a single environment variable (`site/config/config.php`):
+
+```php
+'cache' => [
+    'pages' => [
+        'active' => $isProduction,
+    ],
+],
+```
+
+- `KIRBY_ENVIRONMENT=production` enables the pages cache; the default is `production` (a server that forgets the variable gets caching — the safe direction). The local `.env` ships with `KIRBY_ENVIRONMENT=local`.
+- Kirby flushes the pages cache automatically whenever content changes in the Panel, and it skips non-GET requests on its own.
+- To test the cache locally, set `KIRBY_ENVIRONMENT=production` (and `KIRBY_DEBUG=false`) in your `.env`, reload a page and look into `data/runtime/cache/<host>/pages/`.
+- Deployments sync `data/runtime/cache` on purpose (see `.rsync-exclude`): `rsync --delete` clears stale cache files on every deploy.
+- Once Staticache ships Kirby 6 support (see TODO), it replaces this file-based fallback.
 
 ## Plugins
 
-| Plugin | What it adds | Notes |
-| --- | --- | --- |
-| `arnoson/kirby-vite` — Vite | `vite()` helper, dev server, manifest assets | Composer; see [Frontend](#frontend-vite--tailwind-css) |
-| `tobimori/kirby-seo` — SEO | Meta, Open Graph, JSON-LD, SEO tab on `home`, `default`, `blog`, `blog-post` | Paid for public servers; license in `data/storage/.tm-licenses` (ignored); canonical base from `APP_URL` |
-| `distantnative/retour-for-kirby` — Redirects | Retour area: redirect rules + 404 log | `site/config/retour.yml` is server-owned (ignored, excluded from deploys) |
-| `sylvainjule/backups` — Backups | Backups area: create, download, delete ZIPs | Archives in `data/storage/backups/` (excluded from deploys); temp downloads in `public/assets/backups-temp/` |
-| `bnomei/kirby-janitor` — Janitor | Backup engine and `janitor` field type | Required by Backups; needs `getkirby/cli` |
-| `gearsdigital/periscope-for-kirby` — Logs | Logs area for `data/runtime/logs/*.log` | Level filters, search, raw download |
-| `johannschopplich/kirbylog` — kirbylog | `kirbylog()` writes daily log files | Feeds the Logs area; Kirby 6 writes no exception logs by itself |
+| Plugin                                       | What it adds                                                                 | Notes                                                                                                                                   |
+| -------------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `arnoson/kirby-vite` — Vite                  | `vite()` helper, dev server, manifest assets                                 | Composer; see [Frontend](#frontend-vite--tailwind-css)                                                                                  |
+| `tobimori/kirby-seo` — SEO                   | Meta, Open Graph, JSON-LD, SEO tab on `home`, `default`, `blog`, `blog-post` | Paid for public servers; license in `data/storage/.tm-licenses` (ignored); canonical base from `APP_URL`; currently pinned to `^3.0@rc` |
+| `distantnative/retour-for-kirby` — Redirects | Retour area: redirect rules + 404 log                                        | `site/config/retour.yml` is server-owned (ignored, excluded from deploys)                                                               |
+| `sylvainjule/backups` — Backups              | Backups area: create, download, delete ZIPs                                  | Archives in `data/storage/backups/` (excluded from deploys); temp downloads in `public/assets/backups-temp/`                            |
+| `bnomei/kirby-janitor` — Janitor             | Backup engine and `janitor` field type                                       | Required by Backups; `getkirby/cli` is a direct (non-dev) dependency of this project for that reason                                    |
 
 ## Deployment
 
@@ -202,17 +237,27 @@ The GitHub Actions workflow in `.github/workflows/deploy.yml` installs Composer 
 
 On the server, `data/` must be a persistent directory. With zero-downtime/release deploys, add `data/` (and `public/media/`) as shared directories. Never run `rsync --delete` or `git clean -fdx` over `data/` without excluding it.
 
+The server's `.env` is never deployed (it is excluded like your local one) — create it yourself on the first deployment:
+
+```bash
+APP_URL=https://your-domain.tld
+KIRBY_DEBUG=false
+KIRBY_ENVIRONMENT=production
+```
+
 ## How was this created
 
 ```bash
 ddev composer create-project getkirby/composerkit .
 ddev composer require arnoson/kirby-vite vlucas/phpdotenv
-ddev composer require --dev getkirby/cli
+ddev composer require getkirby/cli
 ddev composer require tobimori/kirby-seo:^3.0@rc distantnative/retour-for-kirby \
   sylvainjule/backups bnomei/kirby-janitor gearsdigital/periscope-for-kirby \
   johannschopplich/kirbylog
 ...
 ```
+
+(The log viewer plugins were later removed again — see TODO. `getkirby/cli` moved from `--dev` to the regular dependencies because the Backups feature needs it on the server.)
 
 Then the Blog blueprints, blocks and the Vite/Tailwind setup were added.
 

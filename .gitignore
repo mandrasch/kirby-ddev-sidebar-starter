@@ -34,8 +34,6 @@ Icon
 /site/plugins/retour/
 /site/plugins/backups/
 /site/plugins/kirby-janitor/
-/site/plugins/periscope-for-kirby/
-/site/plugins/kirbylog/
 
 # Content is managed locally and on the production server.
 # It is intentionally not part of the repository.

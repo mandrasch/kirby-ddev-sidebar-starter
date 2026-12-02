@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <?php // title, meta description, canonical, robots and Open Graph tags ?>
   <?= snippet('seo/head') ?>
+  <?php // In dev Vite injects the CSS via JavaScript, so the first paint is
+        // unstyled (white flash on every page load). Link the dev stylesheet
+        // so it is render-blocking like the production build. ?>
+  <?php if (vite()->isDev()): ?>
+    <?= vite()->css('index.css') ?>
+  <?php endif ?>
   <?= vite()->js('index.js', ['defer' => true]) ?>
   <?= vite()->css('index.js') ?>
 </head>

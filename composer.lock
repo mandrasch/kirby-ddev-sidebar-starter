@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4fa641ec0f6e6e1e5b7b0fcc933522a2",
+    "content-hash": "b1147a34ddabba7a242c587a63157eee",
     "packages": [
         {
             "name": "arnoson/kirby-vite",
@@ -558,44 +558,6 @@
             ],
             "time": "2026-11-09T23:30:17+00:00",
             "published-time": "2026-11-09T23:32:45+00:00"
-        },
-        {
-            "name": "gearsdigital/periscope-for-kirby",
-            "version": "v1.1.2",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/gearsdigital/periscope-for-kirby.git",
-                "reference": "fa6fc07d4fe7c2405f19462d162b5897f2b72a2d"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/gearsdigital/periscope-for-kirby/zipball/fa6fc07d4fe7c2405f19462d162b5897f2b72a2d",
-                "reference": "fa6fc07d4fe7c2405f19462d162b5897f2b72a2d",
-                "shasum": ""
-            },
-            "require": {
-                "getkirby/composer-installer": "^1.2",
-                "php": ">=8.3"
-            },
-            "require-dev": {
-                "getkirby/cms": "^4.0 || ^5.0",
-                "phpunit/phpunit": "^11.0"
-            },
-            "type": "kirby-plugin",
-            "extra": {
-                "installer-name": "periscope-for-kirby"
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "description": "Kirby Panel plugin: configurable log file viewer",
-            "support": {
-                "issues": "https://github.com/gearsdigital/periscope-for-kirby/issues",
-                "source": "https://github.com/gearsdigital/periscope-for-kirby/tree/v1.1.2"
-            },
-            "time": "2026-09-08T17:04:40+00:00",
-            "published-time": "2026-10-13T03:21:52+00:00"
         },
         {
             "name": "getkirby/cli",
@@ -1213,67 +1175,6 @@
             ],
             "time": "2026-11-22T00:00:35+00:00",
             "published-time": "2026-11-22T00:01:04+00:00"
-        },
-        {
-            "name": "johannschopplich/kirbylog",
-            "version": "1.6.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/johannschopplich/kirbylog.git",
-                "reference": "edd9cf6c253c2eb63d11767e40611174d7db65a8"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/johannschopplich/kirbylog/zipball/edd9cf6c253c2eb63d11767e40611174d7db65a8",
-                "reference": "edd9cf6c253c2eb63d11767e40611174d7db65a8",
-                "shasum": ""
-            },
-            "require": {
-                "getkirby/composer-installer": "^1",
-                "php": ">=8.2"
-            },
-            "require-dev": {
-                "getkirby/cms": "^5 || ^6",
-                "phpunit/phpunit": "^12"
-            },
-            "type": "kirby-plugin",
-            "extra": {
-                "kirby": {
-                    "compatible": "^5.0 || ^6.0"
-                },
-                "kirby-cms-path": false
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Johann Schopplich",
-                    "email": "hello@johannschopplich.com",
-                    "homepage": "https://johann.schopplich.com"
-                }
-            ],
-            "description": "Log any value to a daily file from anywhere in Kirby CMS",
-            "homepage": "https://github.com/johannschopplich/kirbylog#readme",
-            "keywords": [
-                "kirby",
-                "kirby-cms",
-                "kirby-plugin",
-                "logger"
-            ],
-            "support": {
-                "issues": "https://github.com/johannschopplich/kirbylog/issues",
-                "source": "https://github.com/johannschopplich/kirbylog/tree/v1.6.1"
-            },
-            "funding": [
-                {
-                    "url": "https://kirby.tools",
-                    "type": "custom"
-                }
-            ],
-            "time": "2026-11-27T12:40:51+00:00",
-            "published-time": "2026-11-27T12:41:13+00:00"
         },
         {
             "name": "laminas/laminas-escaper",
@@ -2944,7 +2845,7 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0"
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0"
     },
     "platform-dev": {},
     "plugin-api-version": "2.11.0"

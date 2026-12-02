@@ -1,18 +1,23 @@
 title: Home
 icon: 🏠
 
-# The home page is created through the Pages overview in the Panel.
-# It is published immediately and its slug cannot be changed.
+# The home page is a required page and is seeded with the bash commands
+# in the README ("Create the required pages") before the first Panel
+# visit. The slug is forced to `home`, so the page can never end up with
+# another slug and break the site's homepage resolution.
 create:
   status: listed
+  slug: home
 
 options:
   changeSlug: false
   changeStatus: false
   changeTemplate: false
+  # required page: seeded via the README commands, never deleted via
+  # the Panel (recover by re-running the commands)
   delete: false
-  # required page: admins seed it (README) or re-create it through the
-  # create dialog, editors never create it
+  # defense in depth for the rare case that the page is missing;
+  # the Panel no longer offers creating it (see site.yml)
   create:
     '*': false
     admin: true

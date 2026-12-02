@@ -48,6 +48,10 @@ jobs:
       - name: Deploy via rsync
         uses: burnett01/rsync-deployments@v9
         with:
+          # --delete removes files on the server that are gone from the repo.
+          # Excluded paths (see .rsync-exclude) are protected from deletion
+          # by rsync's default behavior — keep that file complete and correct,
+          # or server-owned content (accounts, content, licenses) gets wiped.
           switches: -avzr --delete --exclude-from=.rsync-exclude
           path: ./
           remote_path: ${{ secrets.RSYNC_PATH }}

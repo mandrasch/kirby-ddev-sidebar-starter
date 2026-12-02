@@ -25,6 +25,15 @@ if (!function_exists('env')) {
 $appUrl = env('APP_URL') ?: null;
 $debug = filter_var(env('KIRBY_DEBUG', false), FILTER_VALIDATE_BOOLEAN);
 
+// Environment switch: `production` on the server, `local` in development.
+// Kirby's own convention would be host-suffixed config files
+// (config.example.com.php) or a config/env.php; this project standardizes
+// on .env instead, so a single variable carries the environment.
+// Defaults to `production` — a server that forgets to set the variable
+// gets caching, the safe direction.
+$environment = env('KIRBY_ENVIRONMENT', 'production');
+$isProduction = $environment === 'production';
+
 // SEO defaults. The canonical base is only set when APP_URL is configured,
 // so a missing environment variable never produces an empty canonical URL.
 $seoOptions = [
@@ -38,33 +47,23 @@ if ($appUrl !== null) {
 return [
     'debug' => $debug,
     'url' => $appUrl,
+    // Full-page cache in production. Kirby flushes it automatically
+    // when content changes in the Panel. Once Staticache ships Kirby 6
+    // support (see README TODO), it replaces this file-based cache.
+    'cache' => [
+        'pages' => [
+            'active' => $isProduction,
+        ],
+    ],
     // SEO plugin (tobimori/kirby-seo). Canonical, locale and the generated
     // metadata are configured here; the Panel tab is added per blueprint.
     'tobimori.seo' => $seoOptions,
-    // Log viewer (gearsdigital/periscope-for-kirby). Shows the daily files
-    // written by kirbylog() in data/runtime/logs (Kirby's `logs` root).
-    'gearsdigital.periscope' => [
-        'folders' => [
-            [
-                'label'   => 'Kirby',
-                'path'    => fn () => kirby()->root('logs'),
-                'pattern' => '*.log',
-            ],
-        ],
-    ],
     'panel' => [
         'menu' => [
-            'site' => [
-                // Highlight the Site entry only on the site view itself,
-                // not while editing pages (blog views highlight "Blog posts")
-                'current' => fn (string|null $current): bool =>
-                    $current === 'site' &&
-                    in_array(kirby()->path(), ['', 'site'], true),
-            ],
+            'site',
             // Links to the blog page's Panel view once it exists.
-            // Required pages like the blog channel are created by admins
-            // once after setup (see the role map in
-            // site/blueprints/pages/blog.yml) — not through this menu.
+            // Required pages like the blog channel are seeded once via
+            // the README commands — not through this menu.
             'blog' => [
                 'icon'  => 'book',
                 'label' => 'Blog posts',
@@ -75,13 +74,12 @@ return [
                     kirby()->page('blog') !== null,
             ],
             '-',
-            // Plugin areas. Area access permissions and their own `menu`
-            // callbacks hide them for roles without access; entries whose
-            // plugin is not installed are skipped automatically.
+            // Plugin areas. Access is denied per role in
+            // site/blueprints/users/editor.yml; entries whose plugin is
+            // not installed are skipped automatically.
             'retour',
             'backups',
             'seo',
-            'log-viewer',
             '-',
             'users',
             'system',

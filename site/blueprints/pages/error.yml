@@ -1,4 +1,29 @@
 title: Error
+icon: alert
 
+# Required utility page for 404s and other HTTP errors. It is seeded with
+# the bash commands in the README ("Create the required pages") before the
+# first Panel visit and shows up in the Pages overview, where its title
+# and text stay editable.
 options:
-  read: false
+  changeSlug: false
+  changeStatus: false
+  changeTemplate: false
+  # required page: seeded via the README commands, never deleted
+  delete: false
+  duplicate: false
+
+fields:
+  text:
+    type: writer
+    label: Text
+    help: Shown below the title on the error page.
+
+tabs:
+  content:
+    label: Content
+    columns:
+      main:
+        width: 1/1
+        fields:
+          - text

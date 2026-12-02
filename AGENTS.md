@@ -18,9 +18,10 @@ There is no root `kirby/` directory. Never add one.
 - Content lives in `data/storage/content/` and MUST NOT be committed to Git.
 - Accounts, runtime files, the license and `public/media/` MUST NOT be
   committed either.
-- The repository ships no demo content. Required pages (Home, Blog) are seeded
-  with the bash commands documented in the README ("Required pages and roles")
-  before the first Panel visit; all other pages are created in the Panel.
+- The repository ships no demo content. Required pages (Home, Blog, Error) are
+  seeded with the bash commands documented in the README
+  ("Create the required pages") before the first Panel visit; all other pages
+  are created in the Panel.
 - Back up production content separately; Git only versions code.
 
 ## Dependencies and updates
@@ -112,17 +113,18 @@ but new and edited blueprints MUST use the v6 format.
 - The Blog menu entry links to the blog page's Panel view (`pages/blog`) and
   is defined in `site/config/config.php`. It only appears once the blog page
   exists.
-- Required pages (Home, Blog) are seeded with the bash commands in the README
-  ("Required pages and roles") before the first Panel visit — locally and,
-  identically, on the server's first deployment via SSH. The commands are
+- Required pages (Home, Blog, Error) are seeded with the bash commands in the
+  README ("Create the required pages") before the first Panel visit — locally
+  and, identically, on the server's first deployment via SSH. The commands are
   blueprint-coupled; see the sync rule in section 6.
 - Deletion of the blog page is locked for everyone (`options.delete: false`):
   the Recent blog posts list on the site view resolves it as `parent`, so
-  removing it would break the site view. Creation stays admin-only via the
-  role map (`options.create`) as the Panel fallback to seeding; editors can
-  neither create nor delete the channel page, they just work within it
-  (create and edit posts). Role restrictions MUST use native options, not
-  custom hooks or custom dialogs.
+  removing it would break the site view. The site view deliberately does NOT
+  offer creating the required pages — recovery is re-running the seed commands.
+  Creation rights stay admin-only via the role map (`options.create`) as
+  defense in depth; editors can neither create nor delete the channel page,
+  they just work within it (create and edit posts). Role restrictions MUST use
+  native options, not custom hooks or custom dialogs.
 - In practice only one page with the `blog` template exists. Do not create
   additional pages with the `blog` template.
 - If a content page is ever used as a Panel utility, it MUST use a reserved slug,

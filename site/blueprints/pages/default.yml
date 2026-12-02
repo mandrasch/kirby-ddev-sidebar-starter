@@ -12,16 +12,9 @@ fields:
   blocks:
     extends: fields/blocks
 
-  pages:
-    type: pagelist
-    label: Pages
-    blueprints: default
-    status: published
-    sortable: false
-    create: default
-
   files:
     type: filelist
+    template: blocks/image
 
 tabs:
   content:
@@ -34,6 +27,5 @@ tabs:
       sidebar:
         width: 1/3
         fields:
-          - pages
           - files
   seo: seo

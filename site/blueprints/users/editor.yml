@@ -12,6 +12,14 @@ permissions:
     users: false
     system: false
     languages: false
+    # Plugin areas: every registered Panel area gets a default `true`
+    # access permission, so it must be denied explicitly here. Without
+    # this, editors could open Retour, Backups or the SEO overview.
+    retour: false
+    backups: false
+  # SEO overview area (the kirby-seo plugin registers this category)
+  tobimori.seo:
+    overview: false
   site:
     changeTitle: false
     update: false

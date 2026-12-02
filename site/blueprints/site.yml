@@ -5,22 +5,21 @@ fields:
     type: text
     label: Site title
 
-  # The built-in pages overview: all top-level pages. The blog page is
-  # creatable through this list, but only admins can actually create it
-  # (role map in site/blueprints/pages/blog.yml).
+  # The built-in pages overview: all top-level pages. Only generic
+  # "Default" pages are creatable here (admins only, role map in
+  # site/blueprints/pages/default.yml). The required Home, Blog and
+  # Error pages are seeded with the bash commands from the README
+  # instead — recovery is re-running those commands, never the Panel.
   pages:
     type: pagelist
     label: Pages
     parent: site
     status: all
     create:
-      - home
       - default
-      - blog
     blueprints:
       except:
         - blog-post
-        - error
 
   # The five most recently published posts, shown on the site dashboard.
   # The `parent` gives the list heading its native link to the blog page's

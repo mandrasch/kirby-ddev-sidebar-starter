@@ -2,12 +2,11 @@ title: Blog
 icon: book
 
 # The Blog page is the channel that holds all blog posts. It is a required
-# page and is seeded with the bash commands from the README ("Required pages
-# and roles") before the first Panel visit. Deletion is locked for everyone:
-# the Recent blog posts list on the site view resolves this page as its
-# parent, so removing it would break the site view. Admins can re-create it
-# via the ordinary create dialog as a fallback (role map below); the slug is
-# forced to `blog` either way.
+# page and is seeded with the bash commands in the README
+# ("Create the required pages") before the first Panel visit. Deletion is
+# locked for everyone: the Recent blog posts list on the site view resolves
+# this page as its parent, so removing it would break the site view. If it
+# is ever lost, re-run the seed commands — the slug is forced to `blog`.
 create:
   status: unlisted
   slug: blog
@@ -21,8 +20,8 @@ options:
   # the Panel (recover by re-running the commands)
   delete: false
   duplicate: false
-  # creation is admin-only; the seed commands are the primary path,
-  # the create dialog is the fallback
+  # defense in depth: the Panel no longer offers creating the channel
+  # page (see site.yml) — creation rights stay admin-only regardless
   create:
     '*': false
     admin: true

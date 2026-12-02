@@ -22,16 +22,15 @@
 		"source": "https://github.com/getkirby/composerkit"
 	},
 	"require": {
-		"php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+		"php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0",
 		"getkirby/cms": "^6.0.1",
+		"getkirby/cli": "^2.1",
 		"arnoson/kirby-vite": "^6.0",
 		"vlucas/phpdotenv": "^5.8",
 		"tobimori/kirby-seo": "^3.0@rc",
 		"distantnative/retour-for-kirby": "^6.0",
 		"sylvainjule/backups": "^2.0",
-		"bnomei/kirby-janitor": "^6.0",
-		"gearsdigital/periscope-for-kirby": "^1.1",
-		"johannschopplich/kirbylog": "^1.6"
+		"bnomei/kirby-janitor": "^6.0"
 	},
 	"config": {
 		"allow-plugins": {
@@ -47,8 +46,5 @@
 			"Composer\\Config::disableProcessTimeout",
 			"@php -S localhost:8000 -t public vendor/getkirby/cms/router.php"
 		]
-	},
-	"require-dev": {
-		"getkirby/cli": "^2.1"
 	}
 }
