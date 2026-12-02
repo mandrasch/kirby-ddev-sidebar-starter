@@ -47,40 +47,6 @@ There is **no demo content**. Create the required pages first, then open the Pan
 2. Open the Panel. On the first visit, Kirby asks you to create an admin account.
 3. Add blog posts on the blog page (**Drafts**, **In Review**, **Published**).
 
-### Fresh install test
-
-Simulates a clean install from the public repository in a throwaway folder — the same steps as above, as one copy-paste command. Run it from a scratch directory such as `~/webserver`, **not** from inside this repository, because the folder is created in the current directory:
-
-```bash
-DIR="kirby6-fresh-$(date +%Y%m%d-%H%M%S)" && \
-mkdir "$DIR" && cd "$DIR" && \
-git clone --depth 1 https://github.com/mandrasch/kirby-v6-ddev-demo.git . && \
-printf 'name: %s\n' "$DIR" > .ddev/config.local.yaml && \
-cp .env.example .env && \
-mkdir -p data/storage/content/0_home && printf 'Title: Home\n\n----\n\nUuid: home\n' > data/storage/content/0_home/home.txt && \
-mkdir -p data/storage/content/blog && printf 'Title: Blog\n\n----\n\nUuid: blog\n' > data/storage/content/blog/blog.txt && \
-ddev start -y && \
-ddev exec 'sed -i "s|^APP_URL=.*|APP_URL=$DDEV_PRIMARY_URL|" .env' && \
-ddev composer install && \
-ddev npm install && \
-ddev npm run build && \
-echo 'Nice, ready to launch!' && \
-ddev launch /panel
-```
-
-- The clone tests the pushed state of `main`.
-- `DIR` becomes the DDEV project name; the pinned `name` in `.ddev/config.yaml` is overridden in the gitignored `.ddev/config.local.yaml`, so the test can run alongside the original project.
-- `APP_URL` is corrected inside the container (`ddev exec`), so the block works on macOS and Linux.
-- The seed commands mirror [Required pages and roles](#required-pages-and-roles); update both when the required pages change.
-
-Cleanup once you are done — run this **inside the test folder**, since `ddev delete` acts on the project in the current directory:
-
-```bash
-ddev delete -Oy
-```
-
-That removes the containers and unregisters the project from the DDEV project list. The folder itself stays on disk; delete it manually if you want.
-
 ## Required pages and roles
 
 **Home** and **Blog** are required pages — the Panel itself depends on them: the *Recent blog posts* list on the site view resolves `parent: kirby.page('blog')` when its props are rendered, and Kirby renders field props without a per-field safety net, so a missing blog page would break the whole site view (the very screen you'd need to fix it). Both pages are therefore **seeded with bash before the first Panel visit** — the same approach as the [Kirby Baukasten](https://github.com/tobimori/kirby-baukasten):
@@ -116,6 +82,40 @@ An **Editor** role ships with the project (`site/blueprints/users/editor.yml`). 
 Editors can log in, edit all existing pages and posts, create, edit and publish blog posts. They have **no** access to the Users or System areas, cannot rename the site, and cannot change a page's template. Creation of the required pages and of generic Default pages is admin-only via the native `options.create` role maps in `home.yml`, `default.yml` and `blog.yml` — the sidebar hides the matching entries automatically, because `panel.menu` entries are filtered by the role's `access` permissions.
 
 To test the role locally: create a user with the **Editor** role in the Panel, log in with it in a separate browser profile, and delete the account afterwards. Accounts live in `data/storage/accounts/` and are never committed or deployed.
+
+## Fresh install test
+
+Simulates a clean install from the public repository in a throwaway folder — the same steps as above, as one copy-paste command. Run it from a scratch directory such as `~/webserver`, **not** from inside this repository, because the folder is created in the current directory:
+
+```bash
+DIR="kirby6-fresh-$(date +%Y%m%d-%H%M%S)" && \
+mkdir "$DIR" && cd "$DIR" && \
+git clone --depth 1 https://github.com/mandrasch/kirby-v6-ddev-demo.git . && \
+printf 'name: %s\n' "$DIR" > .ddev/config.local.yaml && \
+cp .env.example .env && \
+mkdir -p data/storage/content/0_home && printf 'Title: Home\n\n----\n\nUuid: home\n' > data/storage/content/0_home/home.txt && \
+mkdir -p data/storage/content/blog && printf 'Title: Blog\n\n----\n\nUuid: blog\n' > data/storage/content/blog/blog.txt && \
+ddev start -y && \
+ddev exec 'sed -i "s|^APP_URL=.*|APP_URL=$DDEV_PRIMARY_URL|" .env' && \
+ddev composer install && \
+ddev npm install && \
+ddev npm run build && \
+echo 'Nice, ready to launch!' && \
+ddev launch /panel
+```
+
+- The clone tests the pushed state of `main`.
+- `DIR` becomes the DDEV project name; the pinned `name` in `.ddev/config.yaml` is overridden in the gitignored `.ddev/config.local.yaml`, so the test can run alongside the original project.
+- `APP_URL` is corrected inside the container (`ddev exec`), so the block works on macOS and Linux.
+- The seed commands mirror [Required pages and roles](#required-pages-and-roles); update both when the required pages change.
+
+Cleanup once you are done — run this **inside the test folder**, since `ddev delete` acts on the project in the current directory:
+
+```bash
+ddev delete -Oy
+```
+
+That removes the containers and unregisters the project from the DDEV project list. The folder itself stays on disk; delete it manually if you want.
 
 ## Project structure
 
