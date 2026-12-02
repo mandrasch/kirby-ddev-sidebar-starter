@@ -73,11 +73,13 @@ ddev launch /panel
 - `APP_URL` is corrected inside the container (`ddev exec`), so the block works on macOS and Linux.
 - The seed commands mirror [Required pages and roles](#required-pages-and-roles); update both when the required pages change.
 
-Cleanup once you are done, in the same shell session:
+Cleanup once you are done — run this **inside the test folder**, since `ddev delete` acts on the project in the current directory:
 
 ```bash
-cd "$DIR" && ddev delete -Oy && cd .. && rm -rf "$DIR"
+ddev delete -Oy
 ```
+
+That removes the containers and unregisters the project from the DDEV project list. The folder itself stays on disk; delete it manually if you want.
 
 ## Required pages and roles
 
