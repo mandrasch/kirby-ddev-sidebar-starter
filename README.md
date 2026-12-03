@@ -45,6 +45,8 @@ You can try Kirby on your local machine or on a test server as long as you need 
 ### 1. Install dependencies
 
 ```bash
+git clone git@github.com:mandrasch/kirby-v6-ddev-demo.git && \
+cd kirby-v6-ddev-demo && \
 cp .env.local.example .env && \
 ddev start && \
 ddev composer install && \
