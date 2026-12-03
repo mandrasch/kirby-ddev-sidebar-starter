@@ -55,6 +55,20 @@ if ($appUrl !== null) {
     $seoOptions['canonical'] = ['base' => $appUrl];
 }
 
+// Sidebar entries for the channel pages link to those pages' own Panel
+// views (pages/<slug>), like the Blog posts entry. They appear only once
+// the seeded page exists and highlight while that view (or one of its
+// sub-pages) is open.
+$channelEntry = function (string $slug): array {
+    return [
+        'link' => 'pages/' . $slug,
+        'current' => fn (string|null $current): bool =>
+            preg_match('#^panel/pages/' . $slug . '(/|\+|$)#', kirby()->path()) === 1,
+        'menu' => fn (...$args): bool =>
+            kirby()->page($slug) !== null,
+    ];
+};
+
 return [
     'debug' => $debug,
     'url' => $appUrl,
@@ -71,16 +85,43 @@ return [
     'tobimori.seo' => $seoOptions,
     'panel' => [
         'menu' => [
-            // The site view is the dashboard. Its label comes from the
-            // blueprint title in site/blueprints/site.yml ("Dashboard"),
-            // its default tab is the pages overview. Highlight it only on
-            // the site view itself — page views highlight their own
-            // entries (e.g. "Blog posts").
+            // The site view, labeled "Pages" in the sidebar: its first
+            // and default tab (Pages) lists all top-level pages, the
+            // later tabs hold the site title (Settings) and the SEO
+            // defaults. Page views belong to the site area too, so
+            // $current === 'site' alone is not enough — the path check
+            // keeps the entry dark while a page view is open (those
+            // highlight their own entries, e.g. "Offices").
             'site' => [
-                'label' => 'Dashboard',
+                'label' => 'Pages',
+                'link' => 'site',
                 'current' => fn (string|null $current): bool =>
                     $current === 'site' &&
-                    in_array(kirby()->path(), ['panel', 'panel/site'], true),
+                    preg_match('#^panel(/site(?:/|$)|$)#', kirby()->path()) === 1,
+            ],
+            // Channel pages (projects, references, offices, products).
+            // Each entry links to the channel page's own Panel view —
+            // the page blueprint carries the Drafts / In Review /
+            // Published lists, the same workflow as the blog posts.
+            'projects' => [
+                'label' => 'Projects',
+                'icon'  => 'box',
+                ...$channelEntry('projects'),
+            ],
+            'references' => [
+                'label' => 'References',
+                'icon'  => 'bookmark',
+                ...$channelEntry('references'),
+            ],
+            'offices' => [
+                'label' => 'Offices',
+                'icon'  => 'pin',
+                ...$channelEntry('offices'),
+            ],
+            'products' => [
+                'label' => 'Products',
+                'icon'  => 'cart',
+                ...$channelEntry('products'),
             ],
             // Links to the blog page's Panel view once it exists.
             // Required pages like the blog channel are seeded once via

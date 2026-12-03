@@ -1,0 +1,9 @@
+# Shared pagelist for product items, extended by the Products channel page.
+# No `parent` here — the channel page resolves its own children.
+type: pagelist
+label: Products
+blueprints: product
+status: all
+create: product
+sortBy: date desc
+empty: No products yet
