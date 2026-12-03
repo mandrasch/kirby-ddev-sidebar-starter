@@ -4,9 +4,9 @@ A small Kirby v6 project based on the official [getkirby/composerkit](https://gi
 
 Made by a developer who worked with Craft CMS beforehand.
 
-![panel screenshot](screenshot1.png)
+![panel screenshot](screenshot1.png?v=2)
 
-![panel screenshot blog](screenshot2.png)
+![panel screenshot blog](screenshot2.png?v=2)
 
 🚧 This is work in progress 🚧
 
