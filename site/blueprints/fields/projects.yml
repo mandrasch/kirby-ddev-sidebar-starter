@@ -1,0 +1,9 @@
+# Shared pagelist for project items, extended by the Projects channel
+# page. No `parent` here — the channel page resolves its own children.
+type: pagelist
+label: Projects
+blueprints: project
+status: all
+create: project
+sortBy: date desc
+empty: No projects yet

@@ -1,0 +1,9 @@
+# Shared pagelist for reference items, extended by the References channel
+# page. No `parent` here — the channel page resolves its own children.
+type: pagelist
+label: References
+blueprints: reference
+status: all
+create: reference
+sortBy: date desc
+empty: No references yet

@@ -4,9 +4,9 @@ A small Kirby v6 project based on the official [getkirby/composerkit](https://gi
 
 Made by a developer who worked with Craft CMS beforehand.
 
-![panel screenshot](screenshot1.png)
+![panel screenshot](screenshot1.png?v=2)
 
-![panel screenshot blog](screenshot2.png)
+![panel screenshot blog](screenshot2.png?v=2)
 
 🚧 This is work in progress 🚧
 
@@ -19,6 +19,7 @@ Made by a developer who worked with Craft CMS beforehand.
 - [ ] Verify deployment works (GitHub action)
 - [ ] Add Staticache back once [2.2.0](https://github.com/getkirby/staticache/pull/45) ships Kirby 6 support — then install it with Composer and replace the `cache.pages` fallback from the [Caching](#caching) section.
 - [ ] Replace `tobimori/kirby-seo ^3.0@rc` with the stable release once it ships.
+- [ ] Move the site settings input (site title, currently the **Settings** tab on the Dashboard/site view) out to its own place — same follow-up as moving the **Metadata & SEO** tab out of the site view (see the notes in `site/blueprints/site.yml`).
 - [ ] compare SEO solutions, e.g. https://github.com/bnomei/kirby-seo
 - [ ] multi-language; or not needed? enable optionally?
 - [ ] simplestats?
@@ -33,6 +34,7 @@ Made by a developer who worked with Craft CMS beforehand.
 - [ ] `blog.php`: filter listed children by the `blog-post` template.
 - [ ] Localized date output — `F j, Y` is English-only.
 - [ ] Blog post `author` field: default to the current user.
+- [ ] AGENTS.md rule 1 violation (accepted for now, discuss later): the item blueprints (`blog-post`, `project`, `reference`, `office`, `product`) repeat the shared `date`, `author`, `tags` and `files` fields instead of extending `fields/*` — decide whether to extract them into shared field blueprints or relax the rule.
 
 ### Try Kirby for free
 
@@ -58,6 +60,10 @@ The environment files and the checkout-derived project URL are explained in [Beh
 mkdir -p data/storage/content/0_home && printf 'Title: Home\n\n----\n\nUuid: home\n' > data/storage/content/0_home/home.txt
 mkdir -p data/storage/content/blog && printf 'Title: Blog\n\n----\n\nUuid: blog\n' > data/storage/content/blog/blog.txt
 mkdir -p data/storage/content/error && printf 'Title: Page not found\n\n----\n\nUuid: error\n\n----\n\nText: The requested page could not be found.\n' > data/storage/content/error/error.txt
+mkdir -p data/storage/content/projects && printf 'Title: Projects\n\n----\n\nUuid: projects\n' > data/storage/content/projects/projects.txt
+mkdir -p data/storage/content/references && printf 'Title: References\n\n----\n\nUuid: references\n' > data/storage/content/references/references.txt
+mkdir -p data/storage/content/offices && printf 'Title: Offices\n\n----\n\nUuid: offices\n' > data/storage/content/offices/offices.txt
+mkdir -p data/storage/content/products && printf 'Title: Products\n\n----\n\nUuid: products\n' > data/storage/content/products/products.txt
 ```
 
 Roles and page creation rights are explained in [Behind the quick start](#behind-the-quick-start).
@@ -92,15 +98,15 @@ This will open https://kirby-v6-ddev-demo.ddev.site in your browser. Have fun!
 
 **No seeding needed for roles.** The `editor` role exists automatically — every file in `site/blueprints/users/*.yml` registers a role. Users themselves are created in the Panel: the first one becomes the admin, an editor can be added afterwards (Users area → Add).
 
-**Creation rights.** Both admins and editors can create generic **Default** pages from the **Pages** tab of the site view. The required **Home**, **Blog** and **Error** pages are never created in the Panel: they are seeded with the commands in [Create the required pages](#2-create-the-required-pages), and recovery means re-running them (locally or via SSH on the server). The **Blog** channel page itself stays locked (creation admin-only as defense in depth, deletion locked for everyone).
+**Creation rights.** Both admins and editors can create generic **Default** pages from the **Pages** tab of the site view. The required **Home**, **Blog**, **Error**, **Projects**, **References**, **Offices** and **Products** pages are never created in the Panel: they are seeded with the commands in [Create the required pages](#2-create-the-required-pages), and recovery means re-running them (locally or via SSH on the server). The channel pages (**Blog**, **Projects**, **References**, **Offices** and **Products**) themselves stay locked (creation admin-only as defense in depth, deletion locked for everyone).
 
 **Why do I need to create required pages on first install/deploy?**
 
 - **A blueprint is only a schema.** It defines fields, sections and options for a template — it does not create a page. A page exists only once there is a folder and content file under `data/storage/content/`.
 - **Content is not in Git.** The repository ships blueprints, templates and snippets, but no content — it lives on the server and is excluded from Git. A fresh clone or first deployment therefore has the `home` and `blog` blueprints but none of the pages they describe.
-- **The Panel depends on them.** The _Blog posts_ sidebar entry links to the blog page's Panel view and every post is created as its child — without the seeded blog page, there is no entry point for the posts workflow at all.
-- **Seeding is the content step the blueprint cannot do.** Three filesystem writes create the pages before the first Panel visit — no PHP, no DDEV, idempotent — the same approach as the [Kirby Baukasten](https://github.com/tobimori/kirby-baukasten) template, identical locally and over SSH on first deployment.
-- **The file layout carries what the blueprint cannot.** `0_home/` sets the Home page's sort position, the bare `blog/` and `error/` folders create those pages as unlisted, the file names (`home.txt`/`blog.txt`/`error.txt`) select the template, and the literal UUIDs keep references stable. Without the error page, Kirby answers 404s with a plain-text exception message instead of the site layout.
+- **The Panel depends on them.** The _Blog posts_ sidebar entry links to the blog page's Panel view and every post is created as its child — without the seeded blog page, there is no entry point for the posts workflow at all. The same goes for the **Projects**, **References**, **Offices** and **Products** sidebar entries: each links to its channel page's Panel view, whose lists resolve the seeded page as parent, so without those pages there is no entry point for the channel workflows at all (the entries simply do not appear).
+- **Seeding is the content step the blueprint cannot do.** A handful of filesystem writes create the pages before the first Panel visit — no PHP, no DDEV, idempotent — the same approach as the [Kirby Baukasten](https://github.com/tobimori/kirby-baukasten) template, identical locally and over SSH on first deployment.
+- **The file layout carries what the blueprint cannot.** `0_home/` sets the Home page's sort position, the bare `blog/`, `error/`, `projects/`, `references/`, `offices/` and `products/` folders create those pages as unlisted, the file names (`home.txt`/`blog.txt`/…) select the template, and the literal UUIDs keep references stable. Without the error page, Kirby answers 404s with a plain-text exception message instead of the site layout.
 
 ### Fresh install test
 
@@ -114,6 +120,10 @@ cp .env.local.example .env && \
 mkdir -p data/storage/content/0_home && printf 'Title: Home\n\n----\n\nUuid: home\n' > data/storage/content/0_home/home.txt && \
 mkdir -p data/storage/content/blog && printf 'Title: Blog\n\n----\n\nUuid: blog\n' > data/storage/content/blog/blog.txt && \
 mkdir -p data/storage/content/error && printf 'Title: Page not found\n\n----\n\nUuid: error\n\n----\n\nText: The requested page could not be found.\n' > data/storage/content/error/error.txt && \
+mkdir -p data/storage/content/projects && printf 'Title: Projects\n\n----\n\nUuid: projects\n' > data/storage/content/projects/projects.txt && \
+mkdir -p data/storage/content/references && printf 'Title: References\n\n----\n\nUuid: references\n' > data/storage/content/references/references.txt && \
+mkdir -p data/storage/content/offices && printf 'Title: Offices\n\n----\n\nUuid: offices\n' > data/storage/content/offices/offices.txt && \
+mkdir -p data/storage/content/products && printf 'Title: Products\n\n----\n\nUuid: products\n' > data/storage/content/products/products.txt && \
 ddev start -y && \
 ddev composer install && \
 ddev npm install && \
@@ -284,6 +294,10 @@ ddev composer require tobimori/kirby-seo:^3.0@rc distantnative/retour-for-kirby 
 (The log viewer plugins were later removed again — see TODO. `getkirby/cli` moved from `--dev` to the regular dependencies because the Backups feature needs it on the server.)
 
 Then the Blog blueprints, blocks and the Vite/Tailwind setup were added.
+
+## AI assistance
+
+This project was created via OpenCode Go / Desktop with DeepSeek v4 Flash and GLM-5.3.
 
 ## License
 

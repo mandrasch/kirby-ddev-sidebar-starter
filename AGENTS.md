@@ -18,10 +18,10 @@ There is no root `kirby/` directory. Never add one.
 - Content lives in `data/storage/content/` and MUST NOT be committed to Git.
 - Accounts, runtime files, the license and `public/media/` MUST NOT be
   committed either.
-- The repository ships no demo content. Required pages (Home, Blog, Error) are
-  seeded with the bash commands documented in the README
-  ("Create the required pages") before the first Panel visit; all other pages
-  are created in the Panel.
+- The repository ships no demo content. Required pages (Home, Blog, Error,
+  Projects, References, Offices, Products) are seeded with the bash commands
+  documented in the README ("Create the required pages") before the first
+  Panel visit; all other pages are created in the Panel.
 - Back up production content separately; Git only versions code.
 
 ## Dependencies and updates
@@ -108,31 +108,38 @@ but new and edited blueprints MUST use the v6 format.
 ### 7. Panel navigation
 
 - There is no custom Pages area and no custom Panel plugin. The built-in site
-  view is the dashboard (labeled **Dashboard** via the blueprint title in
-  `site/blueprints/site.yml`): the first tab (**Pages**) holds the pages
-  overview (the `pages` pagelist field) and is the default landing, the
-  second tab (**Settings**) holds the site title, the third tab is the SEO
-  plugin's. The Dashboard sidebar entry links to the site view and is
-  highlighted only there. Do not create a content page just to get a
-  Panel menu entry.
-- The Blog menu entry links to the blog page's Panel view (`pages/blog`) and
-  is defined in `site/config/config.php`. It only appears once the blog page
-  exists.
-- Required pages (Home, Blog, Error) are seeded with the bash commands in the
-  README ("Create the required pages") before the first Panel visit — locally
-  and, identically, on the server's first deployment via SSH. The commands are
-  blueprint-coupled; see the sync rule in section 6.
+  view is the dashboard (titled **Dashboard** via the blueprint title in
+  `site/blueprints/site.yml`, labeled **Pages** in the sidebar): its first and
+  default tab (**Pages**) holds the pages overview (the `pages` pagelist
+  field), followed by **Settings** (the site title) and the SEO plugin's tab
+  (which is planned to move to its own view later). Channel entries do NOT
+  link to site-view tabs — they link to the channel pages' own Panel views
+  (`pages/<slug>`). Do not create a content page just to get a Panel menu
+  entry.
+- The Blog menu entry and the four channel entries (Projects, References,
+  Offices, Products) link to their pages' Panel views (`pages/blog`,
+  `pages/projects`, …) and are defined in `site/config/config.php`. Each only
+  appears once its target page exists; each channel page's blueprint carries
+  the Drafts / In Review / Published lists.
+- Required pages (Home, Blog, Error, Projects, References, Offices, Products)
+  are seeded with the bash commands in the README ("Create the required
+  pages") before the first Panel visit — locally and, identically, on the
+  server's first deployment via SSH. The commands are blueprint-coupled; see
+  the sync rule in section 6.
 - Deletion of the blog page is locked for everyone (`options.delete: false`):
   it is the channel that carries all posts and the target of the Blog posts
-  sidebar entry — deleting it would orphan the whole posts workflow. The site
-  view deliberately does NOT offer creating the required pages — recovery is
-  re-running the seed commands.
+  sidebar entry — deleting it would orphan the whole posts workflow. The four
+  channel pages (Projects, References, Offices, Products) share the same lock
+  for the same reason: their sidebar entries link to them directly. The site
+  view deliberately does NOT offer creating the required
+  pages — recovery is re-running the seed commands.
   Creation rights stay admin-only via the role map (`options.create`) as
   defense in depth; editors can neither create nor delete the channel page,
   they just work within it (create and edit posts). Role restrictions MUST use
   native options, not custom hooks or custom dialogs.
-- In practice only one page with the `blog` template exists. Do not create
-  additional pages with the `blog` template.
+- In practice only one page with the `blog` template exists, and likewise
+  only one page per channel template (`projects`, `references`, `offices`,
+  `products`). Do not create additional pages with these templates.
 - If a content page is ever used as a Panel utility, it MUST use a reserved slug,
   be explicitly `Status: unlisted`, be locked with `options`, be neutralised on
   the frontend and be excluded from the pages cache.
