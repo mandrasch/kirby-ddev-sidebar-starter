@@ -34,6 +34,7 @@ Made by a developer who worked with Craft CMS beforehand.
 - [ ] `blog.php`: filter listed children by the `blog-post` template.
 - [ ] Localized date output — `F j, Y` is English-only.
 - [ ] Blog post `author` field: default to the current user.
+- [ ] AGENTS.md rule 1 violation (accepted for now, discuss later): the item blueprints (`blog-post`, `project`, `reference`, `office`, `product`) repeat the shared `date`, `author`, `tags` and `files` fields instead of extending `fields/*` — decide whether to extract them into shared field blueprints or relax the rule.
 
 ### Try Kirby for free
 
