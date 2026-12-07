@@ -310,7 +310,7 @@ The cache is switched by a single environment variable (`site/config/config.php`
 ```
 
 - `KIRBY_ENVIRONMENT=production` enables the static cache; the default is `production` (a server that forgets the variable gets caching — the safe direction). The local `.env` ships with `KIRBY_ENVIRONMENT=local`.
-- Files are stored in `data/runtime/cache/pages/` using the URL structure (`data/runtime/cache/pages/blog/index.html`). Cached HTML ends with a `<!-- static … -->` comment.
+- Files are stored in `data/runtime/cache/pages/` using the URL structure (`data/runtime/cache/pages/blog/index.html`). Cached HTML ends with an identifier such as `<!-- static 2026-12-07T12:54:02+01:00 -->`; if you see it at the end of the page source, the response came from Staticache. The timestamp is when the cache file was written.
 - The fixed `prefix` makes the path independent of the request host. This starter serves one domain per environment, so no `<host>` folder is needed.
 - Only `GET`/`HEAD` requests without a query string or request data are cached or served statically. Everything else — Panel requests, form submissions, `?nocache=1` — falls through to Kirby.
 - A static response bypasses Kirby entirely, so pages must not vary by user, session or request. This starter has no such pages; add a Staticache `ignore` rule (see the [plugin docs](https://github.com/getkirby/staticache#ignore-rules)) if that changes. The error page is already excluded so 404 responses keep their status.
