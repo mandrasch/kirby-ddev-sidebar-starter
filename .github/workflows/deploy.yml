@@ -41,6 +41,9 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
+      - name: Check frontend
+        run: npm run check
+
       - name: Build assets
         run: npm run build
 
@@ -53,7 +56,7 @@ jobs:
           # or server-owned content (accounts, content, licenses) gets wiped.
           switches: -avzr --delete --exclude-from=.rsync-exclude
           path: ./
-          remote_path: ${{ secrets.RSYNC_PATH }}
+          remote_path: ${{ secrets.RSYNC_PATH }} # e.g. /home/sites/siteXXXXX/web/kirby-ddev-sidebar-starter.example.org
           remote_host: ${{ secrets.RSYNC_HOST }}
           remote_user: ${{ secrets.RSYNC_USER }}
           remote_key: ${{ secrets.RSYNC_SSH_KEY }}
