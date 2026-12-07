@@ -1,14 +1,55 @@
+<a id="readme-top"></a>
+
+<div align="center">
+
 # Kirby CMS sidebar starter
 
 A Kirby CMS v6 starter based on the official [getkirby/composerkit](https://github.com/getkirby/composerkit). It adds a sidebar-based Panel (separate Pages and Site views), a blog section, a blocks-based page builder, Vite + Tailwind CSS and a DDEV setup. It is inspired by other templates like [tobimori/kirby-baukasten](https://github.com/tobimori/kirby-baukasten).
 
+[**Explore the docs »**](#quick-start)
+
+[Watch the walkthrough](https://www.youtube.com/watch?v=92V6R6lrelg) &middot; [Screenshots](#screenshots) &middot; [Roadmap](#roadmap) &middot; [Report Bug](https://github.com/mandrasch/kirby-ddev-sidebar-starter/issues)
+
+🚧 Work in progress 🚧
+
 Made by a developer who worked with Craft CMS before, beware: Kirby newbie!
 
-🚧 This is work in progress 🚧
+<a href="https://www.youtube.com/watch?v=92V6R6lrelg"><img src="walkthrough-preview.jpg" alt="Quick walkthrough (YouTube)" width="640"></a>
 
-Short Panel walkthrough (YouTube):
+</div>
 
-[![Quick walkthrough (YouTube)](walkthrough-preview.jpg)](https://www.youtube.com/watch?v=92V6R6lrelg)
+<details>
+<summary>Table of Contents</summary>
+
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Roadmap](#roadmap)
+- [Quick start](#quick-start)
+  - [1. Install dependencies](#1-install-dependencies)
+  - [2. Create the required pages](#2-create-the-required-pages)
+  - [3. Claim your admin user](#3-claim-your-admin-user)
+  - [4. View your site](#4-view-your-site)
+- [Technical documentation](#technical-documentation)
+  - [Behind the quick start](#behind-the-quick-start)
+  - [Fresh install test](#fresh-install-test)
+  - [Content is not in Git](#content-is-not-in-git)
+  - [Reset the repo](#reset-the-repo)
+  - [Frontend: Vite + Tailwind CSS within DDEV](#frontend-vite--tailwind-css-within-ddev)
+  - [Caching](#caching)
+- [Plugins](#plugins)
+- [Deployment](#deployment)
+- [How was this created](#how-was-this-created)
+- [AI assistance](#ai-assistance)
+- [License](#license)
+  - [Try Kirby for free](#try-kirby-for-free)
+  - [Copyright](#copyright)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+</details>
 
 ## Features
 
