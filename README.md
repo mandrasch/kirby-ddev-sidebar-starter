@@ -28,32 +28,14 @@ Quick walkthrough (YouTube)
 
 🚧 This is work in progress 🚧
 
-## TODO
+## Roadmap
 
-- [ ] Implement good content blocks builder, use JS support for block rendering? (e.g. test image gallery)
-- [ ] Decide between Writer or textarea
-- [ ] Menu integration (plugin?)
-- [ ] Let reviewers check for best practice
-- [ ] Verify deployment works (GitHub action)
-- [ ] Add Staticache back once [2.2.0](https://github.com/getkirby/staticache/pull/45) ships Kirby 6 support — then install it with Composer and replace the `cache.pages` fallback from the [Caching](#caching) section.
-- [ ] Replace `tobimori/kirby-seo ^3.0@rc` with the stable release once it ships.
-- [ ] Re-record the Panel walkthrough video: the current YouTube video still shows the old project name (`kirby-v6-ddev-demo.ddev.site`) in the browser address bar and the old content. Replace the video, then regenerate `walkthrough-preview.jpg` from the new thumbnail.
-- [x] Site-level settings and the SEO defaults have their own sidebar entry: the local `mandrasch/panel-views` plugin serves the Pages view (`/panel/pages`, the pages list without a tab bar) and the Site view (`/panel/site`, opened on an Overview placeholder; tab bar with Overview / Settings / Metadata & SEO) — see the [Plugins](#plugins) table.
-- [ ] compare SEO solutions, e.g. https://github.com/bnomei/kirby-seo
-- [ ] multi-language; or not needed? enable optionally?
-- [ ] simplestats?
-- [ ] cookie consent?
-- [ ] Log viewer: re-check if a logging + log viewer combo (e.g. kirbylog + periscope) is useful to inspect `error.log`-style logs; if so, wire `kirbylog()` to actual error events first (both removed — nothing ever wrote a log file).
-- [ ] Sub-pages: if a section page should really have children, the sidebar pagelist on its blueprint (configured correctly this time: `status: all` + blueprint `create:`) plus frontend rendering is the follow-up. A sidebar link to any page's Panel view stays possible via a `panel.menu` entry (same pattern as the Blog posts entry).
-- [ ] Blog channel page: consider adding content fields (intro text) for editors.
-- [ ] `num: date` vs `num: datetime` for posts — same-day posts share a day-level sorting number.
-- [ ] Frontend polish: responsive images for image blocks (`srcset` + `thumbs` config, `loading="lazy"`, `width`/`height`).
-- [ ] Add a favicon.
-- [ ] `home.php` duplicates `default.php`; the page title `<h1>` can double up with a first headline block.
-- [ ] `blog.php`: filter listed children by the `blog-post` template.
-- [ ] Localized date output — `F j, Y` is English-only.
-- [ ] Blog post `author` field: default to the current user.
-- [ ] AGENTS.md rule 1 violation (accepted for now, discuss later): the item blueprints (`blog-post`, `project`, `reference`, `office`, `product`) repeat the shared `date`, `author`, `tags` and `files` fields instead of extending `fields/*` — decide whether to extract them into shared field blueprints or relax the rule.
+- Blocks-based page builder: better block rendering and an image gallery block
+- Frontend navigation / menu integration
+- Sub-pages for section pages, including Panel lists and frontend rendering
+- Verify the deployment workflow against a real server
+
+See [ROADMAP.md](ROADMAP.md) for the full list, the open design questions and completed work.
 
 ### Try Kirby for free
 
@@ -250,7 +232,7 @@ This writes the manifest and hashed assets to `public/dist/`. The Vite/Kirby hel
 
 ### Caching
 
-TODO: This is not staticache yet
+TODO: This is not staticache yet — see [ROADMAP.md](ROADMAP.md).
 
 Kirby's cache is switched by a single environment variable (`site/config/config.php`):
 
@@ -266,7 +248,7 @@ Kirby's cache is switched by a single environment variable (`site/config/config.
 - Kirby flushes the pages cache automatically whenever content changes in the Panel, and it skips non-GET requests on its own.
 - To test the cache locally, set `KIRBY_ENVIRONMENT=production` (and `KIRBY_DEBUG=false`) in your `.env`, reload a page and look into `data/runtime/cache/<host>/pages/`.
 - Deployments sync `data/runtime/cache` on purpose (see `.rsync-exclude`): `rsync --delete` clears stale cache files on every deploy.
-- Once Staticache ships Kirby 6 support (see TODO), it replaces this file-based fallback.
+- Once Staticache ships Kirby 6 support (see [ROADMAP.md](ROADMAP.md)), it replaces this file-based fallback.
 
 ## Plugins
 
@@ -313,7 +295,7 @@ ddev composer require tobimori/kirby-seo:^3.0@rc distantnative/retour-for-kirby 
 ...
 ```
 
-(The log viewer plugins were later removed again — see TODO. `getkirby/cli` moved from `--dev` to the regular dependencies because the Backups feature needs it on the server.)
+(The log viewer plugins were later removed again — see [ROADMAP.md](ROADMAP.md). `getkirby/cli` moved from `--dev` to the regular dependencies because the Backups feature needs it on the server.)
 
 Then the Blog blueprints, blocks and the Vite/Tailwind setup were added.
 

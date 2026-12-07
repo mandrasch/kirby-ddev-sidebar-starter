@@ -1,0 +1,50 @@
+# Roadmap
+
+Planned and considered work for this starter. Nothing here is a commitment —
+for what the project does today, see the [README](README.md).
+
+Items marked **blocked** wait on an upstream release.
+
+## Next
+
+### Content and editor experience
+
+- [ ] Implement good content blocks builder, use JS support for block rendering? (e.g. test image gallery)
+- [ ] Decide between Writer or textarea
+- [ ] Blog channel page: consider adding content fields (intro text) for editors.
+- [ ] Sub-pages: if a section page should really have children, the sidebar pagelist on its blueprint (configured correctly this time: `status: all` + blueprint `create:`) plus frontend rendering is the follow-up. A sidebar link to any page's Panel view stays possible via a `panel.menu` entry (same pattern as the Blog posts entry).
+- [ ] `num: date` vs `num: datetime` for posts — same-day posts share a day-level sorting number.
+- [ ] Blog post `author` field: default to the current user.
+
+### Frontend
+
+- [ ] Menu integration (plugin?)
+- [ ] Frontend polish: responsive images for image blocks (`srcset` + `thumbs` config, `loading="lazy"`, `width`/`height`).
+- [ ] Add a favicon.
+- [ ] `home.php` duplicates `default.php`; the page title `<h1>` can double up with a first headline block.
+- [ ] `blog.php`: filter listed children by the `blog-post` template.
+
+### Release readiness
+
+- [ ] Verify deployment works (GitHub action)
+- [ ] Let reviewers check for best practice
+- [ ] Re-record the Panel walkthrough video: the current YouTube video still shows the old project name (`kirby-v6-ddev-demo.ddev.site`) in the browser address bar and the old content. Replace the video, then regenerate `walkthrough-preview.jpg` from the new thumbnail.
+
+### Code and structure
+
+- [ ] AGENTS.md rule 1 violation (accepted for now, discuss later): the item blueprints (`blog-post`, `project`, `reference`, `office`, `product`) repeat the shared `date`, `author`, `tags` and `files` fields instead of extending `fields/*` — decide whether to extract them into shared field blueprints or relax the rule.
+
+## Someday / maybe
+
+- [ ] Add Staticache back once [2.2.0](https://github.com/getkirby/staticache/pull/45) ships Kirby 6 support (**blocked**) — then install it with Composer and replace the `cache.pages` fallback from the [Caching](README.md#caching) section.
+- [ ] Replace `tobimori/kirby-seo ^3.0@rc` with the stable release once it ships (**blocked**).
+- [ ] Compare SEO solutions, e.g. https://github.com/bnomei/kirby-seo
+- [ ] Multi-language; or not needed? enable optionally?
+- [ ] simplestats?
+- [ ] cookie consent?
+- [ ] Localized date output — `F j, Y` is English-only.
+- [ ] Log viewer: re-check if a logging + log viewer combo (e.g. kirbylog + periscope) is useful to inspect `error.log`-style logs; if so, wire `kirbylog()` to actual error events first (both removed — nothing ever wrote a log file).
+
+## Done
+
+- [x] Site-level settings and the SEO defaults have their own sidebar entry: the local `mandrasch/panel-views` plugin serves the Pages view (`/panel/pages`, the pages list without a tab bar) and the Site view (`/panel/site`, opened on an Overview placeholder; tab bar with Overview / Settings / Metadata & SEO) — see the [Plugins](README.md#plugins) table.
