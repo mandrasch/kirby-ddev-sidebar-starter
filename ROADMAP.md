@@ -17,7 +17,7 @@ Items marked **blocked** wait on an upstream release.
 
 ### Frontend
 
-- [ ] Menu integration (plugin?)
+- [ ] Mobile navigation: the header has no mobile layout, and the navigation dropdowns open on hover/focus only (touch users follow the parent page).
 - [ ] Frontend polish: responsive images for image and gallery blocks (`srcset` + `thumbs` config, `width`/`height`).
 - [ ] Add a favicon.
 - [ ] `home.php` duplicates `default.php`; the page title `<h1>` can double up with a first headline block.
@@ -45,6 +45,7 @@ Items marked **blocked** wait on an upstream release.
 
 ## Done
 
+- [x] Editable frontend navigation: a **Navigation** tab in the Site view (chrisbeluga/kirby-navigation, Composer `belugadigital/kirby-navigation`) with page/custom-URL items, drag & drop sorting and one dropdown level; the header falls back to the listed top-level pages while the field is empty.
 - [x] Production caching uses `getkirby/staticache` 3 (Kirby 6): pages are written to `data/runtime/cache/pages/` and served by the loader in `public/index.php` before Kirby boots; the [Caching](README.md#caching) section explains how to simulate it locally.
 - [x] Blocks frontend: lazy TypeScript block modules via `data-block`, a PhotoSwipe image gallery block, and a removable Svelte island example.
-- [x] Site-level settings and the SEO defaults have their own sidebar entry: the local `mandrasch/panel-views` plugin serves the Pages view (`/panel/pages`, the pages list without a tab bar) and the Site view (`/panel/site`, opened on an Overview placeholder; tab bar with Overview / Settings / Metadata & SEO) — see the [Plugins](README.md#plugins) table.
+- [x] Site-level settings and the SEO defaults have their own sidebar entry: the local `mandrasch/panel-views` plugin serves the Pages view (`/panel/pages`, the pages list without a tab bar) and the Site view (`/panel/site`, opened on an Overview placeholder; tab bar with Overview / Navigation / Settings / Metadata & SEO) — see the [Plugins](README.md#plugins) table.

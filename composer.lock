@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0502dc7a3373bca5459171f50f256751",
+    "content-hash": "bc1cc7406f103a90d9f4e8c4aaa39d28",
     "packages": [
         {
             "name": "arnoson/kirby-vite",
@@ -52,6 +52,72 @@
             },
             "time": "2026-10-28T10:22:06+00:00",
             "published-time": "2026-10-28T10:22:11+00:00"
+        },
+        {
+            "name": "belugadigital/kirby-navigation",
+            "version": "6.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/chrisbeluga/kirby-navigation.git",
+                "reference": "c01fd5f5f9a32a9dc31ffae389811f199cdccfa7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/chrisbeluga/kirby-navigation/zipball/c01fd5f5f9a32a9dc31ffae389811f199cdccfa7",
+                "reference": "c01fd5f5f9a32a9dc31ffae389811f199cdccfa7",
+                "shasum": ""
+            },
+            "require": {
+                "getkirby/cms": "^6.0",
+                "getkirby/composer-installer": "^1.2",
+                "php": ">=8.3.0 <8.6.0"
+            },
+            "type": "kirby-plugin",
+            "extra": {
+                "kirby": {
+                    "compatible": "^6.0"
+                },
+                "installer-name": "kirby-navigation"
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Chris Martin",
+                    "email": "chris@builtbybeluga.com",
+                    "homepage": "https://builtbybeluga.com/"
+                },
+                {
+                    "name": "Ahmet Bora",
+                    "email": "ahmet@getkirby.com",
+                    "homepage": "https://owebstudio.com/"
+                },
+                {
+                    "name": "Gabor Horvath"
+                },
+                {
+                    "name": "Immo Seebörger",
+                    "homepage": "https://diesachbearbeiter.de/"
+                }
+            ],
+            "description": "Kirby 6 field for hierarchical menus with drag & drop level indentation.",
+            "homepage": "https://github.com/chrisbeluga/kirby-navigation",
+            "keywords": [
+                "field",
+                "kirby",
+                "kirby-cms",
+                "kirby-plugin",
+                "menu",
+                "navigation"
+            ],
+            "support": {
+                "issues": "https://github.com/chrisbeluga/kirby-navigation/issues",
+                "source": "https://github.com/chrisbeluga/kirby-navigation/tree/6.0.1"
+            },
+            "time": "2026-11-25T17:39:32+00:00",
+            "published-time": "2026-11-25T17:39:33+00:00"
         },
         {
             "name": "bnomei/kirby-janitor",

@@ -35,6 +35,7 @@ Icon
 /site/plugins/backups/
 /site/plugins/kirby-janitor/
 /site/plugins/staticache/
+/site/plugins/kirby-navigation/
 
 # Content is managed locally and on the production server.
 # It is intentionally not part of the repository.

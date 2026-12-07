@@ -75,12 +75,12 @@ class SitePagesViewController extends FilteredTabsSiteViewController
 	}
 }
 
-/** `/panel/site`: opens on Overview; Settings and Metadata & SEO follow */
+/** `/panel/site`: opens on Overview; Navigation, Settings and Metadata & SEO follow */
 class SiteSettingsViewController extends FilteredTabsSiteViewController
 {
 	protected function tabNames(): array
 	{
-		return ['overview', 'settings', 'seo'];
+		return ['overview', 'navigation', 'settings', 'seo'];
 	}
 }
 

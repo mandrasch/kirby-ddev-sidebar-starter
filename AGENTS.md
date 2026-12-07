@@ -117,15 +117,18 @@ but new and edited blueprints MUST use the v6 format.
   (`/panel/pages`) both render the same site model and the same
   blueprint, which stays the single source of truth: its first tab
   (**Pages**) holds the pages overview (the `pages` pagelist field),
-  followed by a placeholder **Overview** tab, **Settings** (the site
-  title) and the SEO plugin's tab.
+  followed by a placeholder **Overview** tab, **Navigation** (the
+  editable frontend menu), **Settings** (the site title) and the SEO
+  plugin's tab.
   The local plugin `site/plugins/panel-views` registers both views and
   only picks the tabs of each by name, in its own order: `/panel/pages`
   shows the Pages tab alone (no tab bar), is titled "Pages" (not
   editable — the site title is changed in the Site view) and reads
   "Site > Pages" in
   the breadcrumb; `/panel/site` shows Overview,
-  Settings and Metadata & SEO and opens on the Overview placeholder.
+  Navigation, Settings and Metadata & SEO and opens on the Overview
+  placeholder. The Navigation tab is admin-only: editors are read-only
+  on the site model (`site.update: false`).
   The sidebar entries in
   `site/config/config.php` are the navigation: **Pages** links to
   `pages`, **Site** links to `site`. Renaming a tab in `site.yml` MUST be
@@ -180,7 +183,7 @@ but new and edited blueprints MUST use the v6 format.
 - [ ] shared `fields/` blueprints contain no hardcoded page queries
 - [ ] blueprint ↔ template ↔ snippet coverage verified
 - [ ] interactive block types have a `data-block="<type>"` root and a matching `src/blocks/<type>.ts`
-- [ ] panel-views tab names match the tabs in `site.yml` (`pages`, `overview`, `settings`, `seo`)
+- [ ] panel-views tab names match the tabs in `site.yml` (`pages`, `overview`, `navigation`, `settings`, `seo`)
 - [ ] Panel `sortBy` equals frontend sort
 - [ ] README seed commands match the required-page blueprints
 - [ ] no content, accounts, runtime, license, media or vendor files committed

@@ -20,16 +20,29 @@
       <a href="<?= $site->url() ?>" class="text-lg font-semibold tracking-tight">
         <?= $site->title()->or('Site')->esc() ?>
       </a>
-      <nav class="flex items-center gap-5 text-sm text-slate-300">
-        <?php foreach ($site->children()->listed()->filter(fn ($item) => $item->isHomePage() === false) as $item): ?>
-          <a href="<?= $item->url() ?>" class="hover:text-white" <?= $item->isOpen() ? 'aria-current="page"' : '' ?>>
-            <?= $item->title()->esc() ?>
-          </a>
-        <?php endforeach ?>
-        <?php if ($blog = page('blog')): ?>
-          <a href="<?= $blog->url() ?>" class="hover:text-white" <?= $blog->isOpen() ? 'aria-current="page"' : '' ?>>
-            <?= $blog->title()->esc() ?>
-          </a>
+      <nav aria-label="Main navigation">
+        <?php $navigation = $site->navigation()->isNotEmpty() ? $site->navigation()->toNavigationArray() : [] ?>
+        <?php if ($navigation): ?>
+          <?= snippet('navigation', ['children' => $navigation]) ?>
+        <?php else: ?>
+          <?php // fallback until the navigation field is filled in the Panel:
+                // all listed top-level pages (minus Home) plus the unlisted blog channel ?>
+          <ul class="flex items-center gap-5 text-sm text-slate-300">
+            <?php foreach ($site->children()->listed()->filter(fn ($item) => $item->isHomePage() === false) as $item): ?>
+              <li>
+                <a href="<?= $item->url() ?>" class="hover:text-white" <?= $item->isOpen() ? 'aria-current="page"' : '' ?>>
+                  <?= $item->title()->esc() ?>
+                </a>
+              </li>
+            <?php endforeach ?>
+            <?php if ($blog = page('blog')): ?>
+              <li>
+                <a href="<?= $blog->url() ?>" class="hover:text-white" <?= $blog->isOpen() ? 'aria-current="page"' : '' ?>>
+                  <?= $blog->title()->esc() ?>
+                </a>
+              </li>
+            <?php endif ?>
+          </ul>
         <?php endif ?>
       </nav>
     </div>

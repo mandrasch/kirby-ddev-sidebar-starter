@@ -22,6 +22,17 @@ fields:
       except:
         - blog-post
 
+  # Editable frontend navigation (chrisbeluga/kirby-navigation). Each
+  # item is either a page or a custom URL; drag & drop reorders the
+  # items, indenting an item puts it in a dropdown (levels: 2). The
+  # value is stored in site.txt — when it is empty, header.php falls
+  # back to the automatic list of top-level pages.
+  navigation:
+    type: navigation
+    label: Main navigation
+    levels: 2
+    help: Drag items to reorder. Indent an item to move it into a dropdown.
+
   # Placeholder content of the Site view's Overview tab (see the
   # panel-views plugin). Info fields store no content.
   overviewInfo:
@@ -33,7 +44,8 @@ tabs:
   # site/plugins/panel-views picks the tabs of each by name and sets
   # their order there): /panel/pages shows the Pages tab only, without
   # a tab bar; /panel/site ("Site" in the sidebar) shows Overview,
-  # Settings and Metadata & SEO in that order and opens on Overview.
+  # Navigation, Settings and Metadata & SEO in that order and opens on
+  # Overview.
   # Keep the first tab here `pages`: it is what the post-login landing
   # falls back to if the plugin is off.
   pages:
@@ -52,6 +64,16 @@ tabs:
         width: 1/1
         fields:
           - overviewInfo
+  # Editable frontend navigation: the `navigation` field above. A tab
+  # of the Site view (admins only — editors are read-only on the site
+  # model, see site/blueprints/users/editor.yml).
+  navigation:
+    label: Navigation
+    columns:
+      main:
+        width: 1/1
+        fields:
+          - navigation
   # Site-level settings: the site title. A tab of the Site view
   # (/panel/site), next to the Overview and SEO tabs.
   settings:
