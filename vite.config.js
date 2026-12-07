@@ -1,7 +1,8 @@
 import { resolve } from 'node:path'
+import { svelte } from '@sveltejs/vite-plugin-svelte'
+import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 import kirby from 'vite-plugin-kirby'
-import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig(({ mode }) => ({
   root: 'src',
@@ -11,12 +12,15 @@ export default defineConfig(({ mode }) => ({
     outDir: resolve(process.cwd(), 'public/dist'),
     emptyOutDir: true,
     rollupOptions: {
-      input: resolve(process.cwd(), 'src/index.js'),
+      input: resolve(process.cwd(), 'src/index.ts'),
     },
   },
 
   plugins: [
     kirby(),
+    svelte({
+      configFile: resolve(process.cwd(), 'svelte.config.js'),
+    }),
     tailwindcss(),
   ],
 

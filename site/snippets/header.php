@@ -11,8 +11,8 @@
   <?php if (vite()->isDev()): ?>
     <?= vite()->css('index.css') ?>
   <?php endif ?>
-  <?= vite()->js('index.js', ['defer' => true]) ?>
-  <?= vite()->css('index.js') ?>
+  <?= vite()->js('index.ts', ['defer' => true]) ?>
+  <?= vite()->css('index.ts') ?>
 </head>
 <body class="min-h-full bg-slate-950 text-slate-100 antialiased">
   <header class="border-b border-slate-800">

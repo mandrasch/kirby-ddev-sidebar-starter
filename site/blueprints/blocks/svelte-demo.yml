@@ -1,0 +1,8 @@
+name: Svelte demo
+icon: code
+preview: fields
+wysiwyg: true
+fields:
+  text:
+    type: text
+    label: Text

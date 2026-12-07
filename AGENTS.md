@@ -8,6 +8,8 @@ not style suggestions.
 - `public/` is the web root (`index.php`, `.htaccess`, `media/`, `dist/`).
 - `data/` contains content, accounts, cache, logs, sessions and the license.
 - `site/` contains blueprints, templates, snippets, config and plugins.
+- `src/` contains the Vite entry, the block registry (`src/lib/blocks.ts`),
+  interactive block modules (`src/blocks/`) and optional Svelte components.
 - `vendor/` contains Composer dependencies, including the CMS in
   `vendor/getkirby/cms` (`"kirby-cms-path": false`).
 
@@ -96,6 +98,9 @@ but new and edited blueprints MUST use the v6 format.
 - Every value read in a template MUST exist in the corresponding blueprint.
 - Every block blueprint in `site/blueprints/blocks/<type>.yml` MUST have a
   matching `site/snippets/blocks/<type>.php`.
+- An interactive block MUST render a root with `data-block="<type>"` and ship a
+  matching `src/blocks/<type>.ts` module; the registry lazy-loads it. Static
+  blocks need neither.
 - Sorting MUST match: the `sortBy` of a `pagelist` (e.g. the blog lists in
   `site/blueprints/pages/blog.yml`) and the frontend sort MUST use the same
   key and direction.
@@ -174,6 +179,7 @@ but new and edited blueprints MUST use the v6 format.
 - [ ] no `sections:`, no presets, no deprecated field aliases
 - [ ] shared `fields/` blueprints contain no hardcoded page queries
 - [ ] blueprint ↔ template ↔ snippet coverage verified
+- [ ] interactive block types have a `data-block="<type>"` root and a matching `src/blocks/<type>.ts`
 - [ ] panel-views tab names match the tabs in `site.yml` (`pages`, `overview`, `settings`, `seo`)
 - [ ] Panel `sortBy` equals frontend sort
 - [ ] README seed commands match the required-page blueprints

@@ -5,11 +5,26 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "oxlint src",
+    "lint:fix": "oxlint src --fix",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json",
+    "check": "npm run lint && npm run fmt:check && npm run typecheck"
+  },
+  "dependencies": {
+    "photoswipe": "^5.4.4"
   },
   "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/vite": "^4.3.5",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
     "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
     "vite": "^8.4.0",
     "vite-plugin-kirby": "^6.0.0"
   }

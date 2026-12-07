@@ -7,3 +7,5 @@ fieldsets:
   - writer
   - textarea
   - image
+  - gallery
+  - svelte-demo

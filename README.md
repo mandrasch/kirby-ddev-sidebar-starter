@@ -14,7 +14,7 @@ Short Panel walkthrough (YouTube):
 
 - **Sidebar Panel navigation (via tiny custom plugin)** — `Pages` and `Site` are separate sidebar entries: `Pages` lists all top-level pages without a tab bar, `Site` opens on an overview with the `Settings` and `Metadata & SEO` tabs. Both views render the same site blueprint; the ~150-line plugin only picks each view's tabs — [`site/plugins/panel-views/index.php`](site/plugins/panel-views/index.php).
 - **Blog and channel pages** — blog posts with author, date and tags, plus Projects, References, Offices and Products as their own Panel views with Drafts / In Review / Published lists.
-- **Blocks-based page content**
+- **Blocks-based page content with a tiny TypeScript runtime** — Kirby blueprints and snippets plus a `data-block` registry that lazy-loads `src/blocks/*.ts`. Includes a PhotoSwipe image gallery and a removable Svelte island example. No Alpine.js or htmx.
 - **Vite + Tailwind CSS in DDEV** — Vite 8 and Tailwind CSS 4, a dev server through DDEV's router and hashed production builds.
 
 ## Screenshots
@@ -27,7 +27,7 @@ Short Panel walkthrough (YouTube):
 
 ## Roadmap
 
-- Blocks-based page builder: better block rendering and an image gallery block
+- More content block types and block preview polish
 - Frontend navigation / menu integration
 - Sub-pages for section pages, including Panel lists and frontend rendering
 - Verify the deployment workflow against a real server
@@ -210,6 +210,32 @@ ddev npm run dev
 
 While the dev server runs, `vite-plugin-kirby` writes a `.dev` file in the project root (`VITE_SERVER=…`). The `vite()` helper uses its presence to choose between the dev server and the built assets. The file is generated, gitignored and excluded from deploys. If it is left behind after a crash, the site still points at port 5173 and renders unstyled when Vite is not running — delete `.dev` or run `ddev npm run build`. See the [plugin docs](https://github.com/arnoson/kirby-vite) for details.
 
+#### Blocks and JavaScript
+
+Each block keeps the Kirby convention: a blueprint and a snippet. Interactive blocks add a `data-block="<type>"` attribute to their root element and a matching `src/blocks/<type>.ts` module. The registry in `src/lib/blocks.ts` finds those elements and lazy-loads the matching module, so a page only downloads the JavaScript for blocks it actually contains. No Alpine.js or htmx.
+
+To add an interactive block:
+
+1. Add `site/blueprints/blocks/<type>.yml`.
+2. Add `site/snippets/blocks/<type>.php` with `data-block="<type>"` on its root element.
+3. Add `src/blocks/<type>.ts` exporting `default (el: HTMLElement) => void`.
+4. Add `<type>` to the `fieldsets` list in `site/blueprints/fields/blocks.yml`.
+
+The example `gallery` block uses [PhotoSwipe](https://photoswipe.com/) for its lightbox. The snippet renders a normal grid of image links, so the gallery still works without JavaScript. PhotoSwipe is only loaded for pages that contain the block, and its core module is loaded when the lightbox opens.
+
+#### Optional Svelte
+
+Svelte is configured and demonstrated by the removable `svelte-demo` block. `src/blocks/svelte-demo.ts` mounts `src/components/SvelteDemo.svelte` with `mount()`. Remove the block's blueprint, snippet and module, the component, and the `svelte-demo` fieldset entry if you do not need Svelte.
+
+#### Tooling
+
+- `npm run lint` / `npm run lint:fix` — Oxlint
+- `npm run fmt` / `npm run fmt:check` — Oxfmt (Svelte formatting and Tailwind class sorting)
+- `npm run typecheck` — `svelte-check`
+- `npm run check` — all three
+
+No ESLint or Prettier: Oxc covers the same job with less configuration. Vite+ is intentionally not used — it accepts Vite plugins, but replacing the Vite CLI/config is unnecessary for this starter and is untested with `vite-plugin-kirby`.
+
 #### Production build
 
 ```bash
@@ -219,8 +245,8 @@ ddev npm run build
 This writes the manifest and hashed assets to `public/dist/`. The Vite/Kirby helper generates `site/config/vite.config.php`. Both are ignored by Git. The templates load the bundled assets with:
 
 ```php
-<?= vite()->js('index.js', ['defer' => true]) ?>
-<?= vite()->css('index.js') ?>
+<?= vite()->js('index.ts', ['defer' => true]) ?>
+<?= vite()->css('index.ts') ?>
 ```
 
 ### Caching

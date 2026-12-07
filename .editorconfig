@@ -20,6 +20,10 @@ insert_final_newline = true
 [site/{snippets,templates}/**.php]
 indent_size = 2
 
+[*.{js,mjs,cjs,ts,svelte}]
+indent_style = space
+indent_size = 2
+
 [*.yml]
 indent_style = space
 

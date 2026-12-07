@@ -1,0 +1,13 @@
+name: Gallery
+icon: images
+preview: fields
+wysiwyg: true
+fields:
+  images:
+    type: filepicker
+    label: Images
+    query: model.images
+    multiple: true
+    help: Select or upload images. Alt text and captions are edited in the file details.
+    uploads:
+      template: blocks/image

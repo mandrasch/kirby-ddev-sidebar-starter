@@ -1,4 +1,26 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @source "../site/templates";
 @source "../site/snippets";
+@source "../src";
+
+/* Caption element registered by src/blocks/gallery.ts */
+.pswp__custom-caption {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  max-width: min(90vw, 40rem);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  transform: translateX(-50%);
+  background: rgb(2 6 23 / 0.8);
+  color: rgb(241 245 249);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: center;
+  pointer-events: none;
+}
+
+.pswp__custom-caption:empty {
+  display: none;
+}

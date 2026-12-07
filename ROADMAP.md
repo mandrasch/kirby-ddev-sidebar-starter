@@ -9,7 +9,6 @@ Items marked **blocked** wait on an upstream release.
 
 ### Content and editor experience
 
-- [ ] Implement good content blocks builder, use JS support for block rendering? (e.g. test image gallery)
 - [ ] Decide between Writer or textarea
 - [ ] Blog channel page: consider adding content fields (intro text) for editors.
 - [ ] Sub-pages: if a section page should really have children, the sidebar pagelist on its blueprint (configured correctly this time: `status: all` + blueprint `create:`) plus frontend rendering is the follow-up. A sidebar link to any page's Panel view stays possible via a `panel.menu` entry (same pattern as the Blog posts entry).
@@ -19,7 +18,7 @@ Items marked **blocked** wait on an upstream release.
 ### Frontend
 
 - [ ] Menu integration (plugin?)
-- [ ] Frontend polish: responsive images for image blocks (`srcset` + `thumbs` config, `loading="lazy"`, `width`/`height`).
+- [ ] Frontend polish: responsive images for image and gallery blocks (`srcset` + `thumbs` config, `width`/`height`).
 - [ ] Add a favicon.
 - [ ] `home.php` duplicates `default.php`; the page title `<h1>` can double up with a first headline block.
 - [ ] `blog.php`: filter listed children by the `blog-post` template.
@@ -47,4 +46,5 @@ Items marked **blocked** wait on an upstream release.
 
 ## Done
 
+- [x] Blocks frontend: lazy TypeScript block modules via `data-block`, a PhotoSwipe image gallery block, and a removable Svelte island example.
 - [x] Site-level settings and the SEO defaults have their own sidebar entry: the local `mandrasch/panel-views` plugin serves the Pages view (`/panel/pages`, the pages list without a tab bar) and the Site view (`/panel/site`, opened on an Overview placeholder; tab bar with Overview / Settings / Metadata & SEO) — see the [Plugins](README.md#plugins) table.

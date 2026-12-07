@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "svelte": true,
+  "singleQuote": true,
+  "semi": false,
+  "useTabs": false,
+  "tabWidth": 2,
+  "sortTailwindcss": {
+    "stylesheet": "src/index.css"
+  },
+  "ignorePatterns": [
+    ".ddev/**",
+    ".github/**",
+    ".vscode/**",
+    "AGENTS.md",
+    "README.md",
+    "composer.json",
+    "composer.lock",
+    "data/**",
+    "node_modules/**",
+    "package-lock.json",
+    "public/**",
+    "README.md",
+    "ROADMAP.md",
+    "site/**",
+    "vendor/**"
+  ]
+}

@@ -15,6 +15,10 @@
 /package.json
 /package-lock.json
 /vite.config.js
+/tsconfig.json
+/svelte.config.js
+/.oxlintrc.json
+/.oxfmtrc.json
 /.dev
 /.vite
 
