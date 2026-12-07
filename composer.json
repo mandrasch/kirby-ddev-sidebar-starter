@@ -1,5 +1,5 @@
 {
-	"name": "mandrasch/kirby-v6-ddev-demo",
+	"name": "mandrasch/kirby-ddev-sidebar-starter",
 	"description": "Kirby 6 Composerkit demo with DDEV, Vite and Tailwind CSS",
 	"type": "project",
 	"keywords": [

@@ -61,8 +61,8 @@ You can try Kirby on your local machine or on a test server as long as you need 
 ### 1. Install dependencies
 
 ```bash
-git clone git@github.com:mandrasch/kirby-v6-ddev-demo.git && \
-cd kirby-v6-ddev-demo && \
+git clone git@github.com:mandrasch/kirby-ddev-sidebar-starter.git && \
+cd kirby-ddev-sidebar-starter && \
 cp .env.local.example .env && \
 ddev start && \
 ddev composer install && \
@@ -104,7 +104,7 @@ ddev npm run dev
 
 - `ddev launch`
 
-This will open https://kirby-v6-ddev-demo.ddev.site in your browser. Have fun!
+This will open https://kirby-ddev-sidebar-starter.ddev.site in your browser. Have fun!
 
 ## Technical documentation
 
@@ -133,7 +133,7 @@ Clean install from the public repository in a throwaway folder. Run it from a sc
 ```bash
 DIR="kirby6-fresh-$(date +%Y%m%d-%H%M%S)" && \
 mkdir "$DIR" && cd "$DIR" && \
-git clone --depth 1 https://github.com/mandrasch/kirby-v6-ddev-demo.git . && \
+git clone --depth 1 https://github.com/mandrasch/kirby-ddev-sidebar-starter.git . && \
 cp .env.local.example .env && \
 mkdir -p data/storage/content/0_home && printf 'Title: Home\n\n----\n\nUuid: home\n' > data/storage/content/0_home/home.txt && \
 mkdir -p data/storage/content/blog && printf 'Title: Blog\n\n----\n\nUuid: blog\n' > data/storage/content/blog/blog.txt && \
@@ -297,8 +297,8 @@ Then set `APP_URL` in that file to your domain (`KIRBY_DEBUG=false` and `KIRBY_E
 ## How was this created
 
 ```bash
-mkdir kirby-v6-ddev
-cd kirby-v6-ddev/
+mkdir kirby-ddev-sidebar-starter
+cd kirby-ddev-sidebar-starter/
 ddev config --php-version=8.4 --omit-containers=db --webserver-type=apache-fpm
 ddev start
 ddev composer create-project getkirby/composerkit .
