@@ -1,22 +1,21 @@
-# Kirby CMS v6 starter — sidebar Panel, blog and blocks
+# Kirby CMS sidebar starter
 
-A Kirby CMS v6 starter kit based on the official [getkirby/composerkit](https://github.com/getkirby/composerkit). It adds a sidebar-based Panel (separate Pages and Site views), a blog section, a blocks-based page builder, Vite + Tailwind CSS and a DDEV setup. It is inspired by other templates like [tobimori/kirby-baukasten](https://github.com/tobimori/kirby-baukasten).
+A Kirby CMS v6 starter based on the official [getkirby/composerkit](https://github.com/getkirby/composerkit). It adds a sidebar-based Panel (separate Pages and Site views), a blog section, a blocks-based page builder, Vite + Tailwind CSS and a DDEV setup. It is inspired by other templates like [tobimori/kirby-baukasten](https://github.com/tobimori/kirby-baukasten).
 
-Made by a developer who worked with Craft CMS beforehand.
+Made by a developer who worked with Craft CMS before, beware: Kirby newbie!
 
-Short Panel walkthrough — the sidebar navigation, the pages list and the channel pages:
+🚧 This is work in progress 🚧
+
+Short Panel walkthrough (YouTube):
 
 [![Quick walkthrough (YouTube)](walkthrough-preview.jpg)](https://www.youtube.com/watch?v=92V6R6lrelg)
-
-Quick walkthrough (YouTube)
 
 ## Features
 
 - **Sidebar Panel navigation (via tiny custom plugin)** — `Pages` and `Site` are separate sidebar entries: `Pages` lists all top-level pages without a tab bar, `Site` opens on an overview with the `Settings` and `Metadata & SEO` tabs. Both views render the same site blueprint; the ~150-line plugin only picks each view's tabs — [`site/plugins/panel-views/index.php`](site/plugins/panel-views/index.php).
 - **Blog and channel pages** — blog posts with author, date and tags, plus Projects, References, Offices and Products as their own Panel views with Drafts / In Review / Published lists.
-- **Blocks-based page builder** — Kirby blocks with matching blueprints, snippets and frontend rendering.
+- **Blocks-based page content**
 - **Vite + Tailwind CSS in DDEV** — Vite 8 and Tailwind CSS 4, a dev server through DDEV's router and hashed production builds.
-- **Roles and content workflow** — `admin` and `editor` blueprints, admin-only page creation, locked channel pages, and content that never travels through Git.
 
 ## Screenshots
 
@@ -26,8 +25,6 @@ Quick walkthrough (YouTube)
 
 ![Panel: Blog channel view](screenshot3-v3.png)
 
-🚧 This is work in progress 🚧
-
 ## Roadmap
 
 - Blocks-based page builder: better block rendering and an image gallery block
@@ -36,10 +33,6 @@ Quick walkthrough (YouTube)
 - Verify the deployment workflow against a real server
 
 See [ROADMAP.md](ROADMAP.md) for the full list, the open design questions and completed work.
-
-### Try Kirby for free
-
-You can try Kirby on your local machine or on a test server as long as you need to make sure it is the right tool for your next project. … and when you're convinced, [buy your license](https://getkirby.com/buy).
 
 ## Quick start
 
@@ -252,14 +245,14 @@ Kirby's cache is switched by a single environment variable (`site/config/config.
 
 ## Plugins
 
-| Plugin                                       | What it adds                                                                 | Notes                                                                                                                                                                                         |
-| -------------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `arnoson/kirby-vite` — Vite                  | `vite()` helper, dev server, manifest assets                                 | Composer; see [Frontend](#frontend-vite--tailwind-css-within-ddev)                                                                                                                                        |
-| `tobimori/kirby-seo` — SEO                   | Meta, Open Graph, JSON-LD, SEO tab on `home`, `default`, `blog`, `blog-post` | Paid for public servers; license in `data/storage/.tm-licenses` (ignored); canonical base from the site URL (`DDEV_PRIMARY_URL` in DDEV, `APP_URL` on servers); currently pinned to `^3.0@rc` |
-| `distantnative/retour-for-kirby` — Redirects | Retour area: redirect rules + 404 log                                        | `site/config/retour.yml` is server-owned (ignored, excluded from deploys)                                                                                                                     |
-| `sylvainjule/backups` — Backups              | Backups area: create, download, delete ZIPs                                  | Archives in `data/storage/backups/` (excluded from deploys); temp downloads in `public/assets/backups-temp/`                                                                                  |
-| `bnomei/kirby-janitor` — Janitor             | Backup engine and `janitor` field type                                       | Required by Backups; `getkirby/cli` is a direct (non-dev) dependency of this project for that reason                                                                                          |
-| `mandrasch/panel-views` — Panel views        | Two views of the site blueprint: Pages (`/panel/pages`, pages list without a tab bar) and Site (`/panel/site`, opened on an Overview placeholder; tab bar with Overview / Settings / Metadata & SEO) | Local plugin (not Composer); picks the tabs of each view by name — keep the tab names in sync with `site.yml` and check both views after CMS updates; see `site/plugins/panel-views/index.php`                        |
+| Plugin                                       | What it adds                                                                                                                                                                                         | Notes                                                                                                                                                                                          |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `arnoson/kirby-vite` — Vite                  | `vite()` helper, dev server, manifest assets                                                                                                                                                         | Composer; see [Frontend](#frontend-vite--tailwind-css-within-ddev)                                                                                                                             |
+| `tobimori/kirby-seo` — SEO                   | Meta, Open Graph, JSON-LD, SEO tab on `home`, `default`, `blog`, `blog-post`                                                                                                                         | Paid for public servers; license in `data/storage/.tm-licenses` (ignored); canonical base from the site URL (`DDEV_PRIMARY_URL` in DDEV, `APP_URL` on servers); currently pinned to `^3.0@rc`  |
+| `distantnative/retour-for-kirby` — Redirects | Retour area: redirect rules + 404 log                                                                                                                                                                | `site/config/retour.yml` is server-owned (ignored, excluded from deploys)                                                                                                                      |
+| `sylvainjule/backups` — Backups              | Backups area: create, download, delete ZIPs                                                                                                                                                          | Archives in `data/storage/backups/` (excluded from deploys); temp downloads in `public/assets/backups-temp/`                                                                                   |
+| `bnomei/kirby-janitor` — Janitor             | Backup engine and `janitor` field type                                                                                                                                                               | Required by Backups; `getkirby/cli` is a direct (non-dev) dependency of this project for that reason                                                                                           |
+| `mandrasch/panel-views` — Panel views        | Two views of the site blueprint: Pages (`/panel/pages`, pages list without a tab bar) and Site (`/panel/site`, opened on an Overview placeholder; tab bar with Overview / Settings / Metadata & SEO) | Local plugin (not Composer); picks the tabs of each view by name — keep the tab names in sync with `site.yml` and check both views after CMS updates; see `site/plugins/panel-views/index.php` |
 
 ## Deployment
 
@@ -295,8 +288,6 @@ ddev composer require tobimori/kirby-seo:^3.0@rc distantnative/retour-for-kirby 
 ...
 ```
 
-(The log viewer plugins were later removed again — see [ROADMAP.md](ROADMAP.md). `getkirby/cli` moved from `--dev` to the regular dependencies because the Backups feature needs it on the server.)
-
 Then the Blog blueprints, blocks and the Vite/Tailwind setup were added.
 
 ## AI assistance
@@ -305,7 +296,14 @@ This project was created via OpenCode Go / Desktop with DeepSeek v4 Flash and GL
 
 ## License
 
+### Try Kirby for free
+
+You can try Kirby on your local machine or on a test server as long as you need to make sure it is the right tool for your next project. … and when you're convinced, [buy your license](https://getkirby.com/buy).
+
+### Copyright
+
 Composerkit: MIT License © Kirby Team.
+
 Kirby CMS: [Kirby License](https://getkirby.com/license) © Bastian Allgeier.
 
 For production pages, a Kirby license is required.
