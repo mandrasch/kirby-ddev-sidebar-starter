@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "90a57fa72c6680f246fbf6c2cc3b42e4",
+    "content-hash": "0502dc7a3373bca5459171f50f256751",
     "packages": [
         {
             "name": "arnoson/kirby-vite",
@@ -777,6 +777,75 @@
             ],
             "time": "2020-12-28T12:54:39+00:00",
             "published-time": "2020-12-28T15:05:43+00:00"
+        },
+        {
+            "name": "getkirby/staticache",
+            "version": "3.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/getkirby/staticache.git",
+                "reference": "5fb744f7ccdb4d04f43f5bcc34e27a11104ac996"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/getkirby/staticache/zipball/5fb744f7ccdb4d04f43f5bcc34e27a11104ac996",
+                "reference": "5fb744f7ccdb4d04f43f5bcc34e27a11104ac996",
+                "shasum": ""
+            },
+            "require": {
+                "getkirby/composer-installer": "^1.2",
+                "php": ">=8.3.0"
+            },
+            "require-dev": {
+                "getkirby/cms": "^6.0"
+            },
+            "suggest": {
+                "ext-brotli": "Support for Brotli (br) compressed copies of cached files",
+                "ext-zstd": "Support for Zstandard (zstd) compressed copies of cached files"
+            },
+            "type": "kirby-plugin",
+            "extra": {
+                "kirby": {
+                    "compatible": "^3.10 || ^4.0 || ^5.0 || ^6.0"
+                },
+                "installer-name": "staticache",
+                "kirby-cms-path": false
+            },
+            "autoload": {
+                "classmap": [
+                    "src/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Bastian Allgeier",
+                    "email": "bastian@getkirby.com",
+                    "homepage": "https://getkirby.com/plugins/getkirby"
+                },
+                {
+                    "name": "Lukas Bestle",
+                    "email": "lukas@getkirby.com",
+                    "homepage": "https://getkirby.com/plugins/getkirby"
+                }
+            ],
+            "description": "Static site performance on demand",
+            "homepage": "https://getkirby.com/plugins/getkirby/staticache",
+            "support": {
+                "issues": "https://github.com/getkirby/staticache/issues",
+                "source": "https://github.com/getkirby/staticache/tree/3.0.0"
+            },
+            "funding": [
+                {
+                    "url": "https://getkirby.com/buy",
+                    "type": "custom"
+                }
+            ],
+            "time": "2026-12-03T12:03:21+00:00",
+            "published-time": "2026-12-03T12:08:19+00:00"
         },
         {
             "name": "graham-campbell/result-type",

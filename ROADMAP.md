@@ -35,7 +35,6 @@ Items marked **blocked** wait on an upstream release.
 
 ## Someday / maybe
 
-- [ ] Add Staticache back once [2.2.0](https://github.com/getkirby/staticache/pull/45) ships Kirby 6 support (**blocked**) — then install it with Composer and replace the `cache.pages` fallback from the [Caching](README.md#caching) section.
 - [ ] Replace `tobimori/kirby-seo ^3.0@rc` with the stable release once it ships (**blocked**).
 - [ ] Compare SEO solutions, e.g. https://github.com/bnomei/kirby-seo
 - [ ] Multi-language; or not needed? enable optionally?
@@ -46,5 +45,6 @@ Items marked **blocked** wait on an upstream release.
 
 ## Done
 
+- [x] Production caching uses `getkirby/staticache` 3 (Kirby 6): pages are written to `data/runtime/cache/pages/` and served by the loader in `public/index.php` before Kirby boots; the [Caching](README.md#caching) section explains how to simulate it locally.
 - [x] Blocks frontend: lazy TypeScript block modules via `data-block`, a PhotoSwipe image gallery block, and a removable Svelte island example.
 - [x] Site-level settings and the SEO defaults have their own sidebar entry: the local `mandrasch/panel-views` plugin serves the Pages view (`/panel/pages`, the pages list without a tab bar) and the Site view (`/panel/site`, opened on an Overview placeholder; tab bar with Overview / Settings / Metadata & SEO) — see the [Plugins](README.md#plugins) table.

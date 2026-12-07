@@ -57,6 +57,7 @@ Made by a developer who worked with Craft CMS before, beware: Kirby newbie!
 - **Blog and channel pages** — blog posts with author, date and tags, plus Projects, References, Offices and Products as their own Panel views with Drafts / In Review / Published lists.
 - **Blocks-based page content with a tiny TypeScript runtime** — Kirby blueprints and snippets plus a `data-block` registry that lazy-loads `src/blocks/*.ts`. Includes a PhotoSwipe image gallery and a removable Svelte island example. No Alpine.js or htmx.
 - **Vite + Tailwind CSS in DDEV** — Vite 8 and Tailwind CSS 4, a dev server through DDEV's router and hashed production builds.
+- **Static page cache in production** — `getkirby/staticache` writes full pages to `data/runtime/cache/pages/`, and a small loader in `public/index.php` serves them before Kirby boots. Panel edits flush the cache; see [Caching](#caching).
 
 ## Screenshots
 
@@ -292,23 +293,44 @@ This writes the manifest and hashed assets to `public/dist/`. The Vite/Kirby hel
 
 ### Caching
 
-TODO: This is not staticache yet — see [ROADMAP.md](ROADMAP.md).
+Production uses [getkirby/staticache](https://github.com/getkirby/staticache) as the pages cache. Kirby renders each page once, Staticache writes the full response to a file, and the loader at the top of `public/index.php` serves that file before Kirby boots. Panel changes flush the cache automatically.
 
-Kirby's cache is switched by a single environment variable (`site/config/config.php`):
+The cache is switched by a single environment variable (`site/config/config.php`):
 
 ```php
 'cache' => [
     'pages' => [
-        'active' => $isProduction,
+        'active'  => $isProduction,
+        'type'    => 'static',
+        'prefix'  => 'pages',
+        'headers' => true,
+        'ignore'  => fn ($page) => $page->isErrorPage() === true,
     ],
 ],
 ```
 
-- `KIRBY_ENVIRONMENT=production` enables the pages cache; the default is `production` (a server that forgets the variable gets caching — the safe direction). The local `.env` ships with `KIRBY_ENVIRONMENT=local`.
-- Kirby flushes the pages cache automatically whenever content changes in the Panel, and it skips non-GET requests on its own.
-- To test the cache locally, set `KIRBY_ENVIRONMENT=production` (and `KIRBY_DEBUG=false`) in your `.env`, reload a page and look into `data/runtime/cache/<host>/pages/`.
+- `KIRBY_ENVIRONMENT=production` enables the static cache; the default is `production` (a server that forgets the variable gets caching — the safe direction). The local `.env` ships with `KIRBY_ENVIRONMENT=local`.
+- Files are stored in `data/runtime/cache/pages/` using the URL structure (`data/runtime/cache/pages/blog/index.html`). Cached HTML ends with a `<!-- static … -->` comment.
+- The fixed `prefix` makes the path independent of the request host. This starter serves one domain per environment, so no `<host>` folder is needed.
+- Only `GET`/`HEAD` requests without a query string or request data are cached or served statically. Everything else — Panel requests, form submissions, `?nocache=1` — falls through to Kirby.
+- A static response bypasses Kirby entirely, so pages must not vary by user, session or request. This starter has no such pages; add a Staticache `ignore` rule (see the [plugin docs](https://github.com/getkirby/staticache#ignore-rules)) if that changes. The error page is already excluded so 404 responses keep their status.
+- Kirby flushes the pages cache whenever content changes in the Panel.
 - Deployments sync `data/runtime/cache` on purpose (see `.rsync-exclude`): `rsync --delete` clears stale cache files on every deploy.
-- Once Staticache ships Kirby 6 support (see [ROADMAP.md](ROADMAP.md)), it replaces this file-based fallback.
+
+#### How to simulate caching locally
+
+1. Set `KIRBY_ENVIRONMENT=production` in `.env` (or a gitignored `.env.local`) and clear old files:
+   ```bash
+   ddev exec rm -rf data/runtime/cache/pages
+   ```
+2. Load a page, then reload it. The HTML ends with `<!-- static … -->`, and the file appears in `data/runtime/cache/pages/` (`index.html` for the home page). The timestamp only changes after a content change — proof that the reload was served from the file.
+3. Add `?nocache=1` to compare: the query string bypasses both the loader and Kirby's page cache, so the page renders live.
+4. Change a page in the Panel: the cache is flushed, the next request renders and writes a new file.
+5. Switch back to `KIRBY_ENVIRONMENT=local` and clear the folder again:
+   ```bash
+   ddev exec rm -rf data/runtime/cache/pages
+   ```
+   The loader does not know about `KIRBY_ENVIRONMENT`; without this cleanup, leftover static files would still be served in local development.
 
 ## Plugins
 
@@ -319,6 +341,7 @@ Kirby's cache is switched by a single environment variable (`site/config/config.
 | `distantnative/retour-for-kirby` — Redirects | Retour area: redirect rules + 404 log                                                                                                                                                                | `site/config/retour.yml` is server-owned (ignored, excluded from deploys)                                                                                                                      |
 | `sylvainjule/backups` — Backups              | Backups area: create, download, delete ZIPs                                                                                                                                                          | Archives in `data/storage/backups/` (excluded from deploys); temp downloads in `public/assets/backups-temp/`                                                                                   |
 | `bnomei/kirby-janitor` — Janitor             | Backup engine and `janitor` field type                                                                                                                                                               | Required by Backups; `getkirby/cli` is a direct (non-dev) dependency of this project for that reason                                                                                           |
+| `getkirby/staticache` — Static cache         | Production pages cache: writes full responses to `data/runtime/cache/pages/` and serves them before Kirby boots                                                                                      | Composer; loader in `public/index.php`; see [Caching](#caching)                                                                                                                                 |
 | `mandrasch/panel-views` — Panel views        | Two views of the site blueprint: Pages (`/panel/pages`, pages list without a tab bar) and Site (`/panel/site`, opened on an Overview placeholder; tab bar with Overview / Settings / Metadata & SEO) | Local plugin (not Composer); picks the tabs of each view by name — keep the tab names in sync with `site.yml` and check both views after CMS updates; see `site/plugins/panel-views/index.php` |
 
 ## Deployment
@@ -349,6 +372,7 @@ ddev start
 ddev composer create-project getkirby/composerkit .
 ddev composer require arnoson/kirby-vite vlucas/phpdotenv
 ddev composer require getkirby/cli
+ddev composer require getkirby/staticache:^3.0
 ddev composer require tobimori/kirby-seo:^3.0@rc distantnative/retour-for-kirby \
   sylvainjule/backups bnomei/kirby-janitor gearsdigital/periscope-for-kirby \
   johannschopplich/kirbylog
