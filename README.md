@@ -1,6 +1,6 @@
 # Kirby CMS v6 starter — sidebar Panel, blog and blocks
 
-A small Kirby v6 project based on the official [getkirby/composerkit](https://github.com/getkirby/composerkit). It adds a blog section, a blocks-based page builder, Vite + Tailwind CSS and DDEV configuration. It is inspired by other templates like [tobimori/kirby-baukasten](https://github.com/tobimori/kirby-baukasten).
+A Kirby CMS v6 starter kit based on the official [getkirby/composerkit](https://github.com/getkirby/composerkit). It adds a sidebar-based Panel (separate Pages and Site views), a blog section, a blocks-based page builder, Vite + Tailwind CSS and a DDEV setup. It is inspired by other templates like [tobimori/kirby-baukasten](https://github.com/tobimori/kirby-baukasten).
 
 Made by a developer who worked with Craft CMS beforehand.
 
