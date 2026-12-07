@@ -4,9 +4,25 @@ A small Kirby v6 project based on the official [getkirby/composerkit](https://gi
 
 Made by a developer who worked with Craft CMS beforehand.
 
-![panel screenshot](screenshot1-v2.png)
+Short Panel walkthrough — the sidebar navigation, the pages list and the channel pages:
 
-![panel screenshot blog](screenshot2-v2.png)
+<video src="https://github.com/user-attachments/assets/87db435d-b2ec-4390-89f3-b810bbe15434" controls width="100%"></video>
+
+## Features
+
+- **Sidebar Panel navigation (via tiny custom plugin)** — `Pages` and `Site` are separate sidebar entries: `Pages` lists all top-level pages without a tab bar, `Site` opens on an overview with the `Settings` and `Metadata & SEO` tabs. Both views render the same site blueprint; the ~150-line plugin only picks each view's tabs — [`site/plugins/panel-views/index.php`](site/plugins/panel-views/index.php).
+- **Blog and channel pages** — blog posts with author, date and tags, plus Projects, References, Offices and Products as their own Panel views with Drafts / In Review / Published lists.
+- **Blocks-based page builder** — Kirby blocks with matching blueprints, snippets and frontend rendering.
+- **Vite + Tailwind CSS in DDEV** — Vite 8 and Tailwind CSS 4, a dev server through DDEV's router and hashed production builds.
+- **Roles and content workflow** — `admin` and `editor` blueprints, admin-only page creation, locked channel pages, and content that never travels through Git.
+
+## Screenshots
+
+![Panel: Pages view](screenshot1-v3.png)
+
+![Panel: Site view](screenshot2-v3.png)
+
+![Panel: Blog channel view](screenshot3-v3.png)
 
 🚧 This is work in progress 🚧
 
@@ -253,7 +269,7 @@ Kirby's cache is switched by a single environment variable (`site/config/config.
 
 | Plugin                                       | What it adds                                                                 | Notes                                                                                                                                                                                         |
 | -------------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `arnoson/kirby-vite` — Vite                  | `vite()` helper, dev server, manifest assets                                 | Composer; see [Frontend](#frontend-vite--tailwind-css)                                                                                                                                        |
+| `arnoson/kirby-vite` — Vite                  | `vite()` helper, dev server, manifest assets                                 | Composer; see [Frontend](#frontend-vite--tailwind-css-within-ddev)                                                                                                                                        |
 | `tobimori/kirby-seo` — SEO                   | Meta, Open Graph, JSON-LD, SEO tab on `home`, `default`, `blog`, `blog-post` | Paid for public servers; license in `data/storage/.tm-licenses` (ignored); canonical base from the site URL (`DDEV_PRIMARY_URL` in DDEV, `APP_URL` on servers); currently pinned to `^3.0@rc` |
 | `distantnative/retour-for-kirby` — Redirects | Retour area: redirect rules + 404 log                                        | `site/config/retour.yml` is server-owned (ignored, excluded from deploys)                                                                                                                     |
 | `sylvainjule/backups` — Backups              | Backups area: create, download, delete ZIPs                                  | Archives in `data/storage/backups/` (excluded from deploys); temp downloads in `public/assets/backups-temp/`                                                                                  |
