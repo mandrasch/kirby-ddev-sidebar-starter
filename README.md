@@ -1,4 +1,4 @@
-# Kirby v6 DDEV demo
+# Kirby CMS v6 starter — sidebar Panel, blog and blocks
 
 A small Kirby v6 project based on the official [getkirby/composerkit](https://github.com/getkirby/composerkit). It adds a blog section, a blocks-based page builder, Vite + Tailwind CSS and DDEV configuration. It is inspired by other templates like [tobimori/kirby-baukasten](https://github.com/tobimori/kirby-baukasten).
 
@@ -37,6 +37,7 @@ Quick walkthrough (YouTube)
 - [ ] Verify deployment works (GitHub action)
 - [ ] Add Staticache back once [2.2.0](https://github.com/getkirby/staticache/pull/45) ships Kirby 6 support — then install it with Composer and replace the `cache.pages` fallback from the [Caching](#caching) section.
 - [ ] Replace `tobimori/kirby-seo ^3.0@rc` with the stable release once it ships.
+- [ ] Re-record the Panel walkthrough video: the current YouTube video still shows the old project name (`kirby-v6-ddev-demo.ddev.site`) in the browser address bar and the old content. Replace the video, then regenerate `walkthrough-preview.jpg` from the new thumbnail.
 - [x] Site-level settings and the SEO defaults have their own sidebar entry: the local `mandrasch/panel-views` plugin serves the Pages view (`/panel/pages`, the pages list without a tab bar) and the Site view (`/panel/site`, opened on an Overview placeholder; tab bar with Overview / Settings / Metadata & SEO) — see the [Plugins](#plugins) table.
 - [ ] compare SEO solutions, e.g. https://github.com/bnomei/kirby-seo
 - [ ] multi-language; or not needed? enable optionally?
