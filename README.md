@@ -6,7 +6,9 @@ Made by a developer who worked with Craft CMS beforehand.
 
 Short Panel walkthrough — the sidebar navigation, the pages list and the channel pages:
 
-<video src="https://github.com/user-attachments/assets/87db435d-b2ec-4390-89f3-b810bbe15434" controls width="100%"></video>
+[![Quick walkthrough (YouTube)](walkthrough-preview.jpg)](https://www.youtube.com/watch?v=92V6R6lrelg)
+
+Quick walkthrough (YouTube)
 
 ## Features
 
