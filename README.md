@@ -346,7 +346,7 @@ The cache is switched by a single environment variable (`site/config/config.php`
 
 ## Deployment
 
-DISABLED — the GitHub Actions workflow currently runs only manually (no push trigger) until it is verified against a real server.
+Deploys run automatically on every push to `main` and can also be started manually with `workflow_dispatch` (see the manitu section below).
 
 The workflow in `.github/workflows/deploy.yml` installs Composer and npm dependencies, builds the assets and deploys via rsync.
 
@@ -361,6 +361,54 @@ cp .env.production.example .env
 ```
 
 Then set `APP_URL` in that file to your domain (`KIRBY_DEBUG=false` and `KIRBY_ENVIRONMENT=production` ship in the template). `IS_DDEV_PROJECT` is never set outside a DDEV container, so the server reliably takes the `APP_URL` branch in `site/config/config.php`.
+
+### Deployed on manitu via SSH/rsync
+
+Reference deployment: the workflow rsyncs the project to
+`/home/sites/<site>/web/<domain>/`, and the website's **Verzeichnis-Struktur**
+(`mein.manitu.de` → Webhosting-Pakete → konfigurieren → Webseiten → Allgemein)
+points at that folder's `public/` subdirectory — never at the project root, or
+`data/`, `.env` and `site/config/` become web-reachable.
+
+manitu's users share one group: the SSH deploy user (`ssh…`) owns the deployed
+files, PHP runs as the site user (`site…`) and is in the same group. The deploy
+target must be owned by the deploy user, otherwise `-a` stops with
+`failed to set times on "…/."` and exit code 23; if it can't be, use
+`-rlptvz --omit-dir-times --no-owner --no-group` instead of `-a`. The runtime
+directories additionally need group write for PHP:
+
+```bash
+mkdir -p data/runtime/{cache,logs,sessions} data/storage/{content,accounts} public/media
+chmod -R g+rwX,o-rwx data public/media
+chmod g+s data data/storage data/runtime data/storage/{content,accounts} \
+          data/runtime/{cache,logs,sessions} public/media
+```
+
+`.rsync-exclude` keeps these directories out of the transfer, so they are created
+once by hand. Kirby then creates missing children itself (`accounts/`,
+`.license`, thumbnails). Never use 777, and never make `public/` itself writable —
+only `public/media/`.
+
+Create the server `.env` as described above. The required pages are content, so
+they are not part of the deploy either: run the
+[Create the required pages](#2-create-the-required-pages) commands from the
+quickstart over SSH in the project root (the commands are identical locally and
+on the server) before the first Panel visit — without them the Blog, Projects,
+References, Offices and Products sidebar entries have no target.
+
+Kirby refuses to install the Panel on a remote server by default. Add the option
+to the existing `panel` array in `site/config/config.php` on the server, create
+the first admin, then remove it again — see
+[`panel.install`](https://getkirby.com/docs/reference/system/options/panel#allow-the-panel-to-be-installed-on-a-remote-server):
+
+```php
+'panel' => [
+    'install' => true, // remove after the first admin exists
+    'menu' => [
+        // …
+    ],
+],
+```
 
 ## How was this created
 
