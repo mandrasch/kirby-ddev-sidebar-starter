@@ -8,7 +8,7 @@
   			class="underline underline-offset-2 hover:text-slate-300"
   			target="_blank"
   			rel="noopener noreferrer">mandrasch/kirby-ddev-sidebar-starter</a>. · Hosted on <a
-  			href="https://www.manitu.de/"
+  			href="https://www.manitu.de/webhosting/"
   			class="underline underline-offset-2 hover:text-slate-300"
   			target="_blank"
   			rel="noopener noreferrer">manitu</a>.
