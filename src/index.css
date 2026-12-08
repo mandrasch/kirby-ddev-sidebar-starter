@@ -1,10 +1,61 @@
 @import 'tailwindcss';
 
+/* The theme switch toggles `.dark` on <html> (see src/lib/theme.ts), so the
+   `dark:` variant must follow that class instead of the OS media query. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @source "../site/templates";
 @source "../site/snippets";
 @source "../src";
 
-/* Caption element registered by src/blocks/gallery.ts */
+/* Semantic colours: light values are the defaults, `.dark` swaps them.
+   Templates use bg-page, text-ink, text-muted, border-line, … so the two
+   palettes stay in this one file (inspired by AstroWind). */
+:root {
+  color-scheme: light;
+
+  --theme-page: #ffffff;
+  --theme-surface: #f8fafc;
+  --theme-subtle: #f1f5f9;
+  --theme-ink: #020617;
+  --theme-body: #334155;
+  --theme-muted: #64748b;
+  --theme-line: #e2e8f0;
+  --theme-line-strong: #cbd5e1;
+  --theme-inverse: #0f172a;
+  --theme-on-inverse: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --theme-page: #020617;
+  --theme-surface: #0f172a;
+  --theme-subtle: #1e293b;
+  --theme-ink: #ffffff;
+  --theme-body: #cbd5e1;
+  --theme-muted: #94a3b8;
+  --theme-line: #1e293b;
+  --theme-line-strong: #334155;
+  --theme-inverse: #f1f5f9;
+  --theme-on-inverse: #0f172a;
+}
+
+@theme inline {
+  --color-page: var(--theme-page);
+  --color-surface: var(--theme-surface);
+  --color-subtle: var(--theme-subtle);
+  --color-ink: var(--theme-ink);
+  --color-body: var(--theme-body);
+  --color-muted: var(--theme-muted);
+  --color-line: var(--theme-line);
+  --color-line-strong: var(--theme-line-strong);
+  --color-inverse: var(--theme-inverse);
+  --color-on-inverse: var(--theme-on-inverse);
+}
+
+/* Caption element registered by src/blocks/gallery.ts. It sits on PhotoSwipe's
+   dark backdrop, so it keeps its dark colours in both themes. */
 .pswp__custom-caption {
   position: absolute;
   bottom: 1rem;

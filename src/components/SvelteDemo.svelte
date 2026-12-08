@@ -3,11 +3,11 @@
   let count = $state(0)
 </script>
 
-<div class="rounded-lg border border-slate-800 bg-slate-900 p-4">
-  <p class="text-sm text-slate-400">{text}</p>
+<div class="rounded-lg border border-line bg-surface p-4">
+  <p class="text-sm text-muted">{text}</p>
   <button
     type="button"
-    class="mt-2 rounded bg-white px-3 py-1 text-sm font-medium text-slate-900 hover:bg-slate-200"
+    class="mt-2 rounded bg-inverse px-3 py-1 text-sm font-medium text-on-inverse hover:bg-inverse/90"
     onclick={() => count++}
   >
     Count: {count}

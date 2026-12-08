@@ -8,7 +8,7 @@
         'class'  => 'w-full rounded-lg',
     ]) ?>
     <?php if ($block->caption()->isNotEmpty()): ?>
-      <figcaption class="mt-2 text-sm text-slate-400">
+      <figcaption class="mt-2 text-sm text-muted">
         <?= $block->caption()->html() ?>
       </figcaption>
     <?php endif ?>

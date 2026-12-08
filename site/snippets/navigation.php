@@ -27,8 +27,8 @@ $depth ??= 1;
 
 // top level: horizontal row; submenu: dropdown panel
 $classes = $depth === 1
-	? 'flex items-center gap-5 text-sm text-slate-300'
-	: 'absolute right-0 top-full z-20 hidden min-w-48 flex-col rounded-md border border-slate-800 bg-slate-950 p-2 shadow-xl group-hover:flex group-focus-within:flex';
+	? 'flex items-center gap-5 text-sm text-body'
+	: 'absolute right-0 top-full z-20 hidden min-w-48 flex-col rounded-md border border-line bg-page p-2 shadow-xl group-hover:flex group-focus-within:flex';
 
 ?>
 <ul class="<?= $classes ?>">

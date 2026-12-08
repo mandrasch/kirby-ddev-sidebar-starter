@@ -21,7 +21,7 @@ if ($images->isEmpty()) {
           data-pswp-width="<?= $image->width() ?>"
           data-pswp-height="<?= $image->height() ?>"
           data-caption="<?= esc($caption, 'attr') ?>"
-          class="group block overflow-hidden rounded-lg bg-slate-900 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+          class="group block overflow-hidden rounded-lg bg-surface focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none"
         >
           <?php snippet('image', [
               'image'  => $image,
