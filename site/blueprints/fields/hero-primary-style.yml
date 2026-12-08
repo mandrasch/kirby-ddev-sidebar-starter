@@ -1,8 +1,0 @@
-type: select
-label: Primary button style
-default: primary
-options:
-  primary: Primary
-  secondary: Secondary
-when:
-  heroEnabled: true

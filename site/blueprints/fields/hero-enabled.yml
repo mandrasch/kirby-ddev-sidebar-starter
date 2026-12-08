@@ -1,4 +1,0 @@
-type: toggle
-label: Show hero section
-default: false
-help: Turn on to display the hero above the content blocks.

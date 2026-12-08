@@ -29,8 +29,8 @@ options:
 
 fields:
   # Hero and content for the channel index page (see channel.php).
-  heroEnabled:
-    extends: fields/hero-enabled
+  heroSection:
+    extends: fields/hero-section
   heroSubline:
     extends: fields/hero-subline
   heroHeadline:
@@ -39,18 +39,8 @@ fields:
     extends: fields/hero-description
   heroImage:
     extends: fields/hero-image
-  heroPrimaryText:
-    extends: fields/hero-primary-text
-  heroPrimaryLink:
-    extends: fields/hero-primary-link
-  heroPrimaryStyle:
-    extends: fields/hero-primary-style
-  heroSecondaryText:
-    extends: fields/hero-secondary-text
-  heroSecondaryLink:
-    extends: fields/hero-secondary-link
-  heroSecondaryStyle:
-    extends: fields/hero-secondary-style
+  heroButtons:
+    extends: fields/hero-buttons
 
   blocks:
     extends: fields/blocks
@@ -89,16 +79,11 @@ tabs:
       main:
         width: 1/1
         fields:
-          - heroEnabled
+          - heroSection
           - heroSubline
           - heroHeadline
           - heroDescription
           - heroImage
-          - heroPrimaryText
-          - heroPrimaryLink
-          - heroPrimaryStyle
-          - heroSecondaryText
-          - heroSecondaryLink
-          - heroSecondaryStyle
+          - heroButtons
           - blocks
   seo: seo

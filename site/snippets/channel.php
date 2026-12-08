@@ -7,7 +7,7 @@
 
 <?php
 $blocks  = $page->blocks()->toBlocks();
-$hasHero = $page->heroEnabled()->toBool() && $page->heroHeadline()->isNotEmpty();
+$hasHero = $page->heroHeadline()->isNotEmpty();
 ?>
 
 <article>

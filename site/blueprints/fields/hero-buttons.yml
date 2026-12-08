@@ -1,0 +1,6 @@
+type: blocks
+label: Buttons
+max: 2
+fieldsets:
+  button: blocks/button
+help: Add up to two optional buttons.

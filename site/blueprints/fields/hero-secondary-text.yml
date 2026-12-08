@@ -1,4 +1,0 @@
-type: text
-label: Secondary button label
-when:
-  heroEnabled: true

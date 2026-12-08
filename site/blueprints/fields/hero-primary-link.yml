@@ -1,4 +1,0 @@
-type: link
-label: Primary button link
-when:
-  heroEnabled: true

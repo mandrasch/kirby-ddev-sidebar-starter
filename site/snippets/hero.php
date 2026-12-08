@@ -1,20 +1,12 @@
 <?php
-$enabled  = $page->heroEnabled()->toBool();
 $headline = $page->heroHeadline();
 
-if (!$enabled || $headline->isEmpty()) {
+if ($headline->isEmpty()) {
     return;
 }
 
-$image = $page->heroImage()->toFile();
-
-$primaryText   = trim((string) $page->heroPrimaryText()->value());
-$primaryUrl    = (string) $page->heroPrimaryLink()->toUrl();
-$secondaryText = trim((string) $page->heroSecondaryText()->value());
-$secondaryUrl  = (string) $page->heroSecondaryLink()->toUrl();
-
-$hasButtons = ($primaryText !== '' && $primaryUrl !== '')
-    || ($secondaryText !== '' && $secondaryUrl !== '');
+$image   = $page->heroImage()->toFile();
+$buttons = $page->heroButtons()->toBlocks();
 ?>
 <section class="my-12">
   <div class="<?= $image ? 'grid gap-10 md:grid-cols-2 md:items-center' : '' ?>">
@@ -35,18 +27,11 @@ $hasButtons = ($primaryText !== '' && $primaryUrl !== '')
         </div>
       <?php endif ?>
 
-      <?php if ($hasButtons): ?>
+      <?php if ($buttons->isNotEmpty()): ?>
         <div class="mt-8 flex flex-wrap gap-3">
-          <?php snippet('button', [
-            'text'  => $primaryText,
-            'url'   => $primaryUrl,
-            'style' => $page->heroPrimaryStyle()->or('primary')->value(),
-          ]) ?>
-          <?php snippet('button', [
-            'text'  => $secondaryText,
-            'url'   => $secondaryUrl,
-            'style' => $page->heroSecondaryStyle()->or('secondary')->value(),
-          ]) ?>
+          <?php foreach ($buttons as $button): ?>
+            <?= $button->toHtml() ?>
+          <?php endforeach ?>
         </div>
       <?php endif ?>
     </div>
