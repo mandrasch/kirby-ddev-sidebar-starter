@@ -107,7 +107,7 @@
           data-theme-toggle
           aria-label="Toggle between dark and light mode"
           aria-pressed="false"
-          class="inline-flex shrink-0 items-center justify-center rounded-lg p-2 text-body transition hover:bg-subtle hover:text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none"
+          class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg p-2 text-body transition hover:bg-subtle hover:text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none"
         >
           <?php // Moon (light mode) and sun (dark mode), Tabler icons (MIT) ?>
           <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
