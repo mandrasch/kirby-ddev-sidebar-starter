@@ -269,9 +269,11 @@ The example `gallery` block uses [PhotoSwipe](https://photoswipe.com/) for its l
 
 #### Hero and content blocks
 
-The **hero is a group of page-level fields, not a block**, so it always has a fixed place above the content blocks. The fields live in `site/blueprints/fields/hero-*.yml` and are used by the homepage and the channel index pages (Blog, Projects, References, Offices, Products). Detail pages only expose the content blocks.
+The **hero is a group of page-level fields, not a block**, so it always has a fixed place above the rest of the page. The fields live in `site/blueprints/fields/hero-*.yml` and are used by the homepage and the channel index pages (Blog, Projects, References, Offices, Products). The fields are regular inline fields — no table and no slideout. Leaving the hero headline empty hides the whole hero section on the frontend.
 
-The fields are grouped under a **Hero** headline, followed by a **Content** headline before the blocks field (labeled **Blocks**), so both sections have the same visual weight. On channel pages this lives in the **Index page content** tab; the Drafts / In Review / Published lists live in the **Entries** tab. The hero fields are regular inline fields — no table and no slideout. Leaving the hero headline empty hides the whole hero section on the frontend.
+**Homepage.** The fields are grouped under a **Hero** headline, followed by a **Content** headline before the blocks field (labeled **Blocks**). The homepage keeps the full content blocks field.
+
+**Channel index pages.** These are template-driven: the **Index page content** tab holds the hero and a single **Intro** textarea; the **Entries** tab holds the Drafts / In Review / Published lists. The published children render as entry cards below the intro. Channel index pages deliberately have no free-form blocks, so the list cannot be buried under manually added content. The cards are shared with the latest-posts block via `site/snippets/entry-card.php`.
 
 - `hero` — subline, headline, description, an optional image and an optional **Buttons** blocks field capped at two buttons. Each button has a label, link and `primary`/`secondary` style. The hero is rendered by `site/snippets/hero.php`; the buttons use `site/blueprints/blocks/button.yml` and `site/snippets/button.php`.
 - `image-text` — an optional section headline above, a required headline next to the image, text, an image with left/right position and an optional background theme (`none`, `muted`, `accent`, `light`).
@@ -279,7 +281,7 @@ The fields are grouped under a **Hero** headline, followed by a **Content** head
 
 The `image-text` and `latest-posts` blocks are registered in `site/blueprints/fields/blocks.yml`.
 
-Blog posts have an optional **cover image** (`site/blueprints/pages/blog-post.yml`). It is rendered at the top of the post and used by the latest-posts cards; without a cover the card shows a placeholder.
+All channel entry types (blog post, project, reference, office, product) have an optional **cover image** (`site/blueprints/fields/cover.yml`). It is rendered at the top of the detail page and used by the entry cards; without a cover the card shows a placeholder.
 
 The homepage and channel index pages suppress their page-title `<h1>` when the hero has a headline, so the hero headline is the page's only `h1`.
 

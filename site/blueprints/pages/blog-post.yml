@@ -20,13 +20,7 @@ fields:
     extends: fields/blocks
 
   cover:
-    type: filepicker
-    label: Cover image
-    query: model.images
-    multiple: false
-    uploads:
-      template: blocks/image
-    help: Used at the top of the post and in the latest-posts cards.
+    extends: fields/cover
 
   date:
     type: date

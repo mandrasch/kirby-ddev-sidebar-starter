@@ -1,9 +1,9 @@
 <?php // Item rendering shared by the blog post and channel item templates
       // (project, reference, office, product): title, optional cover, date,
       // author, tags and the blocks field, as defined in the matching page
-      // blueprints. Only the blog post template passes a $cover. ?>
+      // blueprints. ?>
 
-<?php $cover = $cover ?? null; ?>
+<?php $cover = $page->cover()->toFile(); ?>
 
 <article>
   <h1 class="text-4xl font-bold tracking-tight"><?= $page->title()->esc() ?></h1>

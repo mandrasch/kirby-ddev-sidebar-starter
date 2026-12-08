@@ -1,0 +1,7 @@
+type: filepicker
+label: Cover image
+query: model.images
+multiple: false
+uploads:
+  template: blocks/image
+help: Used on the detail page and in the entry cards.

@@ -28,7 +28,7 @@ options:
     admin: true
 
 fields:
-  # Hero and content for the channel index page (see channel.php).
+  # Hero and intro for the channel index page (see channel.php).
   heroSection:
     extends: fields/hero-section
   heroSubline:
@@ -42,12 +42,8 @@ fields:
   heroButtons:
     extends: fields/hero-buttons
 
-  contentSection:
-    extends: fields/content-section
-
-  blocks:
-    extends: fields/blocks
-    label: Blocks
+  intro:
+    extends: fields/intro
 
   drafts:
     extends: fields/projects
@@ -89,6 +85,5 @@ tabs:
           - heroDescription
           - heroImage
           - heroButtons
-          - contentSection
-          - blocks
+          - intro
   seo: seo
