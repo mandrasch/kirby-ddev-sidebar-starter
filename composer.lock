@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bc1cc7406f103a90d9f4e8c4aaa39d28",
+    "content-hash": "6726bf5640e6c62cacda94f6030533be",
     "packages": [
         {
             "name": "arnoson/kirby-vite",
@@ -2808,6 +2808,66 @@
             "published-time": "2026-11-27T14:41:42+00:00"
         },
         {
+            "name": "tobimori/kirby-dreamform",
+            "version": "3.0.0-beta.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/tobimori/kirby-dreamform.git",
+                "reference": "ad8d1d4deffae7b8a88ac89ad339fd34addfd335"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/tobimori/kirby-dreamform/zipball/ad8d1d4deffae7b8a88ac89ad339fd34addfd335",
+                "reference": "ad8d1d4deffae7b8a88ac89ad339fd34addfd335",
+                "shasum": ""
+            },
+            "require": {
+                "getkirby/composer-installer": "^1.2.1",
+                "php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "getkirby/cms": "^6.0",
+                "vimeo/psalm": "6.16.1"
+            },
+            "type": "kirby-plugin",
+            "extra": {
+                "kirby": {
+                    "compatible": "^6.0"
+                },
+                "kirby-cms-path": false
+            },
+            "autoload": {
+                "psr-4": {
+                    "tobimori\\DreamForm\\": "classes"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "proprietary"
+            ],
+            "authors": [
+                {
+                    "name": "Tobias Möritz",
+                    "email": "tobias@moeritz.io"
+                }
+            ],
+            "description": "Kirby DreamForm is an opiniated form builder plugin for Kirby CMS 6+ that makes forms work like magic",
+            "homepage": "https://plugins.andkindness.com/dreamform",
+            "support": {
+                "issues": "https://github.com/tobimori/kirby-dreamform/issues",
+                "source": "https://github.com/tobimori/kirby-dreamform/tree/3.0.0-beta.1"
+            },
+            "funding": [
+                {
+                    "url": "https://plugins.andkindness.com/dreamform/pricing",
+                    "type": "custom"
+                }
+            ],
+            "time": "2026-11-25T15:00:41+00:00",
+            "published-time": "2026-11-25T15:12:32+00:00"
+        },
+        {
             "name": "tobimori/kirby-seo",
             "version": "3.0.0-rc.1",
             "source": {
@@ -2975,6 +3035,7 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
+        "tobimori/kirby-dreamform": 10,
         "tobimori/kirby-seo": 5
     },
     "prefer-stable": false,

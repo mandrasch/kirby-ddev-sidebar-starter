@@ -55,6 +55,18 @@ if ($appUrl !== null) {
     $seoOptions['canonical'] = ['base' => $appUrl];
 }
 
+// DreamForm encrypts the values it embeds in a form with this secret.
+// Only the HTMX and API submission modes need it, but a production site
+// should always set it: without the option the plugin falls back to
+// Kirby's `content.salt`, which this project leaves unconfigured and
+// would then abort with "Secret not set". The secret is per environment
+// and never committed (DREAMFORM_SECRET in .env).
+$dreamformOptions = [];
+
+if (is_string($dreamformSecret = env('DREAMFORM_SECRET')) && $dreamformSecret !== '') {
+    $dreamformOptions['secret'] = $dreamformSecret;
+}
+
 // Sidebar entries for the channel pages link to those pages' own Panel
 // views (pages/<slug>), like the Blog posts entry. They appear only once
 // the seeded page exists and highlight while that view (or one of its
@@ -103,6 +115,10 @@ return [
     // SEO plugin (tobimori/kirby-seo). Canonical, locale and the generated
     // metadata are configured here; the Panel tab is added per blueprint.
     'tobimori.seo' => $seoOptions,
+    // Form builder (tobimori/kirby-dreamform). Forms and submissions live
+    // in the plugin's own `forms` page, which it creates on the first
+    // Panel visit; the sidebar entry is defined below.
+    'tobimori.dreamform' => $dreamformOptions,
     'panel' => [
         'menu' => [
             // The site area's two views (see the panel-views plugin),
@@ -191,6 +207,25 @@ return [
                     preg_match('#^panel/pages/blog(/|\+|$)#', kirby()->path()) === 1,
                 'menu' => fn (...$args): bool =>
                     kirby()->page('blog') !== null,
+            ],
+            // DreamForm forms and their submissions. The plugin creates the
+            // `forms` page on the first Panel visit; both the pages list and
+            // the submission lists live in that page's view. The plugin ships
+            // a `Menu::forms()` helper, but it reads the current user and
+            // `panel.menu` is evaluated before the Panel session exists, so
+            // the entry is spelled out here and the permission check moves
+            // into the `menu` callback, which Kirby runs while rendering the
+            // Panel. Editors stay locked out by default (see the editor role
+            // blueprint); grant `tobimori.dreamform.accessForms` to open it.
+            'forms' => [
+                'label' => 'Forms',
+                'icon'  => 'survey',
+                'link'  => 'pages/forms',
+                'current' => fn (string|null $current): bool =>
+                    preg_match('#^panel/pages/forms(/|\+|$)#', kirby()->path()) === 1,
+                'menu' => fn (...$args): bool =>
+                    kirby()->page('forms') !== null &&
+                    kirby()->user()?->role()->permissions()->for('tobimori.dreamform', 'accessForms') !== false,
             ],
             '-',
             // Plugin areas. Access is denied per role in

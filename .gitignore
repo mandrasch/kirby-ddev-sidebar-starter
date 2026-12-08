@@ -36,6 +36,7 @@ Icon
 /site/plugins/kirby-janitor/
 /site/plugins/staticache/
 /site/plugins/kirby-navigation/
+/site/plugins/kirby-dreamform/
 
 # Content is managed locally and on the production server.
 # It is intentionally not part of the repository.

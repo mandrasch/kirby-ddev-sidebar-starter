@@ -172,6 +172,15 @@ but new and edited blueprints MUST use the v6 format.
 - In practice only one page with the `blog` template exists, and likewise
   only one page per channel template (`projects`, `references`, `offices`,
   `products`). Do not create additional pages with these templates.
+- The **Forms** entry links to the DreamForm plugin's own `forms` page
+  (`pages/forms`). That page is created by the plugin on the first Panel
+  visit, is unlisted and locked by the plugin's blueprint, and is content —
+  never commit it and never seed it. Forms and submissions stay admin-only
+  in the role map (`tobimori.dreamform.accessForms` /
+  `accessSubmissions`), and the entry hides itself while the page or the
+  permission is missing. The starter declares the entry inline instead of
+  using the plugin's `Menu::forms()` helper, because `panel.menu` is
+  evaluated before the Panel session exists.
 - If a content page is ever used as a Panel utility, it MUST use a reserved slug,
   be explicitly `Status: unlisted`, be locked with `options`, be neutralised on
   the frontend and be excluded from the pages cache.
