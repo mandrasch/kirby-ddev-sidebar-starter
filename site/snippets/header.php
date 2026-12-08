@@ -78,7 +78,7 @@
             aria-expanded="false"
             aria-controls="site-menu"
             hidden
-            class="group inline-flex shrink-0 items-center gap-2 rounded-lg p-2 text-sm font-medium text-body transition hover:bg-subtle hover:text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none md:hidden"
+            class="group inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-lg p-2 text-sm font-medium text-body transition hover:bg-subtle hover:text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none md:hidden"
           >
             <?php // Hamburger and close (X), Tabler icons (MIT) ?>
             <svg class="size-5 group-aria-expanded:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

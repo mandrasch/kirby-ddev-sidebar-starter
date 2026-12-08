@@ -98,7 +98,7 @@ $itemIndex = 0;
 						aria-expanded="false"
 						aria-controls="<?= Str::esc($submenuId, 'html') ?>"
 						hidden
-						class="group flex w-full items-center justify-between gap-2 rounded py-2 text-left text-body transition hover:text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none md:w-auto md:justify-start md:py-0"
+						class="group flex w-full cursor-pointer items-center justify-between gap-2 rounded py-2 text-left text-body transition hover:text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none md:w-auto md:justify-start md:py-0"
 					>
 						<span><?= Str::esc($item['text'] ?? '', 'html') ?></span>
 						<svg class="size-4 shrink-0 transition-transform group-aria-expanded:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
