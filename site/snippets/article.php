@@ -1,6 +1,9 @@
 <?php // Item rendering shared by the blog post and channel item templates
-      // (project, reference, office, product): title, date, author, tags
-      // and the blocks field, as defined in the matching page blueprints. ?>
+      // (project, reference, office, product): title, optional cover, date,
+      // author, tags and the blocks field, as defined in the matching page
+      // blueprints. Only the blog post template passes a $cover. ?>
+
+<?php $cover = $cover ?? null; ?>
 
 <article>
   <h1 class="text-4xl font-bold tracking-tight"><?= $page->title()->esc() ?></h1>
@@ -21,6 +24,20 @@
         <li>#<?= esc($tag) ?></li>
       <?php endforeach ?>
     </ul>
+  <?php endif ?>
+
+  <?php if ($cover): ?>
+    <figure class="mt-8">
+      <img
+        src="<?= $cover->url() ?>"
+        alt="<?= $cover->alt()->or($page->title())->esc() ?>"
+        width="<?= $cover->width() ?>"
+        height="<?= $cover->height() ?>"
+        loading="lazy"
+        decoding="async"
+        class="aspect-[16/9] w-full rounded-xl object-cover"
+      >
+    </figure>
   <?php endif ?>
 
   <div class="mt-8">

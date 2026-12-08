@@ -8,7 +8,7 @@ icon: 📝
 
 fields:
   blocks:
-    extends: fields/blocks
+    extends: fields/detail-blocks
 
   files:
     type: filelist

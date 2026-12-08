@@ -1,10 +1,25 @@
 <?php // Channel listing: the published children of a channel page
       // (Blog, Projects, References, Offices, Products), sorted by date
       // like the Panel lists (sortBy: date desc in fields/<channel>.yml).
-      // Expects $empty — the fallback text when the channel is empty. ?>
+      // Expects $empty — the fallback text when the channel is empty.
+      // Channel pages also carry a blocks field (hero and intro content);
+      // the page title h1 is only rendered when no hero block is present. ?>
+
+<?php
+$blocks  = $page->blocks()->toBlocks();
+$hasHero = $blocks->filter(fn ($block) => $block->type() === 'hero')->isNotEmpty();
+?>
 
 <article>
-  <h1 class="text-4xl font-bold tracking-tight"><?= $page->title()->esc() ?></h1>
+  <?php if (!$hasHero): ?>
+    <h1 class="text-4xl font-bold tracking-tight"><?= $page->title()->esc() ?></h1>
+  <?php endif ?>
+
+  <?php if ($blocks->isNotEmpty()): ?>
+    <div class="<?= $hasHero ? '' : 'mt-8' ?>">
+      <?= $blocks ?>
+    </div>
+  <?php endif ?>
 
   <?php if ($page->children()->listed()->isNotEmpty()): ?>
     <ul class="mt-10 divide-y divide-slate-800">

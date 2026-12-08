@@ -28,6 +28,10 @@ options:
     admin: true
 
 fields:
+  # Hero and intro content for the channel index page (see channel.php).
+  blocks:
+    extends: fields/blocks
+
   drafts:
     extends: fields/offices
     label: Drafts
@@ -56,4 +60,11 @@ tabs:
         width: 2/3
         fields:
           - listed
+  page:
+    label: Page content
+    columns:
+      main:
+        width: 1/1
+        fields:
+          - blocks
   seo: seo

@@ -1,11 +1,16 @@
-# Shared blocks field for pages and blog posts.
-# Define it once here, reference it by name in the blueprints that use it.
+# Shared blocks field for the homepage and channel index pages.
+# Detail pages use fields/detail-blocks, which extends this field and
+# removes the hero. Keep the fieldsets keyed by block type so that
+# variant can remove a single entry without repeating the whole list.
 type: blocks
 label: Content
 fieldsets:
-  - headline
-  - writer
-  - textarea
-  - image
-  - gallery
-  - svelte-demo
+  hero: blocks/hero
+  headline: blocks/headline
+  writer: blocks/writer
+  textarea: blocks/textarea
+  image: blocks/image
+  image-text: blocks/image-text
+  gallery: blocks/gallery
+  latest-posts: blocks/latest-posts
+  svelte-demo: blocks/svelte-demo

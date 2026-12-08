@@ -1,0 +1,20 @@
+# Shared button field for hero and future CTA blocks.
+type: object
+label: Button
+fields:
+  text:
+    type: text
+    label: Label
+    width: 1/2
+  link:
+    type: link
+    label: Link
+    width: 1/2
+  style:
+    type: select
+    label: Style
+    default: primary
+    width: 1/2
+    options:
+      primary: Primary
+      secondary: Secondary

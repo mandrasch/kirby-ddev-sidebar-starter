@@ -1,0 +1,32 @@
+name: Hero
+icon: star
+preview: fields
+wysiwyg: true
+fields:
+  subline:
+    type: text
+    label: Subline
+  headline:
+    type: text
+    label: Headline
+    required: true
+  description:
+    type: textarea
+    label: Description
+    size: medium
+  image:
+    type: filepicker
+    label: Image (optional)
+    query: model.images
+    multiple: false
+    uploads:
+      template: blocks/image
+  primaryButton:
+    extends: fields/button
+    label: Primary button
+  secondaryButton:
+    extends: fields/button
+    label: Secondary button
+    fields:
+      style:
+        default: secondary
