@@ -20,6 +20,13 @@ permissions:
   # SEO overview area (the kirby-seo plugin registers this category)
   tobimori.seo:
     overview: false
+  # Form builder (the kirby-dreamform plugin registers this category).
+  # A form decides where submitted data is sent (email actions, webhooks),
+  # so the feature stays admin-only; flip these to true for editor-managed
+  # forms. The `forms` sidebar entry hides itself while access is denied.
+  tobimori.dreamform:
+    accessForms: false
+    accessSubmissions: false
   site:
     changeTitle: false
     update: false
