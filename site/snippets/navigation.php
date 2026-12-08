@@ -16,11 +16,14 @@
  * The markup supports one dropdown level (`levels: 2` in site.yml).
  * Deeper levels reuse the same disclosure buttons and positioning.
  *
- * Submenus are disclosure buttons, not hover panels (WAI-ARIA APG
- * Disclosure Navigation Menu): each item with children renders its link
- * plus a chevron button with aria-expanded, and src/index.css derives the
- * panel's visibility from that state. src/lib/nav.ts handles Escape,
- * focus and the mobile panel.
+ * Items with children are a single disclosure button (WAI-ARIA APG
+ * Disclosure Navigation Menu): the whole title plus chevron expands the
+ * submenu, there is no separate parent link. When such an item points at a
+ * real URL, that page is added as the first "Overview" link inside the
+ * submenu. src/index.css derives the panel's visibility from the
+ * aria-expanded state, src/lib/nav.ts handles Escape, focus and the mobile
+ * panel. The `#` URL is a CMS-only placeholder for a heading without its own
+ * page and is never rendered as a link.
  */
 
 use Kirby\Toolkit\Str;
@@ -42,10 +45,11 @@ $id     ??= '';
 $prefix ??= 'submenu' . substr(md5(serialize($children)), 0, 6);
 
 // top level: a row from md up, a column inside the mobile panel
-// submenu: indented block on mobile, dropdown panel from md up
+// submenu: indented block on mobile; the dropdown positioning from md up is in
+// src/index.css and only applies with JavaScript
 $classes = $depth === 1
 	? 'flex flex-col gap-1 px-6 py-4 text-sm text-body md:flex-row md:items-center md:gap-5 md:p-0'
-	: 'mt-1 flex w-full basis-full flex-col gap-1 border-l border-line pl-3 text-sm text-body md:absolute md:right-0 md:top-full md:z-20 md:mt-0 md:w-auto md:basis-auto md:min-w-48 md:gap-0 md:rounded-md md:border md:border-line md:bg-page md:p-2 md:shadow-xl';
+	: 'mt-1 flex w-full basis-full flex-col gap-1 border-l border-line pl-3 text-sm text-body md:mt-0 md:w-auto md:basis-auto';
 
 $itemIndex = 0;
 
@@ -56,34 +60,59 @@ $itemIndex = 0;
 		$itemIndex++;
 		$hasChildren = !empty($item['children']);
 		$submenuId   = $prefix . '-' . $itemIndex;
-		$submenuName = ($item['text'] ?? 'Submenu') . ' submenu';
+		$url         = trim((string) ($item['url'] ?? ''));
+		$hasOverview = $hasChildren && $url !== '' && $url !== '#';
+		$submenuItems = $item['children'] ?? [];
+
+		// The parent page stays reachable: add it as the first link of the
+		// submenu. It inherits target and the current-page marker.
+		if ($hasOverview) {
+			$overviewAttributes = [];
+
+			foreach (['target', 'aria-current'] as $attribute) {
+				if (!empty($item['attributes'][$attribute])) {
+					$overviewAttributes[$attribute] = $item['attributes'][$attribute];
+				}
+			}
+
+			$overviewAttributes['aria-label'] = 'Overview: ' . ($item['text'] ?? '');
+
+			array_unshift($submenuItems, [
+				'url'        => $url,
+				'anchor'     => $item['anchor'] ?? '',
+				'text'       => 'Overview',
+				'attributes' => $overviewAttributes,
+				'children'   => [],
+			]);
+		}
 		?>
 		<li class="relative">
 			<div class="flex flex-wrap items-center gap-1">
-				<?php snippet('navigation_item', $item) ?>
 				<?php if ($hasChildren): ?>
-					<?php // The chevron is a disclosure, not a link: it controls the
-						// nested list via aria-controls and is revealed by src/lib/nav.ts
-						// so it does not appear (and do nothing) without JavaScript. ?>
+					<?php // The whole title is the disclosure: one control, no link.
+						// It is revealed by src/lib/nav.ts so it does not appear
+						// (and do nothing) without JavaScript. ?>
 					<button
 						type="button"
 						data-submenu-toggle
 						aria-expanded="false"
 						aria-controls="<?= Str::esc($submenuId, 'html') ?>"
 						hidden
-						class="group/sub inline-flex size-8 shrink-0 items-center justify-center rounded text-body transition hover:bg-subtle hover:text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none"
+						class="group flex w-full items-center justify-between gap-2 rounded py-2 text-left text-body transition hover:text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none md:w-auto md:justify-start md:py-0"
 					>
-						<svg class="size-4 transition-transform group-aria-expanded/sub:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<span><?= Str::esc($item['text'] ?? '', 'html') ?></span>
+						<svg class="size-4 shrink-0 transition-transform group-aria-expanded:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 							<path d="m6 9 6 6 6-6" />
 						</svg>
-						<span class="sr-only"><?= Str::esc($submenuName, 'html') ?></span>
 					</button>
 					<?php snippet('navigation', [
-						'children' => $item['children'],
+						'children' => $submenuItems,
 						'depth'    => $depth + 1,
 						'id'       => $submenuId,
 						'prefix'   => $submenuId,
 					]) ?>
+				<?php else: ?>
+					<?php snippet('navigation_item', $item) ?>
 				<?php endif ?>
 			</div>
 		</li>
