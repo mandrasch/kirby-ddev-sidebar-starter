@@ -1,9 +1,11 @@
 import './index.css'
 import { initBlocks } from './lib/blocks'
+import { initNav } from './lib/nav'
 import { initTheme } from './lib/theme'
 
 function init(): void {
   initTheme()
+  initNav()
   initBlocks()
 }
 

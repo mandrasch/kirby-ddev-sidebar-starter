@@ -19,7 +19,6 @@ Items marked **blocked** wait on an upstream release.
 
 ### Frontend
 
-- [ ] Mobile navigation: the header has no mobile layout, and the navigation dropdowns open on hover/focus only (touch users follow the parent page).
 - [ ] Add a favicon.
 - [ ] Entry detail pages (e.g. `/blog/hello-world`): decide whether they need a fixed hero as well or if this is predefined in agency projects. If yes, a compact header with cover, title and date/author would replace the current bare title.
 - [ ] Blog posts: maybe add an optional hero image above the title, separate from the current cover image used in listings and below the title.
@@ -62,6 +61,7 @@ Items marked **blocked** wait on an upstream release.
 
 ## Done
 
+- [x] Mobile navigation and accessible dropdowns: below `md` the header collapses into a **Menu** disclosure (WAI-ARIA APG Disclosure Navigation Menu) that stays usable without JavaScript; submenus are disclosure buttons instead of hover panels, Escape and moving focus close them (WCAG 1.4.13), resizing resets the state, and a skip link bypasses the menu (WCAG 2.4.1).
 - [x] Renamed the channel index tab key `content` → `entries` and added a separate `index-page-content` tab for the hero and intro. URLs now use `?tab=entries` and `?tab=index-page-content`; the labels stay **Entries** and **Index page content**.
 - [x] Responsive images: a shared `site/snippets/image.php` emits `srcset`/`sizes` for the image and gallery blocks, the hero, image-text, entry cards and article covers; named widths live in `thumbs.srcsets` in `site/config/config.php`. Image uploads are manageable through the shared `fields/files.yml` list on every page type that accepts them.
 - [x] Homepage: a fixed hero section above the content blocks with subline, headline, description, optional image and two CTA buttons with primary/secondary styles; a one-row image/text block with optional section headline, left/right image and theme backgrounds; a latest-posts block with cover images or placeholders. The hero is a group of inline page-level fields in `fields/hero-*.yml`, grouped as **Hero** above the **Content** blocks, with the CTAs as an optional max-2 **Call to Action Buttons** blocks field. Detail pages keep the content blocks.

@@ -75,3 +75,32 @@
 .pswp__custom-caption:empty {
   display: none;
 }
+
+/* Mobile navigation (see site/snippets/header.php and src/lib/nav.ts).
+   The panel's visibility is derived from the aria-expanded state of its
+   disclosure button (WAI-ARIA APG), so the visual and the accessible state
+   cannot drift apart. The rules only apply with JavaScript — the `js` class
+   is set in header.php before the first paint. Without it, the list and all
+   submenus stay visible and the disclosure buttons stay hidden. */
+@media (max-width: 47.999rem) {
+  .js [data-nav-toggle][aria-expanded='false'] + #site-menu {
+    display: none;
+  }
+
+  .js #site-menu {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    z-index: 30;
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--color-page);
+    border-bottom: 1px solid var(--color-line);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.15);
+  }
+}
+
+.js [data-submenu-toggle][aria-expanded='false'] ~ ul {
+  display: none;
+}

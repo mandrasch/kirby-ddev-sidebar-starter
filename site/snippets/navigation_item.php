@@ -17,8 +17,8 @@ $depth      ??= 1;
 $attributes ??= [];
 
 $class = $depth === 1
-	? 'hover:text-ink'
-	: 'block rounded px-3 py-2 hover:bg-subtle hover:text-ink';
+	? 'block rounded py-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none md:py-0'
+	: 'block rounded px-3 py-2 hover:bg-subtle hover:text-ink focus-visible:bg-subtle focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none';
 
 $attributes['class'] = trim(($attributes['class'] ?? '') . ' ' . $class);
 
