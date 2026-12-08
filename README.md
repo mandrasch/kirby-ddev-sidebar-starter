@@ -4,15 +4,13 @@
 
 # Kirby CMS sidebar starter
 
-A Kirby CMS v6 starter based on the official [getkirby/composerkit](https://github.com/getkirby/composerkit). It adds a sidebar-based Panel (separate Pages and Site views), a blog section, a blocks-based page builder, Vite + Tailwind CSS and a DDEV setup. It is inspired by other templates like [tobimori/kirby-baukasten](https://github.com/tobimori/kirby-baukasten).
+A Kirby CMS v6 starter based on the official [getkirby/composerkit](https://github.com/getkirby/composerkit). It adds a sidebar-based Panel navigation, a blocks-based page builder, Vite + Tailwind CSS and a DDEV setup. It is inspired by other templates like [tobimori/kirby-baukasten](https://github.com/tobimori/kirby-baukasten) or [Astrowind](https://github.com/arthelokyo/astrowind/).
 
 [**Explore the docs »**](#quick-start)
 
 [Watch the walkthrough](https://www.youtube.com/watch?v=92V6R6lrelg) &middot; [Screenshots](#screenshots) &middot; [Roadmap](#roadmap) &middot; [Report Bug](https://github.com/mandrasch/kirby-ddev-sidebar-starter/issues)
 
-🚧 Work in progress 🚧
-
-Made by a developer who worked with Craft CMS before, beware: Kirby newbie!
+🚧 Work in progress. Made by a developer who worked with Craft CMS before, beware: Kirby newbie! 🚧
 
 <a href="https://www.youtube.com/watch?v=92V6R6lrelg"><img src="walkthrough-preview.jpg" alt="Quick walkthrough (YouTube)" width="640"></a>
 
@@ -75,10 +73,7 @@ Frontend demo: https://kirby-ddev-sidebar-starter.mandrasch.eu/
 
 ## Roadmap
 
-- More content block types and block preview polish
-- Sub-pages for section pages, including Panel lists and frontend rendering
-
-See [ROADMAP.md](ROADMAP.md) for the full list, the open design questions and completed work.
+See [ROADMAP.md](ROADMAP.md) for the full list and the open design questions.
 
 ## Quick start
 
@@ -108,7 +103,7 @@ mkdir -p data/storage/content/offices && printf 'Title: Offices\n\n----\n\nUuid:
 mkdir -p data/storage/content/products && printf 'Title: Products\n\n----\n\nUuid: products\n' > data/storage/content/products/products.txt
 ```
 
-Roles and page creation rights are explained in [Behind the quick start](#behind-the-quick-start).
+This is explained in [Behind the quick start](#behind-the-quick-start).
 
 ### 3. Claim your admin user
 
@@ -372,7 +367,7 @@ The cache is switched by a single environment variable (`site/config/config.php`
 | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`arnoson/kirby-vite`](https://plugins.getkirby.com/arnoson/kirby-vite) — Vite                       | `vite()` helper, dev server, manifest assets                                                                                                                                                                      | Composer; see [Frontend](#frontend-vite--tailwind-css-within-ddev)                                                                                                                             |
 | [`tobimori/kirby-seo`](https://plugins.getkirby.com/tobimori/seo) — SEO                              | Meta, Open Graph, JSON-LD, SEO tab on `home`, `default`, `blog`, `blog-post`                                                                                                                                      | Paid for public servers; license in `data/storage/.tm-licenses` (ignored); canonical base from the site URL (`DDEV_PRIMARY_URL` in DDEV, `APP_URL` on servers); currently pinned to `^3.0@rc`  |
-| [`tobimori/kirby-dreamform`](https://plugins.getkirby.com/tobimori/dreamform) — Forms                | Panel form builder: multi-step forms, guards (honeypot, CSRF, captcha, rate limit) and actions (email, webhook, CRM/newsletter), stored submissions, own **Forms** sidebar entry                                   | Paid for public servers; license in `data/storage/.tm-licenses` (ignored); **Kirby 6 needs the `^3.0@beta` line**; needs `DREAMFORM_SECRET`; see [Forms (DreamForm)](#forms-dreamform)          |
+| [`tobimori/kirby-dreamform`](https://plugins.getkirby.com/tobimori/dreamform) — Forms                | Panel form builder: multi-step forms, guards (honeypot, CSRF, captcha, rate limit) and actions (email, webhook, CRM/newsletter), stored submissions, own **Forms** sidebar entry                                  | Paid for public servers; license in `data/storage/.tm-licenses` (ignored); **Kirby 6 needs the `^3.0@beta` line**; needs `DREAMFORM_SECRET`; see [Forms (DreamForm)](#forms-dreamform)         |
 | [`belugadigital/kirby-navigation`](https://plugins.getkirby.com/chrisbeluga/navigation) — Navigation | Editable frontend menu: page or custom-URL items, drag & drop sorting, one dropdown level (`levels: 2`)                                                                                                           | Composer (`chrisbeluga/kirby-navigation`, installed as `site/plugins/kirby-navigation`); **Navigation** tab in the Site view (admin-only); empty field falls back to the listed pages          |
 | [`distantnative/retour-for-kirby`](https://plugins.getkirby.com/distantnative/retour) — Redirects    | Retour area: redirect rules + 404 log                                                                                                                                                                             | `site/config/retour.yml` is server-owned (ignored, excluded from deploys)                                                                                                                      |
 | [`sylvainjule/backups`](https://plugins.getkirby.com/sylvainjule/backups) — Backups                  | Backups area: create, download, delete ZIPs                                                                                                                                                                       | Archives in `data/storage/backups/` (excluded from deploys); temp downloads in `public/assets/backups-temp/`                                                                                   |
@@ -526,8 +521,6 @@ Composerkit: MIT License © Kirby Team — [getkirby/composerkit](https://github
 
 Kirby CMS: [Kirby License](https://getkirby.com/license) © Bastian Allgeier.
 
-AstroWind: [MIT License](https://github.com/arthelokyo/astrowind/blob/main/LICENSE.md) © onWidget — inspiration for the light/dark theme switch.
+AstroWind: [MIT License](https://github.com/arthelokyo/astrowind/blob/main/LICENSE.md) © arthelokyo (Widget — inspiration for the light/dark theme switch)
 
 kirby-baukasten: MIT License © Tobias Möritz — [tobimori/kirby-baukasten](https://github.com/tobimori/kirby-baukasten).
-
-For production pages, a Kirby license is required.
