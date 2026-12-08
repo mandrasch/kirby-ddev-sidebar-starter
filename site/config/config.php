@@ -88,6 +88,18 @@ return [
             'ignore'  => fn ($page) => $page->isErrorPage() === true,
         ],
     ],
+    // Responsive image widths for the shared image snippet
+    // (site/snippets/image.php). Named srcsets keep the templates terse;
+    // the snippet only emits srcset for resizable raster images.
+    'thumbs' => [
+        'srcsets' => [
+            'default'    => [400, 800, 1200, 1600],
+            'hero'       => [640, 960, 1280, 1600, 2000],
+            'article'    => [640, 960, 1280, 1600],
+            'card'       => [320, 480, 640, 800],
+            'image-text' => [480, 720, 960, 1280],
+        ],
+    ],
     // SEO plugin (tobimori/kirby-seo). Canonical, locale and the generated
     // metadata are configured here; the Panel tab is added per blueprint.
     'tobimori.seo' => $seoOptions,

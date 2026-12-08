@@ -1,0 +1,4 @@
+type: textarea
+label: Intro
+size: medium
+help: Shown between the hero and the entry cards.

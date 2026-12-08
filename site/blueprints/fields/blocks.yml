@@ -1,11 +1,15 @@
 # Shared blocks field for pages and blog posts.
 # Define it once here, reference it by name in the blueprints that use it.
+# The hero is not a block: it has a fixed place above the content blocks
+# and lives in fields/hero-*.yml on the homepage and channel index pages.
 type: blocks
 label: Content
 fieldsets:
-  - headline
-  - writer
-  - textarea
-  - image
-  - gallery
-  - svelte-demo
+  headline: blocks/headline
+  writer: blocks/writer
+  textarea: blocks/textarea
+  image: blocks/image
+  image-text: blocks/image-text
+  gallery: blocks/gallery
+  latest-posts: blocks/latest-posts
+  svelte-demo: blocks/svelte-demo

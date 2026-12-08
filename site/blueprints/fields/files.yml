@@ -1,0 +1,5 @@
+# Shared file list for page and block images. Alt text and captions are
+# edited in the file details, so every model that accepts image uploads
+# needs this list.
+type: filelist
+template: blocks/image

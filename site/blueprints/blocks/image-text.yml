@@ -1,0 +1,42 @@
+name: Image + text
+icon: layout-columns
+preview: fields
+wysiwyg: true
+fields:
+  sectionHeadline:
+    type: text
+    label: Section headline (optional)
+  headline:
+    type: text
+    label: Headline
+    required: true
+  text:
+    type: textarea
+    label: Text
+    size: medium
+  image:
+    type: filepicker
+    label: Image
+    query: model.images
+    multiple: false
+    uploads:
+      template: blocks/image
+    help: Without an image the text spans the full width.
+  imagePosition:
+    type: select
+    label: Image position
+    default: left
+    width: 1/2
+    options:
+      left: Left
+      right: Right
+  background:
+    type: select
+    label: Background
+    default: none
+    width: 1/2
+    options:
+      none: None
+      muted: Muted
+      accent: Accent
+      light: Light

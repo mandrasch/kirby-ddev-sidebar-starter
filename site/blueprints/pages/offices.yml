@@ -28,6 +28,26 @@ options:
     admin: true
 
 fields:
+  # Hero and intro for the channel index page (see channel.php).
+  heroSection:
+    extends: fields/hero-section
+  heroSubline:
+    extends: fields/hero-subline
+  heroHeadline:
+    extends: fields/hero-headline
+  heroDescription:
+    extends: fields/hero-description
+  heroImage:
+    extends: fields/hero-image
+  heroButtons:
+    extends: fields/hero-buttons
+
+  intro:
+    extends: fields/intro
+
+  files:
+    extends: fields/files
+
   drafts:
     extends: fields/offices
     label: Drafts
@@ -44,8 +64,8 @@ fields:
     status: listed
 
 tabs:
-  content:
-    label: Content
+  entries:
+    label: Entries
     columns:
       lists:
         width: 1/3
@@ -56,4 +76,18 @@ tabs:
         width: 2/3
         fields:
           - listed
+  index-page-content:
+    label: Index page content
+    columns:
+      main:
+        width: 1/1
+        fields:
+          - heroSection
+          - heroSubline
+          - heroHeadline
+          - heroDescription
+          - heroImage
+          - heroButtons
+          - intro
+          - files
   seo: seo

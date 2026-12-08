@@ -23,8 +23,28 @@ options:
     admin: true
 
 fields:
+  heroSection:
+    extends: fields/hero-section
+  heroSubline:
+    extends: fields/hero-subline
+  heroHeadline:
+    extends: fields/hero-headline
+  heroDescription:
+    extends: fields/hero-description
+  heroImage:
+    extends: fields/hero-image
+  heroButtons:
+    extends: fields/hero-buttons
+
+  contentSection:
+    extends: fields/content-section
+
   blocks:
     extends: fields/blocks
+    label: Blocks
+
+  files:
+    extends: fields/files
 
 tabs:
   content:
@@ -33,5 +53,13 @@ tabs:
       main:
         width: 1/1
         fields:
+          - heroSection
+          - heroSubline
+          - heroHeadline
+          - heroDescription
+          - heroImage
+          - heroButtons
+          - contentSection
           - blocks
+          - files
   seo: seo

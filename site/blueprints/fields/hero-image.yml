@@ -1,0 +1,6 @@
+type: filepicker
+label: Image (optional)
+query: model.images
+multiple: false
+uploads:
+  template: blocks/image

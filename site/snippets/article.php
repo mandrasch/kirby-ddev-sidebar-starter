@@ -1,6 +1,9 @@
 <?php // Item rendering shared by the blog post and channel item templates
-      // (project, reference, office, product): title, date, author, tags
-      // and the blocks field, as defined in the matching page blueprints. ?>
+      // (project, reference, office, product): title, optional cover, date,
+      // author, tags and the blocks field, as defined in the matching page
+      // blueprints. ?>
+
+<?php $cover = $page->cover()->toFile(); ?>
 
 <article>
   <h1 class="text-4xl font-bold tracking-tight"><?= $page->title()->esc() ?></h1>
@@ -21,6 +24,20 @@
         <li>#<?= esc($tag) ?></li>
       <?php endforeach ?>
     </ul>
+  <?php endif ?>
+
+  <?php if ($cover): ?>
+    <figure class="mt-8">
+      <?php snippet('image', [
+          'image'  => $cover,
+          'alt'    => $cover->alt()->value(),
+          'srcset' => 'article',
+          'sizes'  => '(min-width: 896px) 848px, 100vw',
+          'width'  => 1200,
+          'height' => 675,
+          'class'  => 'aspect-[16/9] w-full rounded-xl object-cover',
+      ]) ?>
+    </figure>
   <?php endif ?>
 
   <div class="mt-8">

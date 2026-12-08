@@ -57,7 +57,7 @@ Made by a developer who worked with Craft CMS before, beware: Kirby newbie!
   - Discussion in kirby forum: [Pages as sidebar menu entry, but with URLs like my-project.xyz/about-us](https://forum.getkirby.com/t/pages-as-sidebar-menu-entry-but-with-urls-like-my-project-xyz-about-us/35946/)
 - **Editable navigation with dropdowns** — a **Navigation** tab in the Site view (`chrisbeluga/kirby-navigation`): page or custom-URL items, drag & drop sorting and one dropdown level. Until the field is filled, the header falls back to the listed top-level pages. Admin-only, because editors are read-only on the site model.
 - **Blog and channel pages** — blog posts with author, date and tags, plus Projects, References, Offices and Products as their own Panel views with Drafts / In Review / Published lists.
-- **Blocks-based page content with a tiny TypeScript runtime** — Kirby blueprints and snippets plus a `data-block` registry that lazy-loads `src/blocks/*.ts`. Includes a PhotoSwipe image gallery and a removable Svelte island example. No Alpine.js or htmx.
+- **Blocks-based page content with a tiny TypeScript runtime** — Kirby blueprints and snippets plus a `data-block` registry that lazy-loads `src/blocks/*.ts`. Includes a hero, image/text sections, latest blog posts, a PhotoSwipe image gallery and a removable Svelte island example. No Alpine.js or htmx.
 - **Vite + Tailwind CSS in DDEV** — Vite 8 and Tailwind CSS 4, a dev server through DDEV's router and hashed production builds.
 - **Static page cache in production** — `getkirby/staticache` writes full pages to `data/runtime/cache/pages/`, and a small loader in `public/index.php` serves them before Kirby boots. Panel edits flush the cache; see [Caching](#caching).
 
@@ -263,9 +263,29 @@ To add an interactive block:
 1. Add `site/blueprints/blocks/<type>.yml`.
 2. Add `site/snippets/blocks/<type>.php` with `data-block="<type>"` on its root element.
 3. Add `src/blocks/<type>.ts` exporting `default (el: HTMLElement) => void`.
-4. Add `<type>` to the `fieldsets` list in `site/blueprints/fields/blocks.yml`.
+4. Add `<type>: blocks/<type>` under `fieldsets` in `site/blueprints/fields/blocks.yml`.
 
 The example `gallery` block uses [PhotoSwipe](https://photoswipe.com/) for its lightbox. The snippet renders a normal grid of image links, so the gallery still works without JavaScript. PhotoSwipe is only loaded for pages that contain the block, and its core module is loaded when the lightbox opens.
+
+#### Hero and content blocks
+
+The **hero is a group of page-level fields, not a block**, so it always has a fixed place above the rest of the page. The fields live in `site/blueprints/fields/hero-*.yml` and are used by the homepage and the channel index pages (Blog, Projects, References, Offices, Products). The text fields are regular inline fields — no table and no slideout; the CTAs are an optional blocks field capped at two buttons. Leaving the hero headline empty hides the whole hero section on the frontend.
+
+**Homepage.** The fields are grouped under a **Hero** headline, followed by a **Content** headline before the blocks field (labeled **Blocks**). The homepage keeps the full content blocks field.
+
+**Channel index pages.** These are template-driven: the **Index page content** tab holds the hero and a single **Intro** textarea; the **Entries** tab holds the Drafts / In Review / Published lists. The published children render as entry cards below the intro. Channel index pages deliberately have no free-form blocks, so the list cannot be buried under manually added content. The cards are shared with the latest-posts block via `site/snippets/entry-card.php`.
+
+- `hero` — subline, headline, description, an optional image and an optional **Call to Action Buttons** blocks field capped at two buttons. Each button has a label, link and `primary`/`secondary` style. The hero is rendered by `site/snippets/hero.php`; the buttons use `site/blueprints/blocks/button.yml` and `site/snippets/button.php`.
+- `image-text` — an optional section headline above, a required headline next to the image, text, an image with left/right position and an optional background theme (`none`, `muted`, `accent`, `light`).
+- `latest-posts` — headline, intro, post count, optional images and an optional link to the blog. It lists published `blog-post` children sorted by `date desc`, matching the blog's Panel list.
+
+The `image-text` and `latest-posts` blocks are registered in `site/blueprints/fields/blocks.yml`.
+
+All channel entry types (blog post, project, reference, office, product) have an optional **cover image** (`site/blueprints/fields/cover.yml`). It is rendered on the detail page below the title/date/author/tags and used by the entry cards; without a cover the card shows a placeholder.
+
+All frontend images are rendered through `site/snippets/image.php`, which emits Kirby `srcset`/`sizes` using the named widths in `site/config/config.php` (`thumbs.srcsets`) and skips `srcset` for non-resizable files such as SVGs. Every page that accepts image uploads has a shared `files` list (`site/blueprints/fields/files.yml`) so editors can set alt text, captions and delete images.
+
+The homepage and channel index pages suppress their page-title `<h1>` when the hero has a headline, so the hero headline is the page's only `h1`.
 
 #### Optional Svelte
 
