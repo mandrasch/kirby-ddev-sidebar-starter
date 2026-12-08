@@ -23,8 +23,28 @@ options:
     admin: true
 
 fields:
-  hero:
-    extends: fields/hero
+  heroEnabled:
+    extends: fields/hero-enabled
+  heroSubline:
+    extends: fields/hero-subline
+  heroHeadline:
+    extends: fields/hero-headline
+  heroDescription:
+    extends: fields/hero-description
+  heroImage:
+    extends: fields/hero-image
+  heroPrimaryText:
+    extends: fields/hero-primary-text
+  heroPrimaryLink:
+    extends: fields/hero-primary-link
+  heroPrimaryStyle:
+    extends: fields/hero-primary-style
+  heroSecondaryText:
+    extends: fields/hero-secondary-text
+  heroSecondaryLink:
+    extends: fields/hero-secondary-link
+  heroSecondaryStyle:
+    extends: fields/hero-secondary-style
 
   blocks:
     extends: fields/blocks
@@ -36,6 +56,16 @@ tabs:
       main:
         width: 1/1
         fields:
-          - hero
+          - heroEnabled
+          - heroSubline
+          - heroHeadline
+          - heroDescription
+          - heroImage
+          - heroPrimaryText
+          - heroPrimaryLink
+          - heroPrimaryStyle
+          - heroSecondaryText
+          - heroSecondaryLink
+          - heroSecondaryStyle
           - blocks
   seo: seo

@@ -1,0 +1,4 @@
+type: text
+label: Primary button label
+when:
+  heroEnabled: true

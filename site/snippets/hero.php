@@ -1,18 +1,17 @@
 <?php
-$hero = $hero ?? null;
+$enabled  = $page->heroEnabled()->toBool();
+$headline = $page->heroHeadline();
 
-if (!$hero || $hero->headline()->isEmpty()) {
+if (!$enabled || $headline->isEmpty()) {
     return;
 }
 
-$image     = $hero->image()->toFile();
-$primary   = $hero->primaryButton()->toObject();
-$secondary = $hero->secondaryButton()->toObject();
+$image = $page->heroImage()->toFile();
 
-$primaryText   = trim((string) $primary->text()->value());
-$primaryUrl    = (string) $primary->link()->toUrl();
-$secondaryText = trim((string) $secondary->text()->value());
-$secondaryUrl  = (string) $secondary->link()->toUrl();
+$primaryText   = trim((string) $page->heroPrimaryText()->value());
+$primaryUrl    = (string) $page->heroPrimaryLink()->toUrl();
+$secondaryText = trim((string) $page->heroSecondaryText()->value());
+$secondaryUrl  = (string) $page->heroSecondaryLink()->toUrl();
 
 $hasButtons = ($primaryText !== '' && $primaryUrl !== '')
     || ($secondaryText !== '' && $secondaryUrl !== '');
@@ -20,19 +19,19 @@ $hasButtons = ($primaryText !== '' && $primaryUrl !== '')
 <section class="my-12">
   <div class="<?= $image ? 'grid gap-10 md:grid-cols-2 md:items-center' : '' ?>">
     <div>
-      <?php if ($hero->subline()->isNotEmpty()): ?>
+      <?php if ($page->heroSubline()->isNotEmpty()): ?>
         <p class="text-sm font-semibold tracking-wide text-slate-400 uppercase">
-          <?= $hero->subline()->esc() ?>
+          <?= $page->heroSubline()->esc() ?>
         </p>
       <?php endif ?>
 
       <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
-        <?= $hero->headline()->esc() ?>
+        <?= $headline->esc() ?>
       </h1>
 
-      <?php if ($hero->description()->isNotEmpty()): ?>
+      <?php if ($page->heroDescription()->isNotEmpty()): ?>
         <div class="mt-5 text-lg leading-relaxed text-slate-300 [&_p]:mb-4">
-          <?= $hero->description()->kt() ?>
+          <?= $page->heroDescription()->kt() ?>
         </div>
       <?php endif ?>
 
@@ -41,12 +40,12 @@ $hasButtons = ($primaryText !== '' && $primaryUrl !== '')
           <?php snippet('button', [
             'text'  => $primaryText,
             'url'   => $primaryUrl,
-            'style' => $primary->style()->or('primary')->value(),
+            'style' => $page->heroPrimaryStyle()->or('primary')->value(),
           ]) ?>
           <?php snippet('button', [
             'text'  => $secondaryText,
             'url'   => $secondaryUrl,
-            'style' => $secondary->style()->or('secondary')->value(),
+            'style' => $page->heroSecondaryStyle()->or('secondary')->value(),
           ]) ?>
         </div>
       <?php endif ?>

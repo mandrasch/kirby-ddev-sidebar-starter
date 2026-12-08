@@ -269,9 +269,11 @@ The example `gallery` block uses [PhotoSwipe](https://photoswipe.com/) for its l
 
 #### Hero and content blocks
 
-The **hero is a page-level field, not a block**, so it always has a fixed place above the content blocks. It lives in `site/blueprints/fields/hero.yml` and is used by the homepage and the channel index pages (Blog, Projects, References, Offices, Products). Detail pages only expose the content blocks. Leaving the hero empty hides the whole section.
+The **hero is a group of page-level fields, not a block**, so it always has a fixed place above the content blocks. The fields live in `site/blueprints/fields/hero-*.yml` and are used by the homepage and the channel index pages (Blog, Projects, References, Offices, Products). Detail pages only expose the content blocks.
 
-- `hero` — subline, headline, description, an optional image and two CTA buttons. The buttons share `site/blueprints/fields/button.yml` and `site/snippets/button.php` and can each use the `primary` or `secondary` style. The hero is rendered by `site/snippets/hero.php`.
+All hero fields are shown inline in the Content tab (homepage) or Page content tab (channel pages). A **Show hero section** toggle at the top reveals the fields and controls whether the hero is rendered; with the toggle off, the section is hidden. There is no table or slideout.
+
+- `hero` — subline, headline, description, an optional image and two CTA buttons with label, link and `primary`/`secondary` style. The buttons are rendered by `site/snippets/button.php`; the hero is rendered by `site/snippets/hero.php`.
 - `image-text` — an optional section headline above, a required headline next to the image, text, an image with left/right position and an optional background theme (`none`, `muted`, `accent`, `light`).
 - `latest-posts` — headline, intro, post count, optional images and an optional link to the blog. It lists published `blog-post` children sorted by `date desc`, matching the blog's Panel list.
 

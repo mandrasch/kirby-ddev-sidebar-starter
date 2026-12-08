@@ -1,14 +1,13 @@
 <?php snippet('header') ?>
 
 <?php
-$hero    = $page->hero()->toObject();
 $blocks  = $page->blocks()->toBlocks();
-$hasHero = $hero->headline()->isNotEmpty();
+$hasHero = $page->heroEnabled()->toBool() && $page->heroHeadline()->isNotEmpty();
 ?>
 
 <article>
   <?php if ($hasHero): ?>
-    <?php snippet('hero', ['hero' => $hero]) ?>
+    <?php snippet('hero') ?>
   <?php else: ?>
     <h1 class="text-4xl font-bold tracking-tight"><?= $page->title()->esc() ?></h1>
   <?php endif ?>

@@ -1,0 +1,4 @@
+type: link
+label: Secondary button link
+when:
+  heroEnabled: true

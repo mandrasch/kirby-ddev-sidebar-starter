@@ -1,0 +1,5 @@
+type: text
+label: Headline
+required: true
+when:
+  heroEnabled: true

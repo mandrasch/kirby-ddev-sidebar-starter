@@ -1,7 +1,7 @@
 # Shared blocks field for pages and blog posts.
 # Define it once here, reference it by name in the blueprints that use it.
 # The hero is not a block: it has a fixed place above the content blocks
-# and lives in fields/hero.yml on the homepage and channel index pages.
+# and lives in fields/hero-*.yml on the homepage and channel index pages.
 type: blocks
 label: Content
 fieldsets:

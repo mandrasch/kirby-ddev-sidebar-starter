@@ -20,7 +20,7 @@ Items marked **blocked** wait on an upstream release.
 - [ ] Mobile navigation: the header has no mobile layout, and the navigation dropdowns open on hover/focus only (touch users follow the parent page).
 - [ ] Frontend polish: responsive images for image, gallery, hero, image-text and latest-posts cards (`srcset` + `thumbs` config, `width`/`height`).
 - [ ] Add a favicon.
-- [ ] Detail-page hero: a compact header (cover, title, date/author) for blog posts and channel entries, since the index pages now use the hero block.
+- [ ] Detail-page hero: a compact header (cover, title, date/author) for blog posts and channel entries, since the index pages now use the inline hero section.
 - [ ] `blog.php`: filter listed children by the `blog-post` template.
 
 ### Release readiness
@@ -45,7 +45,7 @@ Items marked **blocked** wait on an upstream release.
 
 ## Done
 
-- [x] Homepage and channel index pages: a fixed hero section above the content blocks with subline, headline, description, optional image and two CTA buttons with primary/secondary styles; a one-row image/text block with optional section headline, left/right image and theme backgrounds; a latest-posts block with cover images or placeholders. The hero is a page-level field in `fields/hero.yml`, so detail pages only expose the content blocks. Blog posts gained an optional cover image.
+- [x] Homepage and channel index pages: a fixed hero section above the content blocks with subline, headline, description, optional image and two CTA buttons with primary/secondary styles; a one-row image/text block with optional section headline, left/right image and theme backgrounds; a latest-posts block with cover images or placeholders. The hero is a group of page-level fields in `fields/hero-*.yml` with a Show hero toggle that keeps the fields inline and collapsible, so detail pages only expose the content blocks. Blog posts gained an optional cover image.
 - [x] Channel index pages have a **Page content** tab with the hero field and the blocks field, so editors can add the hero and intro content without mixing it into the Drafts / In Review / Published lists.
 - [x] Editable frontend navigation: a **Navigation** tab in the Site view (chrisbeluga/kirby-navigation, Composer `belugadigital/kirby-navigation`) with page/custom-URL items, drag & drop sorting and one dropdown level; the header falls back to the listed top-level pages while the field is empty.
 - [x] Production caching uses `getkirby/staticache` 3 (Kirby 6): pages are written to `data/runtime/cache/pages/` and served by the loader in `public/index.php` before Kirby boots; the [Caching](README.md#caching) section explains how to simulate it locally.
