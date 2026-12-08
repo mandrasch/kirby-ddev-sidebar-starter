@@ -465,8 +465,12 @@ You can try Kirby on your local machine or on a test server as long as you need 
 
 ### Copyright
 
-Composerkit: MIT License © Kirby Team.
+Composerkit: MIT License © Kirby Team — [getkirby/composerkit](https://github.com/getkirby/composerkit).
 
 Kirby CMS: [Kirby License](https://getkirby.com/license) © Bastian Allgeier.
+
+AstroWind: [MIT License](https://github.com/arthelokyo/astrowind/blob/main/LICENSE.md) © onWidget — inspiration for the light/dark theme switch.
+
+kirby-baukasten: MIT License © Tobias Möritz — [tobimori/kirby-baukasten](https://github.com/tobimori/kirby-baukasten).
 
 For production pages, a Kirby license is required.
