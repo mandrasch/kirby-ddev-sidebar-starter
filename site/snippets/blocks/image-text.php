@@ -6,23 +6,24 @@ $background    = $block->background()->or('none')->value();
 $themes = [
     'none' => [
         'section' => '',
-        'heading' => 'text-slate-100',
-        'body'    => 'text-slate-300',
+        'heading' => 'text-ink',
+        'body'    => 'text-body',
     ],
     'muted' => [
-        'section' => 'rounded-2xl border border-slate-800 bg-slate-900 p-6 sm:p-10',
-        'heading' => 'text-slate-100',
-        'body'    => 'text-slate-300',
+        'section' => 'rounded-2xl border border-line bg-surface p-6 sm:p-10',
+        'heading' => 'text-ink',
+        'body'    => 'text-body',
     ],
     'accent' => [
+        // Intentionally dark in both themes: a coloured callout on a light page.
         'section' => 'rounded-2xl border border-indigo-900 bg-indigo-950 p-6 sm:p-10',
         'heading' => 'text-indigo-50',
         'body'    => 'text-indigo-100/80',
     ],
     'light' => [
-        'section' => 'rounded-2xl bg-slate-100 p-6 text-slate-900 sm:p-10',
-        'heading' => 'text-slate-900',
-        'body'    => 'text-slate-700',
+        'section' => 'rounded-2xl bg-inverse p-6 text-on-inverse sm:p-10',
+        'heading' => 'text-on-inverse',
+        'body'    => 'text-on-inverse/75',
     ],
 ];
 

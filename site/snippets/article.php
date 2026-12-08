@@ -9,17 +9,17 @@
   <h1 class="text-4xl font-bold tracking-tight"><?= $page->title()->esc() ?></h1>
 
   <?php if ($page->date()->isNotEmpty()): ?>
-    <time class="mt-2 block text-sm text-slate-500" datetime="<?= $page->date()->toDate('c') ?>">
+    <time class="mt-2 block text-sm text-muted" datetime="<?= $page->date()->toDate('c') ?>">
       <?= $page->date()->toDate('F j, Y') ?>
     </time>
   <?php endif ?>
 
   <?php if ($author = $page->author()->toUser()): ?>
-    <p class="mt-1 text-sm text-slate-500">By <?= $author->name()->esc() ?></p>
+    <p class="mt-1 text-sm text-muted">By <?= $author->name()->esc() ?></p>
   <?php endif ?>
 
   <?php if ($page->tags()->isNotEmpty()): ?>
-    <ul class="mt-4 flex flex-wrap gap-2 text-sm text-slate-400">
+    <ul class="mt-4 flex flex-wrap gap-2 text-sm text-muted">
       <?php foreach ($page->tags()->split(',') as $tag): ?>
         <li>#<?= esc($tag) ?></li>
       <?php endforeach ?>

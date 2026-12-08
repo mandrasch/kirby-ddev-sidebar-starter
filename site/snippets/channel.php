@@ -17,7 +17,7 @@ $hasHero = $page->heroHeadline()->isNotEmpty();
   <?php endif ?>
 
   <?php if ($intro->isNotEmpty()): ?>
-    <div class="mt-8 text-lg leading-relaxed text-slate-300 [&_p]:mb-4">
+    <div class="mt-8 text-lg leading-relaxed text-body [&_p]:mb-4">
       <?= $intro->kt() ?>
     </div>
   <?php endif ?>
@@ -29,6 +29,6 @@ $hasHero = $page->heroHeadline()->isNotEmpty();
       <?php endforeach ?>
     </ul>
   <?php else: ?>
-    <p class="mt-6 text-slate-400"><?= esc($empty ?? 'No items yet.') ?></p>
+    <p class="mt-6 text-muted"><?= esc($empty ?? 'No items yet.') ?></p>
   <?php endif ?>
 </article>

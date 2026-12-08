@@ -11,7 +11,7 @@ $cover        = $item->cover()->toFile();
 <li>
   <a
     href="<?= $item->url() ?>"
-    class="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-800 bg-slate-900 transition hover:border-slate-700 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 focus-visible:outline-none"
+    class="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface transition hover:border-line-strong focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-page focus-visible:outline-none"
   >
     <?php if ($showImage): ?>
       <?php if ($cover): ?>
@@ -25,14 +25,14 @@ $cover        = $item->cover()->toFile();
             'class'  => 'aspect-[16/9] w-full object-cover motion-safe:transition motion-safe:group-hover:scale-[1.02]',
         ]) ?>
       <?php else: ?>
-        <div class="flex aspect-[16/9] items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900">
+        <div class="flex aspect-[16/9] items-center justify-center bg-gradient-to-br from-line to-surface">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
             stroke-width="1.5"
             stroke="currentColor"
-            class="size-10 text-slate-600"
+            class="size-10 text-muted"
             aria-hidden="true"
           >
             <path
@@ -47,12 +47,12 @@ $cover        = $item->cover()->toFile();
 
     <div class="flex flex-1 flex-col p-5">
       <?php if ($item->date()->isNotEmpty()): ?>
-        <time class="text-xs text-slate-500" datetime="<?= $item->date()->toDate('c') ?>">
+        <time class="text-xs text-muted" datetime="<?= $item->date()->toDate('c') ?>">
           <?= $item->date()->toDate('F j, Y') ?>
         </time>
       <?php endif ?>
 
-      <<?= $headingLevel ?> class="mt-2 text-lg font-semibold group-hover:text-white">
+      <<?= $headingLevel ?> class="mt-2 text-lg font-semibold group-hover:text-ink">
         <?= $item->title()->esc() ?>
       </<?= $headingLevel ?>>
     </div>

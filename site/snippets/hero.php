@@ -12,7 +12,7 @@ $buttons = $page->heroButtons()->toBlocks();
   <div class="<?= $image ? 'grid gap-10 md:grid-cols-2 md:items-center' : '' ?>">
     <div>
       <?php if ($page->heroSubline()->isNotEmpty()): ?>
-        <p class="text-sm font-semibold tracking-wide text-slate-400 uppercase">
+        <p class="text-sm font-semibold tracking-wide text-muted uppercase">
           <?= $page->heroSubline()->esc() ?>
         </p>
       <?php endif ?>
@@ -22,7 +22,7 @@ $buttons = $page->heroButtons()->toBlocks();
       </h1>
 
       <?php if ($page->heroDescription()->isNotEmpty()): ?>
-        <div class="mt-5 text-lg leading-relaxed text-slate-300 [&_p]:mb-4">
+        <div class="mt-5 text-lg leading-relaxed text-body [&_p]:mb-4">
           <?= $page->heroDescription()->kt() ?>
         </div>
       <?php endif ?>
@@ -45,7 +45,7 @@ $buttons = $page->heroButtons()->toBlocks();
             'sizes'         => '(min-width: 896px) 404px, (min-width: 768px) 50vw, 100vw',
             'loading'       => 'eager',
             'fetchpriority' => 'high',
-            'class'         => 'w-full rounded-2xl border border-slate-800 object-cover',
+            'class'         => 'w-full rounded-2xl border border-line object-cover',
         ]) ?>
       </figure>
     <?php endif ?>

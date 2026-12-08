@@ -29,14 +29,14 @@ $showAllLink = $block->showAllLink()->toBool();
       <?php endif ?>
 
       <?php if ($block->intro()->isNotEmpty()): ?>
-        <div class="mt-3 text-slate-300 [&_p]:mb-3">
+        <div class="mt-3 text-body [&_p]:mb-3">
           <?= $block->intro()->kt() ?>
         </div>
       <?php endif ?>
     </div>
 
     <?php if ($showAllLink): ?>
-      <a href="<?= $blog->url() ?>" class="text-sm font-semibold text-slate-300 hover:text-white">
+      <a href="<?= $blog->url() ?>" class="text-sm font-semibold text-body hover:text-ink">
         View all posts →
       </a>
     <?php endif ?>
