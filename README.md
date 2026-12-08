@@ -69,11 +69,12 @@ Made by a developer who worked with Craft CMS before, beware: Kirby newbie!
 
 ![Panel: Blog channel view](screenshot3-v3.png)
 
+Frontend demo: https://kirby-ddev-sidebar-starter.mandrasch.eu/
+
 ## Roadmap
 
 - More content block types and block preview polish
 - Sub-pages for section pages, including Panel lists and frontend rendering
-- Verify the deployment workflow against a real server
 
 See [ROADMAP.md](ROADMAP.md) for the full list, the open design questions and completed work.
 
