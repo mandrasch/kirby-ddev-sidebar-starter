@@ -47,26 +47,9 @@
         <?= $site->title()->or('Site')->esc() ?>
       </a>
       <div class="flex items-center gap-4">
-        <button
-          type="button"
-          data-theme-toggle
-          aria-label="Toggle between dark and light mode"
-          aria-pressed="false"
-          class="inline-flex shrink-0 items-center justify-center rounded-lg p-2 text-body transition hover:bg-subtle hover:text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none"
-        >
-          <?php // Moon (light mode) and sun (dark mode), Tabler icons (MIT) ?>
-          <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z" />
-          </svg>
-          <svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-          </svg>
-        </button>
-        <?php // The theme switch sits before the nav in the DOM so Tab reaches
-              // the menu after it; `md:order-first` keeps the desktop order
-              // (navigation, then theme switch) unchanged. ?>
-        <nav aria-label="Main navigation" class="md:order-first">
+        <?php // The navigation comes before the theme switch in the DOM so Tab
+              // follows the visual order: logo, menu, theme switch. ?>
+        <nav aria-label="Main navigation">
           <?php // Disclosure for the whole navigation below the md breakpoint
                 // (WAI-ARIA APG). The `hidden` attribute keeps the button out of
                 // the page without JavaScript; src/lib/nav.ts reveals it. Its
@@ -95,12 +78,12 @@
           <?php else: ?>
             <?php // fallback until the navigation field is filled in the Panel:
                   // all listed top-level pages (minus Home) plus the unlisted blog channel ?>
-            <ul id="site-menu" class="flex flex-col gap-1 px-6 py-4 text-sm text-body md:flex-row md:items-center md:gap-5 md:p-0">
+            <ul id="site-menu" class="flex flex-col gap-1 px-6 py-6 text-sm text-body md:flex-row md:items-center md:gap-5 md:p-0">
               <?php foreach ($site->children()->listed()->filter(fn ($item) => $item->isHomePage() === false) as $item): ?>
                 <li>
                   <a
                     href="<?= $item->url() ?>"
-                    class="block rounded py-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none md:py-0"
+                    class="block w-full cursor-pointer rounded py-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none md:w-auto md:py-0"
                     <?= $item->isOpen() ? 'aria-current="page"' : '' ?>>
                     <?= $item->title()->esc() ?>
                   </a>
@@ -110,7 +93,7 @@
                 <li>
                   <a
                     href="<?= $blog->url() ?>"
-                    class="block rounded py-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none md:py-0"
+                    class="block w-full cursor-pointer rounded py-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none md:w-auto md:py-0"
                     <?= $blog->isOpen() ? 'aria-current="page"' : '' ?>>
                     <?= $blog->title()->esc() ?>
                   </a>
@@ -119,6 +102,22 @@
             </ul>
           <?php endif ?>
         </nav>
+        <button
+          type="button"
+          data-theme-toggle
+          aria-label="Toggle between dark and light mode"
+          aria-pressed="false"
+          class="inline-flex shrink-0 items-center justify-center rounded-lg p-2 text-body transition hover:bg-subtle hover:text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none"
+        >
+          <?php // Moon (light mode) and sun (dark mode), Tabler icons (MIT) ?>
+          <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z" />
+          </svg>
+          <svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
       </div>
     </div>
   </header>
