@@ -20,7 +20,8 @@ Items marked **blocked** wait on an upstream release.
 - [ ] Mobile navigation: the header has no mobile layout, and the navigation dropdowns open on hover/focus only (touch users follow the parent page).
 - [ ] Frontend polish: responsive images for image, gallery, hero, image-text and latest-posts cards (`srcset` + `thumbs` config, `width`/`height`).
 - [ ] Add a favicon.
-- [ ] Detail-page hero: a compact header (cover, title, date/author) for blog posts and channel entries, since the index pages now use the inline hero section.
+- [ ] Entry detail pages (e.g. `/blog/hello-world`): decide whether they need a fixed hero as well or if this is predefined in agency projects. If yes, a compact header with cover, title and date/author would replace the current bare title.
+- [ ] Blog posts: maybe add an optional hero image above the title, separate from the current cover image used in listings and below the title.
 - [ ] `blog.php`: filter listed children by the `blog-post` template.
 
 ### Release readiness
