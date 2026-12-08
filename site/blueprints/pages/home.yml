@@ -43,6 +43,9 @@ fields:
     extends: fields/blocks
     label: Blocks
 
+  files:
+    extends: fields/files
+
 tabs:
   content:
     label: Content
@@ -58,4 +61,5 @@ tabs:
           - heroButtons
           - contentSection
           - blocks
+          - files
   seo: seo

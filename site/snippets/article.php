@@ -28,15 +28,15 @@
 
   <?php if ($cover): ?>
     <figure class="mt-8">
-      <img
-        src="<?= $cover->url() ?>"
-        alt="<?= $cover->alt()->or($page->title())->esc() ?>"
-        width="<?= $cover->width() ?>"
-        height="<?= $cover->height() ?>"
-        loading="lazy"
-        decoding="async"
-        class="aspect-[16/9] w-full rounded-xl object-cover"
-      >
+      <?php snippet('image', [
+          'image'  => $cover,
+          'alt'    => $cover->alt()->value(),
+          'srcset' => 'article',
+          'sizes'  => '(min-width: 896px) 848px, 100vw',
+          'width'  => 1200,
+          'height' => 675,
+          'class'  => 'aspect-[16/9] w-full rounded-xl object-cover',
+      ]) ?>
     </figure>
   <?php endif ?>
 

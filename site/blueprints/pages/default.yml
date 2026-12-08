@@ -11,8 +11,7 @@ fields:
     extends: fields/blocks
 
   files:
-    type: filelist
-    template: blocks/image
+    extends: fields/files
 
 tabs:
   content:

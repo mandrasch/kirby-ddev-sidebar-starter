@@ -45,6 +45,9 @@ fields:
   intro:
     extends: fields/intro
 
+  files:
+    extends: fields/files
+
   drafts:
     extends: fields/offices
     label: Drafts
@@ -86,4 +89,5 @@ tabs:
           - heroImage
           - heroButtons
           - intro
+          - files
   seo: seo

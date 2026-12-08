@@ -41,15 +41,15 @@ $headlineTag        = $hasSectionHeadline ? 'h3' : 'h2';
   <div class="<?= $image ? 'grid gap-8 md:grid-cols-2 md:items-center' : '' ?>">
     <?php if ($image): ?>
       <figure class="<?= $imageRight ? 'md:order-2' : '' ?>">
-        <img
-          src="<?= $image->url() ?>"
-          alt="<?= $image->alt()->or($image->filename())->esc() ?>"
-          width="<?= $image->width() ?>"
-          height="<?= $image->height() ?>"
-          loading="lazy"
-          decoding="async"
-          class="aspect-[4/3] w-full rounded-xl object-cover"
-        >
+        <?php snippet('image', [
+            'image'  => $image,
+            'alt'    => $image->alt()->value(),
+            'srcset' => 'image-text',
+            'sizes'  => '(min-width: 896px) 404px, (min-width: 768px) 50vw, 100vw',
+            'width'  => 800,
+            'height' => 600,
+            'class'  => 'aspect-[4/3] w-full rounded-xl object-cover',
+        ]) ?>
       </figure>
     <?php endif ?>
 

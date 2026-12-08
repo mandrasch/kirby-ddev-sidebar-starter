@@ -12,7 +12,6 @@ if ($images->isEmpty()) {
     <?php foreach ($images as $image): ?>
       <?php
       $caption = $image->caption()->or($image->alt())->value() ?? '';
-      $alt = $image->alt()->or($image->filename())->value();
       ?>
       <li>
         <a
@@ -24,15 +23,15 @@ if ($images->isEmpty()) {
           data-caption="<?= esc($caption, 'attr') ?>"
           class="group block overflow-hidden rounded-lg bg-slate-900 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
         >
-          <img
-            src="<?= $image->url() ?>"
-            alt="<?= esc($alt, 'attr') ?>"
-            width="<?= $image->width() ?>"
-            height="<?= $image->height() ?>"
-            loading="lazy"
-            decoding="async"
-            class="aspect-square w-full object-cover motion-safe:transition motion-safe:group-hover:scale-105"
-          >
+          <?php snippet('image', [
+              'image'  => $image,
+              'alt'    => $image->alt()->value(),
+              'srcset' => 'card',
+              'sizes'  => '(min-width: 896px) 270px, (min-width: 640px) 33vw, 50vw',
+              'width'  => 600,
+              'height' => 600,
+              'class'  => 'aspect-square w-full object-cover motion-safe:transition motion-safe:group-hover:scale-105',
+          ]) ?>
         </a>
       </li>
     <?php endforeach ?>

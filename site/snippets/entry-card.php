@@ -1,5 +1,6 @@
 <?php // Shared entry card for channel index pages and the latest-posts block.
-      // Expects $item (a page) and optional $showImage / $headingLevel. ?>
+      // Expects $item (a page) and optional $showImage / $headingLevel.
+      // Renders an <li>, so it must be called inside a <ul>. ?>
 
 <?php
 $showImage    = $showImage ?? true;
@@ -10,19 +11,19 @@ $cover        = $item->cover()->toFile();
 <li>
   <a
     href="<?= $item->url() ?>"
-    class="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-800 bg-slate-900 transition hover:border-slate-700"
+    class="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-800 bg-slate-900 transition hover:border-slate-700 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 focus-visible:outline-none"
   >
     <?php if ($showImage): ?>
       <?php if ($cover): ?>
-        <img
-          src="<?= $cover->url() ?>"
-          alt="<?= $cover->alt()->or($item->title())->esc() ?>"
-          width="<?= $cover->width() ?>"
-          height="<?= $cover->height() ?>"
-          loading="lazy"
-          decoding="async"
-          class="aspect-[16/9] w-full object-cover motion-safe:transition motion-safe:group-hover:scale-[1.02]"
-        >
+        <?php snippet('image', [
+            'image'  => $cover,
+            'alt'    => $cover->alt()->value(),
+            'srcset' => 'card',
+            'sizes'  => '(min-width: 896px) 270px, (min-width: 640px) 50vw, 100vw',
+            'width'  => 800,
+            'height' => 450,
+            'class'  => 'aspect-[16/9] w-full object-cover motion-safe:transition motion-safe:group-hover:scale-[1.02]',
+        ]) ?>
       <?php else: ?>
         <div class="flex aspect-[16/9] items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900">
           <svg

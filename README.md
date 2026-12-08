@@ -269,7 +269,7 @@ The example `gallery` block uses [PhotoSwipe](https://photoswipe.com/) for its l
 
 #### Hero and content blocks
 
-The **hero is a group of page-level fields, not a block**, so it always has a fixed place above the rest of the page. The fields live in `site/blueprints/fields/hero-*.yml` and are used by the homepage and the channel index pages (Blog, Projects, References, Offices, Products). The fields are regular inline fields — no table and no slideout. Leaving the hero headline empty hides the whole hero section on the frontend.
+The **hero is a group of page-level fields, not a block**, so it always has a fixed place above the rest of the page. The fields live in `site/blueprints/fields/hero-*.yml` and are used by the homepage and the channel index pages (Blog, Projects, References, Offices, Products). The text fields are regular inline fields — no table and no slideout; the CTAs are an optional blocks field capped at two buttons. Leaving the hero headline empty hides the whole hero section on the frontend.
 
 **Homepage.** The fields are grouped under a **Hero** headline, followed by a **Content** headline before the blocks field (labeled **Blocks**). The homepage keeps the full content blocks field.
 
@@ -281,7 +281,9 @@ The **hero is a group of page-level fields, not a block**, so it always has a fi
 
 The `image-text` and `latest-posts` blocks are registered in `site/blueprints/fields/blocks.yml`.
 
-All channel entry types (blog post, project, reference, office, product) have an optional **cover image** (`site/blueprints/fields/cover.yml`). It is rendered at the top of the detail page and used by the entry cards; without a cover the card shows a placeholder.
+All channel entry types (blog post, project, reference, office, product) have an optional **cover image** (`site/blueprints/fields/cover.yml`). It is rendered on the detail page below the title/date/author/tags and used by the entry cards; without a cover the card shows a placeholder.
+
+All frontend images are rendered through `site/snippets/image.php`, which emits Kirby `srcset`/`sizes` using the named widths in `site/config/config.php` (`thumbs.srcsets`) and skips `srcset` for non-resizable files such as SVGs. Every page that accepts image uploads has a shared `files` list (`site/blueprints/fields/files.yml`) so editors can set alt text, captions and delete images.
 
 The homepage and channel index pages suppress their page-title `<h1>` when the hero has a headline, so the hero headline is the page's only `h1`.
 

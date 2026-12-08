@@ -38,15 +38,15 @@ $buttons = $page->heroButtons()->toBlocks();
 
     <?php if ($image): ?>
       <figure class="order-first md:order-last">
-        <img
-          src="<?= $image->url() ?>"
-          alt="<?= $image->alt()->or($image->filename())->esc() ?>"
-          width="<?= $image->width() ?>"
-          height="<?= $image->height() ?>"
-          loading="eager"
-          decoding="async"
-          class="w-full rounded-2xl border border-slate-800 object-cover"
-        >
+        <?php snippet('image', [
+            'image'         => $image,
+            'alt'           => $image->alt()->value(),
+            'srcset'        => 'hero',
+            'sizes'         => '(min-width: 896px) 404px, (min-width: 768px) 50vw, 100vw',
+            'loading'       => 'eager',
+            'fetchpriority' => 'high',
+            'class'         => 'w-full rounded-2xl border border-slate-800 object-cover',
+        ]) ?>
       </figure>
     <?php endif ?>
   </div>
