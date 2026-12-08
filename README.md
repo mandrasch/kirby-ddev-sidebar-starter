@@ -63,9 +63,9 @@ Made by a developer who worked with Craft CMS before, beware: Kirby newbie!
 
 ## Screenshots
 
-![Panel: Pages view](screenshot1-v3.png)
-
 ![Panel: Site view](screenshot2-v3.png)
+
+![Panel: Pages view](screenshot1-v3.png)
 
 ![Panel: Blog channel view](screenshot3-v3.png)
 
