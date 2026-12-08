@@ -5,6 +5,10 @@ for what the project does today, see the [README](README.md).
 
 Items marked **blocked** wait on an upstream release.
 
+## Blockers
+
+- [ ] **The form feature is not production-ready.** The starter pins DreamForm `3.0.0-beta.1`, and that release's own note says: "Do not use it on production sites." The SEO tab runs on `3.0.0-rc.1`, the first release candidate. Both sit on Kirby 6, which shipped on 24 Nov 2026 (the starter is on 6.0.1). Nearly every client site needs a contact form and SEO on launch day, so we could not launch a client on it as shipped. This clears when stable versions of both plugins ship.
+
 ## Next
 
 ### Content and editor experience
@@ -16,14 +20,18 @@ Items marked **blocked** wait on an upstream release.
 - [ ] Sub-pages: if a section page should really have children, the sidebar pagelist on its blueprint (configured correctly this time: `status: all` + blueprint `create:`) plus frontend rendering is the follow-up. A sidebar link to any page's Panel view stays possible via a `panel.menu` entry (same pattern as the Blog posts entry).
 - [ ] `num: date` vs `num: datetime` for posts — same-day posts share a day-level sorting number.
 - [ ] Blog post `author` field: default to the current user.
+- [ ] The five item types (`blog-post`, `project`, `reference`, `office`, `product`) are identical clones: each has `date`, `author`, `tags`, `cover` and `blocks`. An office is sorted by date and has an author, and a product has no price. Decide which fields and sort order each channel really needs instead of the shared set (this is about the content model, not the repeated field definitions noted under Code and structure).
 
 ### Frontend
 
-- [ ] Mobile navigation: the header has no mobile layout, and the navigation dropdowns open on hover/focus only (touch users follow the parent page).
 - [ ] Add a favicon.
 - [ ] Entry detail pages (e.g. `/blog/hello-world`): decide whether they need a fixed hero as well or if this is predefined in agency projects. If yes, a compact header with cover, title and date/author would replace the current bare title.
 - [ ] Blog posts: maybe add an optional hero image above the title, separate from the current cover image used in listings and below the title.
 - [ ] `blog.php`: filter listed children by the `blog-post` template.
+
+### Performance
+
+- [ ] Document the performance baseline in the README: the responsive-image snippet (`site/snippets/image.php`) and the static page cache (the loader in `public/index.php`, files in `data/runtime/cache/pages/`) together cover the use case of an image-heavy tourism or furniture site on inexpensive hosting — each image slot gets its own `srcset` without upscaling, and pages are served from `data/runtime/cache/pages/` before Kirby boots.
 
 ### Testing and QA
 
@@ -38,6 +46,7 @@ Items marked **blocked** wait on an upstream release.
 - [ ] Deployment safety: every push to `main` currently goes straight to production with `rsync --delete`, without staging, approval or rollback. Add a staging environment, deploy only from a tagged release (or a protected GitHub environment with manual approval), and keep the previous release (timestamped directory or symlink switch) for rollback.
 - [ ] Automated pre-deploy backup: before the rsync, run a server-side command over SSH that archives `data/storage/content`, `data/storage/accounts`, `.license` and `site/config/retour.yml` (e.g. `tar`, or the Backups plugin's CLI command), abort the deploy if the archive fails and keep the last N archives outside the deploy target. Decide retention and where the archives live — `--delete` currently has no undo.
 - [ ] Restore runbook: document how to restore content, accounts and licenses from a backup after a bad deploy or a lost server.
+- [ ] Warn in the README about the required-page commands: they are called "idempotent", but they write with `>`. Re-running them on a live server overwrites `home.txt` and wipes the Home page's hero and blocks (the same goes for the other page files).
 
 ### Internationalisation
 
@@ -62,6 +71,7 @@ Items marked **blocked** wait on an upstream release.
 
 ## Done
 
+- [x] Mobile navigation and accessible dropdowns: below `md` the header collapses into a **Menu** disclosure (WAI-ARIA APG Disclosure Navigation Menu) that stays usable without JavaScript; submenus are disclosure buttons instead of hover panels, Escape and moving focus close them (WCAG 1.4.13), resizing resets the state, and a skip link bypasses the menu (WCAG 2.4.1).
 - [x] Renamed the channel index tab key `content` → `entries` and added a separate `index-page-content` tab for the hero and intro. URLs now use `?tab=entries` and `?tab=index-page-content`; the labels stay **Entries** and **Index page content**.
 - [x] Responsive images: a shared `site/snippets/image.php` emits `srcset`/`sizes` for the image and gallery blocks, the hero, image-text, entry cards and article covers; named widths live in `thumbs.srcsets` in `site/config/config.php`. Image uploads are manageable through the shared `fields/files.yml` list on every page type that accepts them.
 - [x] Homepage: a fixed hero section above the content blocks with subline, headline, description, optional image and two CTA buttons with primary/secondary styles; a one-row image/text block with optional section headline, left/right image and theme backgrounds; a latest-posts block with cover images or placeholders. The hero is a group of inline page-level fields in `fields/hero-*.yml`, grouped as **Hero** above the **Content** blocks, with the CTAs as an optional max-2 **Call to Action Buttons** blocks field. Detail pages keep the content blocks.

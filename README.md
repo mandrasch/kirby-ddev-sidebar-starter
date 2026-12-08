@@ -37,6 +37,7 @@ Made by a developer who worked with Craft CMS before, beware: Kirby newbie!
   - [Fresh install test](#fresh-install-test)
   - [Content is not in Git](#content-is-not-in-git)
   - [Reset the repo](#reset-the-repo)
+  - [Navigation](#navigation)
   - [Frontend: Vite + Tailwind CSS within DDEV](#frontend-vite--tailwind-css-within-ddev)
   - [Caching](#caching)
 - [Plugins](#plugins)
@@ -55,7 +56,7 @@ Made by a developer who worked with Craft CMS before, beware: Kirby newbie!
 
 - **Sidebar Panel navigation (via tiny custom plugin)** — `Pages` and `Site` are separate sidebar entries: `Pages` lists all top-level pages without a tab bar, `Site` opens on an overview with the `Navigation`, `Settings` and `Metadata & SEO` tabs. Both views render the same site blueprint; the ~150-line plugin only picks each view's tabs — [`site/plugins/panel-views/index.php`](site/plugins/panel-views/index.php).
   - Discussion in kirby forum: [Pages as sidebar menu entry, but with URLs like my-project.xyz/about-us](https://forum.getkirby.com/t/pages-as-sidebar-menu-entry-but-with-urls-like-my-project-xyz-about-us/35946/)
-- **Editable navigation with dropdowns** — a **Navigation** tab in the Site view (`chrisbeluga/kirby-navigation`): page or custom-URL items, drag & drop sorting and one dropdown level. Until the field is filled, the header falls back to the listed top-level pages. Admin-only, because editors are read-only on the site model.
+- **Editable navigation with a collapsible mobile menu** — a **Navigation** tab in the Site view (`chrisbeluga/kirby-navigation`): page or custom-URL items, drag & drop sorting and one submenu level. Parents with children are disclosure buttons with an automatic **Overview** link; below `md` the header opens a full-screen keyboard-accessible **Menu** panel. Until the field is filled, the header falls back to the listed top-level pages. Admin-only, because editors are read-only on the site model. See [Navigation](#navigation).
 - **Blog and channel pages** — blog posts with author, date and tags, plus Projects, References, Offices and Products as their own Panel views with Drafts / In Review / Published lists.
 - **Forms and submissions in the Panel** — `tobimori/kirby-dreamform` builds contact and multi-step forms in a layout builder, covers spam protection and follow-up actions (email, webhook, newsletter) and stores submissions; own **Forms** sidebar entry. Paid for production sites and currently on the plugin's Kirby 6 beta line, see [Forms (DreamForm)](#forms-dreamform).
 - **Blocks-based page content with a tiny TypeScript runtime** — Kirby blueprints and snippets plus a `data-block` registry that lazy-loads `src/blocks/*.ts`. Includes a hero, image/text sections, latest blog posts, a PhotoSwipe image gallery and a removable Svelte island example. No Alpine.js or htmx.
@@ -237,6 +238,16 @@ ddev npm run build
 Then re-run the commands from [Create the required pages](#2-create-the-required-pages); Kirby asks you to create a new admin on the next Panel visit.
 
 This reset is destructive and not recoverable — content is never versioned (see above), so pull the production content down first if you need it. On the server, never run `git clean -fdx`: `data/` holds persistent production content there (see [Deployment](#deployment)).
+
+### Navigation
+
+The header menu is edited in **Site → Navigation** (admins only; editors are read-only on the site model). It is stored in `site.txt`; until the field is filled, the header falls back to the listed top-level pages.
+
+- Drag items to sort them, indent an item to move it into a submenu (one level, `levels: 2`). Items can be Kirby pages or custom URLs.
+- An item **with children** renders as one button — title plus chevron — and is not a link. If it points at a page, that page is added as the first **Overview** link inside the submenu.
+- For a heading without its own page, add a custom link with `#` as the URL. It becomes a submenu-only button; the placeholder is never rendered as a link.
+- The submenu opens on click/tap (never hover). `Escape` or moving focus out of the header closes it. Below the `md` breakpoint the same navigation opens as a full-screen panel below the header, with the page behind scroll-locked; without JavaScript the buttons stay hidden and all links remain visible.
+- The markup lives in `site/snippets/navigation.php` (it overrides the plugin snippet) and is used by the header and by `toNavigationMarkup()`.
 
 ### Frontend: Vite + Tailwind CSS within DDEV
 

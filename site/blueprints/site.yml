@@ -24,14 +24,20 @@ fields:
 
   # Editable frontend navigation (chrisbeluga/kirby-navigation). Each
   # item is either a page or a custom URL; drag & drop reorders the
-  # items, indenting an item puts it in a dropdown (levels: 2). The
-  # value is stored in site.txt — when it is empty, header.php falls
-  # back to the automatic list of top-level pages.
+  # items, indenting an item puts it in a submenu (levels: 2). Items
+  # with children expand as a button; their own page becomes the first
+  # "Overview" link inside the submenu. The value is stored in site.txt —
+  # when it is empty, header.php falls back to the automatic list of
+  # top-level pages.
   navigation:
     type: navigation
     label: Main navigation
     levels: 2
-    help: Drag items to reorder. Indent an item to move it into a dropdown.
+    help: >-
+      Drag items to reorder and indent an item to move it into a submenu.
+      An item with children expands as a button; if it links to a page, that
+      page is listed first as "Overview" inside the submenu. For a heading
+      without its own page, add a custom link with "#" as the URL.
 
   # Placeholder content of the Site view's Overview tab (see the
   # panel-views plugin). Info fields store no content.
