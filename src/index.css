@@ -88,16 +88,19 @@
   }
 
   .js #site-menu {
-    position: absolute;
+    position: fixed;
     inset-inline: 0;
-    top: 100%;
+    top: var(--nav-header-height, 4.75rem);
+    bottom: 0;
     z-index: 30;
-    max-height: calc(100dvh - 5rem);
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--color-page);
-    border-bottom: 1px solid var(--color-line);
-    box-shadow: 0 10px 30px rgb(0 0 0 / 0.15);
+  }
+
+  /* Lock the page behind the full-screen menu. */
+  .js.nav-open {
+    overflow: hidden;
   }
 }
 

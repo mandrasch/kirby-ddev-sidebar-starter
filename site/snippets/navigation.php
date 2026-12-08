@@ -48,7 +48,7 @@ $prefix ??= 'submenu' . substr(md5(serialize($children)), 0, 6);
 // submenu: indented block on mobile; the dropdown positioning from md up is in
 // src/index.css and only applies with JavaScript
 $classes = $depth === 1
-	? 'flex flex-col gap-1 px-6 py-4 text-sm text-body md:flex-row md:items-center md:gap-5 md:p-0'
+	? 'flex flex-col gap-1 px-6 py-6 text-sm text-body md:flex-row md:items-center md:gap-5 md:p-0'
 	: 'mt-1 flex w-full basis-full flex-col gap-1 border-l border-line pl-3 text-sm text-body md:mt-0 md:w-auto md:basis-auto';
 
 $itemIndex = 0;

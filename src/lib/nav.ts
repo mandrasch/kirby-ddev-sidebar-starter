@@ -6,7 +6,7 @@ const DESKTOP_QUERY = '(min-width: 48rem)'
  * The Menu button is a disclosure for the whole navigation below the `md`
  * breakpoint; every item with children has its own chevron disclosure. The
  * panels' visibility is driven by `aria-expanded` in `src/index.css`, so this
- * module only manages the state and the focus, never the CSS classes.
+ * module only manages the state, the focus and the full-screen scroll lock.
  *
  * The controls ship with the `hidden` attribute so they do not appear without
  * JavaScript; they are revealed here once the listeners are attached.
@@ -29,10 +29,24 @@ export function initNav(): void {
 
   const setOpen = (open: boolean): void => {
     setExpanded(toggle, open)
+    // Locks the page behind the full-screen mobile panel. The CSS only acts
+    // below the md breakpoint, so the class is harmless on desktop.
+    document.documentElement.classList.toggle('nav-open', open)
 
     if (!open) {
       submenuToggles.forEach((button) => setExpanded(button, false))
     }
+  }
+
+  // The mobile panel fills the viewport below the header; keep that offset in
+  // sync when the header wraps or the viewport changes.
+  const setHeaderHeight = (): void => {
+    header.style.setProperty('--nav-header-height', `${header.offsetHeight}px`)
+  }
+
+  setHeaderHeight()
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(setHeaderHeight).observe(header)
   }
 
   toggle.hidden = false
