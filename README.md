@@ -349,7 +349,7 @@ The cache is switched by a single environment variable (`site/config/config.php`
 
 ## Deployment
 
-Deploys run automatically on every push to `main` and can also be started manually with `workflow_dispatch` (see the manitu section below).
+Deploys run automatically on every push to `main` that changes anything besides the root docs (`README.md`, `ROADMAP.md`, `AGENTS.md` — the first two are excluded from rsync anyway, the third is documentation only) and can also be started manually with `workflow_dispatch` (see the manitu section below). A docs-only push therefore skips the pipeline; use `workflow_dispatch` if you need that deploy after all.
 
 The workflow in `.github/workflows/deploy.yml` installs Composer and npm dependencies, builds the assets and deploys via rsync.
 
