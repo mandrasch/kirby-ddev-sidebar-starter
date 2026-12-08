@@ -1,7 +1,9 @@
-name: Hero
-icon: star
-preview: fields
-wysiwyg: true
+# Shared hero field for the homepage and channel index pages.
+# It is a page-level object field, not a block, so the hero always renders
+# above the content blocks. The object stays optional: leaving it empty
+# simply hides the hero section.
+type: object
+label: Hero
 fields:
   subline:
     type: text

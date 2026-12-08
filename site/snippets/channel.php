@@ -2,16 +2,19 @@
       // (Blog, Projects, References, Offices, Products), sorted by date
       // like the Panel lists (sortBy: date desc in fields/<channel>.yml).
       // Expects $empty — the fallback text when the channel is empty.
-      // Channel pages also carry a blocks field (hero and intro content);
-      // the page title h1 is only rendered when no hero block is present. ?>
+      // Channel pages also carry a hero field and a blocks field; the
+      // hero is rendered first, and the page title h1 only without one. ?>
 
 <?php
+$hero    = $page->hero()->toObject();
 $blocks  = $page->blocks()->toBlocks();
-$hasHero = $blocks->filter(fn ($block) => $block->type() === 'hero')->isNotEmpty();
+$hasHero = $hero->headline()->isNotEmpty();
 ?>
 
 <article>
-  <?php if (!$hasHero): ?>
+  <?php if ($hasHero): ?>
+    <?php snippet('hero', ['hero' => $hero]) ?>
+  <?php else: ?>
     <h1 class="text-4xl font-bold tracking-tight"><?= $page->title()->esc() ?></h1>
   <?php endif ?>
 

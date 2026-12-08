@@ -28,7 +28,10 @@ options:
     admin: true
 
 fields:
-  # Hero and intro content for the channel index page (see channel.php).
+  # Hero and content for the channel index page (see channel.php).
+  hero:
+    extends: fields/hero
+
   blocks:
     extends: fields/blocks
 
@@ -66,5 +69,6 @@ tabs:
       main:
         width: 1/1
         fields:
+          - hero
           - blocks
   seo: seo

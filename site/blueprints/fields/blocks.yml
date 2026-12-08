@@ -1,11 +1,10 @@
-# Shared blocks field for the homepage and channel index pages.
-# Detail pages use fields/detail-blocks, which extends this field and
-# removes the hero. Keep the fieldsets keyed by block type so that
-# variant can remove a single entry without repeating the whole list.
+# Shared blocks field for pages and blog posts.
+# Define it once here, reference it by name in the blueprints that use it.
+# The hero is not a block: it has a fixed place above the content blocks
+# and lives in fields/hero.yml on the homepage and channel index pages.
 type: blocks
 label: Content
 fieldsets:
-  hero: blocks/hero
   headline: blocks/headline
   writer: blocks/writer
   textarea: blocks/textarea

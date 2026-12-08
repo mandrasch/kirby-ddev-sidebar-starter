@@ -23,6 +23,9 @@ options:
     admin: true
 
 fields:
+  hero:
+    extends: fields/hero
+
   blocks:
     extends: fields/blocks
 
@@ -33,5 +36,6 @@ tabs:
       main:
         width: 1/1
         fields:
+          - hero
           - blocks
   seo: seo

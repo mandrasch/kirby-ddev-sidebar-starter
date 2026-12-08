@@ -1,7 +1,13 @@
 <?php
-$image     = $block->image()->toFile();
-$primary   = $block->primaryButton()->toObject();
-$secondary = $block->secondaryButton()->toObject();
+$hero = $hero ?? null;
+
+if (!$hero || $hero->headline()->isEmpty()) {
+    return;
+}
+
+$image     = $hero->image()->toFile();
+$primary   = $hero->primaryButton()->toObject();
+$secondary = $hero->secondaryButton()->toObject();
 
 $primaryText   = trim((string) $primary->text()->value());
 $primaryUrl    = (string) $primary->link()->toUrl();
@@ -14,19 +20,19 @@ $hasButtons = ($primaryText !== '' && $primaryUrl !== '')
 <section class="my-12">
   <div class="<?= $image ? 'grid gap-10 md:grid-cols-2 md:items-center' : '' ?>">
     <div>
-      <?php if ($block->subline()->isNotEmpty()): ?>
+      <?php if ($hero->subline()->isNotEmpty()): ?>
         <p class="text-sm font-semibold tracking-wide text-slate-400 uppercase">
-          <?= $block->subline()->esc() ?>
+          <?= $hero->subline()->esc() ?>
         </p>
       <?php endif ?>
 
       <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
-        <?= $block->headline()->esc() ?>
+        <?= $hero->headline()->esc() ?>
       </h1>
 
-      <?php if ($block->description()->isNotEmpty()): ?>
+      <?php if ($hero->description()->isNotEmpty()): ?>
         <div class="mt-5 text-lg leading-relaxed text-slate-300 [&_p]:mb-4">
-          <?= $block->description()->kt() ?>
+          <?= $hero->description()->kt() ?>
         </div>
       <?php endif ?>
 

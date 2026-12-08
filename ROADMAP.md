@@ -45,8 +45,8 @@ Items marked **blocked** wait on an upstream release.
 
 ## Done
 
-- [x] Homepage and channel index pages: a hero block with subline, headline, description, optional image and two CTA buttons with primary/secondary styles; a one-row image/text block with optional section headline, left/right image and theme backgrounds; a latest-posts block with cover images or placeholders. Detail pages use `fields/detail-blocks`, so the hero stays on index pages. Blog posts gained an optional cover image.
-- [x] Channel index pages have a **Page content** tab with the blocks field, so editors can add the hero and intro content without mixing it into the Drafts / In Review / Published lists.
+- [x] Homepage and channel index pages: a fixed hero section above the content blocks with subline, headline, description, optional image and two CTA buttons with primary/secondary styles; a one-row image/text block with optional section headline, left/right image and theme backgrounds; a latest-posts block with cover images or placeholders. The hero is a page-level field in `fields/hero.yml`, so detail pages only expose the content blocks. Blog posts gained an optional cover image.
+- [x] Channel index pages have a **Page content** tab with the hero field and the blocks field, so editors can add the hero and intro content without mixing it into the Drafts / In Review / Published lists.
 - [x] Editable frontend navigation: a **Navigation** tab in the Site view (chrisbeluga/kirby-navigation, Composer `belugadigital/kirby-navigation`) with page/custom-URL items, drag & drop sorting and one dropdown level; the header falls back to the listed top-level pages while the field is empty.
 - [x] Production caching uses `getkirby/staticache` 3 (Kirby 6): pages are written to `data/runtime/cache/pages/` and served by the loader in `public/index.php` before Kirby boots; the [Caching](README.md#caching) section explains how to simulate it locally.
 - [x] Blocks frontend: lazy TypeScript block modules via `data-block`, a PhotoSwipe image gallery block, and a removable Svelte island example.

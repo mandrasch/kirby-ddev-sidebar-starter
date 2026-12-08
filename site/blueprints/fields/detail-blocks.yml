@@ -1,6 +1,0 @@
-# Shared blocks field for detail and generic pages.
-# The hero is reserved for the homepage and channel index pages, so it
-# is removed here instead of being offered in every page's block picker.
-extends: fields/blocks
-fieldsets:
-  hero: false

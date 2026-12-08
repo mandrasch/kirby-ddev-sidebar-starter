@@ -267,17 +267,19 @@ To add an interactive block:
 
 The example `gallery` block uses [PhotoSwipe](https://photoswipe.com/) for its lightbox. The snippet renders a normal grid of image links, so the gallery still works without JavaScript. PhotoSwipe is only loaded for pages that contain the block, and its core module is loaded when the lightbox opens.
 
-#### Content blocks
+#### Hero and content blocks
 
-On top of the basic headline, writer, textarea and image blocks, the starter adds three static content blocks, all registered in `site/blueprints/fields/blocks.yml`:
+The **hero is a page-level field, not a block**, so it always has a fixed place above the content blocks. It lives in `site/blueprints/fields/hero.yml` and is used by the homepage and the channel index pages (Blog, Projects, References, Offices, Products). Detail pages only expose the content blocks. Leaving the hero empty hides the whole section.
 
-- `hero` — subline, headline, description, an optional image and two CTA buttons. The buttons share `site/blueprints/fields/button.yml` and `site/snippets/button.php` and can each use the `primary` or `secondary` style. The hero is only offered on the homepage and the channel index pages (Blog, Projects, References, Offices, Products); detail pages use `site/blueprints/fields/detail-blocks.yml`, which removes it from the block picker.
+- `hero` — subline, headline, description, an optional image and two CTA buttons. The buttons share `site/blueprints/fields/button.yml` and `site/snippets/button.php` and can each use the `primary` or `secondary` style. The hero is rendered by `site/snippets/hero.php`.
 - `image-text` — an optional section headline above, a required headline next to the image, text, an image with left/right position and an optional background theme (`none`, `muted`, `accent`, `light`).
 - `latest-posts` — headline, intro, post count, optional images and an optional link to the blog. It lists published `blog-post` children sorted by `date desc`, matching the blog's Panel list.
 
+The `image-text` and `latest-posts` blocks are registered in `site/blueprints/fields/blocks.yml`.
+
 Blog posts have an optional **cover image** (`site/blueprints/pages/blog-post.yml`). It is rendered at the top of the post and used by the latest-posts cards; without a cover the card shows a placeholder.
 
-The homepage and channel index pages suppress their page-title `<h1>` when a hero block is present, so the hero headline is the page's only `h1`.
+The homepage and channel index pages suppress their page-title `<h1>` when the hero has a headline, so the hero headline is the page's only `h1`.
 
 #### Optional Svelte
 

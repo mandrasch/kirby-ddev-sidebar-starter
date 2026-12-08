@@ -17,7 +17,7 @@ status:
 
 fields:
   blocks:
-    extends: fields/detail-blocks
+    extends: fields/blocks
 
   date:
     type: date
