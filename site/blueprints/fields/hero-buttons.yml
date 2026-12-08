@@ -1,6 +1,6 @@
 type: blocks
-label: Buttons
+label: Call to Action Buttons
 max: 2
 fieldsets:
   button: blocks/button
-help: Add up to two optional buttons.
+help: Add up to two optional call-to-action buttons.

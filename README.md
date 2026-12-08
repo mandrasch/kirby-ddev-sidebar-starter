@@ -275,7 +275,7 @@ The **hero is a group of page-level fields, not a block**, so it always has a fi
 
 **Channel index pages.** These are template-driven: the **Index page content** tab holds the hero and a single **Intro** textarea; the **Entries** tab holds the Drafts / In Review / Published lists. The published children render as entry cards below the intro. Channel index pages deliberately have no free-form blocks, so the list cannot be buried under manually added content. The cards are shared with the latest-posts block via `site/snippets/entry-card.php`.
 
-- `hero` — subline, headline, description, an optional image and an optional **Buttons** blocks field capped at two buttons. Each button has a label, link and `primary`/`secondary` style. The hero is rendered by `site/snippets/hero.php`; the buttons use `site/blueprints/blocks/button.yml` and `site/snippets/button.php`.
+- `hero` — subline, headline, description, an optional image and an optional **Call to Action Buttons** blocks field capped at two buttons. Each button has a label, link and `primary`/`secondary` style. The hero is rendered by `site/snippets/hero.php`; the buttons use `site/blueprints/blocks/button.yml` and `site/snippets/button.php`.
 - `image-text` — an optional section headline above, a required headline next to the image, text, an image with left/right position and an optional background theme (`none`, `muted`, `accent`, `light`).
 - `latest-posts` — headline, intro, post count, optional images and an optional link to the blog. It lists published `blog-post` children sorted by `date desc`, matching the blog's Panel list.
 
