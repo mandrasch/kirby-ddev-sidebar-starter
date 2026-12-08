@@ -25,11 +25,27 @@ Items marked **blocked** wait on an upstream release.
 - [ ] Blog posts: maybe add an optional hero image above the title, separate from the current cover image used in listings and below the title.
 - [ ] `blog.php`: filter listed children by the `blog-post` template.
 
+### Testing and QA
+
+- [ ] Automated test and QA gate: add a test suite and make it a required CI job before deploy. Cover PHP unit tests (Pest/PHPUnit) for `site/config/config.php`, the static-cache loader in `public/index.php` and the local plugins, Playwright smoke tests for the seeded pages, the Panel login and the block registry, a link/HTML check and a blueprint ↔ template/snippet coverage check (the AGENTS.md review checklist as a script). `npm run check` exists but the only CI step is commented out in `.github/workflows/deploy.yml`.
+- [ ] Accessibility: run axe-core (e.g. `@axe-core/playwright`) against every template and block in CI, fix the initial findings (skip link, landmarks, focus states, reduced motion) and document a WCAG 2.2 AA target. Add a manual audit before client handover.
+
 ### Release readiness
 
 - [ ] Verify deployment works (GitHub action)
 - [ ] Let reviewers check for best practice
 - [ ] Re-record the Panel walkthrough video: the current YouTube video still shows the old project name (`kirby-v6-ddev-demo.ddev.site`) in the browser address bar and the old content. Replace the video, then regenerate `walkthrough-preview.jpg` from the new thumbnail.
+- [ ] Deployment safety: every push to `main` currently goes straight to production with `rsync --delete`, without staging, approval or rollback. Add a staging environment, deploy only from a tagged release (or a protected GitHub environment with manual approval), and keep the previous release (timestamped directory or symlink switch) for rollback.
+- [ ] Automated pre-deploy backup: before the rsync, run a server-side command over SSH that archives `data/storage/content`, `data/storage/accounts`, `.license` and `site/config/retour.yml` (e.g. `tar`, or the Backups plugin's CLI command), abort the deploy if the archive fails and keep the last N archives outside the deploy target. Decide retention and where the archives live — `--delete` currently has no undo.
+- [ ] Restore runbook: document how to restore content, accounts and licenses from a backup after a bad deploy or a lost server.
+
+### Internationalisation
+
+- [ ] Multi-language support: Kirby's built-in multi-language content plus a frontend language selector, UI strings in translation files instead of hardcoded English (`lang="en"`, "No projects yet.", "Back to the site", navigation labels), localized dates (`F j, Y`) and language-aware SEO (canonical, hreflang). Reference: `tobimori/kirby-baukasten` uses `junohamburg/kirby-language-selector` for the switcher and a Lingo-based `i18n.json` + `site/translations/[locale].json` workflow for UI strings. Decide whether this stays optional per project or becomes the default.
+
+### Compliance
+
+- [ ] Cookie consent / privacy: add a consent solution before analytics or marketing scripts are wired up. Candidates: `zephir/cookieconsent` (wraps orestbida/cookieconsent, categories and translations) or `moinframe/kirby-cookie-consent`; a consent gate for embeds such as `fendinger/kirby-consent-gate` may be needed as well. Decide whether the starter ships one or leaves it to the project, and document the choice in the README.
 
 ### Code and structure
 
@@ -40,11 +56,8 @@ Items marked **blocked** wait on an upstream release.
 
 - [ ] Replace `tobimori/kirby-seo ^3.0@rc` with the stable release once it ships (**blocked**).
 - [ ] Compare SEO solutions, e.g. https://github.com/bnomei/kirby-seo
-- [ ] Multi-language; or not needed? enable optionally?
 - [ ] simplestats?
-- [ ] cookie consent?
 - [ ] Hero section collapse in the Panel (revisit later): core Kirby only offers visual grouping (`type: headline`), tabs, or the table/drawer UX of `object`/`structure`; the `toggle` + `when` lightswitch was rejected. The free MIT plugin `owebstudio/kirby-accordion-field` v4 (Kirby 6, PHP 8.3+) can group the hero fields into a collapsible fieldset with inline fields, open/close all, remembered state and error badges. Adopting it means moving the hero values into one JSON field and migrating existing content; keep the current inline hero until the dependency and migration are worth it.
-- [ ] Localized date output — `F j, Y` is English-only.
 - [ ] Log viewer: re-check if a logging + log viewer combo (e.g. kirbylog + periscope) is useful to inspect `error.log`-style logs; if so, wire `kirbylog()` to actual error events first (both removed — nothing ever wrote a log file).
 
 ## Done
