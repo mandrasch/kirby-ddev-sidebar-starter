@@ -69,6 +69,14 @@ A Kirby CMS v6 starter based on the official [getkirby/composerkit](https://gith
 
 ![Panel: Blog channel view](screenshot3-v3.png)
 
+![Panel: Home view with the hero fields](screenshot4-v3.png)
+
+![Panel: Home view with the content blocks](screenshot5-v3.png)
+
+![Panel: Add blocks dialog](screenshot6-v3.png)
+
+![Frontend: Home page](screenshot7-v3.png)
+
 Frontend demo: https://kirby-ddev-sidebar-starter.mandrasch.eu/
 
 ## Roadmap
