@@ -11,8 +11,6 @@ Items marked **blocked** wait on an upstream release.
 
 - [ ] Decide between Writer or textarea
 - [ ] Latest-posts cards: optional excerpt/summary field instead of showing only date and title.
-- [ ] Research whether the hero section can be collapsed in Panel page views (e.g. `?tab=page`).
-- [ ] Research whether the channel index tab key can be renamed from `page` to `index-page-content` (`?tab=index-page-content`).
 - [ ] Sub-pages: if a section page should really have children, the sidebar pagelist on its blueprint (configured correctly this time: `status: all` + blueprint `create:`) plus frontend rendering is the follow-up. A sidebar link to any page's Panel view stays possible via a `panel.menu` entry (same pattern as the Blog posts entry).
 - [ ] `num: date` vs `num: datetime` for posts — same-day posts share a day-level sorting number.
 - [ ] Blog post `author` field: default to the current user.
@@ -43,11 +41,13 @@ Items marked **blocked** wait on an upstream release.
 - [ ] Multi-language; or not needed? enable optionally?
 - [ ] simplestats?
 - [ ] cookie consent?
+- [ ] Hero section collapse in the Panel (revisit later): core Kirby only offers visual grouping (`type: headline`), tabs, or the table/drawer UX of `object`/`structure`; the `toggle` + `when` lightswitch was rejected. The free MIT plugin `owebstudio/kirby-accordion-field` v4 (Kirby 6, PHP 8.3+) can group the hero fields into a collapsible fieldset with inline fields, open/close all, remembered state and error badges. Adopting it means moving the hero values into one JSON field and migrating existing content; keep the current inline hero until the dependency and migration are worth it.
 - [ ] Localized date output — `F j, Y` is English-only.
 - [ ] Log viewer: re-check if a logging + log viewer combo (e.g. kirbylog + periscope) is useful to inspect `error.log`-style logs; if so, wire `kirbylog()` to actual error events first (both removed — nothing ever wrote a log file).
 
 ## Done
 
+- [x] Renamed the channel index tab keys: `content` → `entries` and `page` → `index-page-content`. URLs now use `?tab=entries` and `?tab=index-page-content`; the labels stay **Entries** and **Index page content**.
 - [x] Homepage: a fixed hero section above the content blocks with subline, headline, description, optional image and two CTA buttons with primary/secondary styles; a one-row image/text block with optional section headline, left/right image and theme backgrounds; a latest-posts block with cover images or placeholders. The hero is a group of inline page-level fields in `fields/hero-*.yml`, grouped as **Hero** above the **Content** blocks, with the CTAs as an optional max-2 Buttons blocks field. Detail pages keep the content blocks.
 - [x] Channel index pages are template-driven: the **Index page content** tab holds the hero and a single intro field; the **Entries** tab holds the Drafts / In Review / Published lists. The published children render as entry cards, not free-form blocks. The cards are shared with the latest-posts block, and all channel item types (blog post, project, reference, office, product) gained an optional cover image.
 - [x] Editable frontend navigation: a **Navigation** tab in the Site view (chrisbeluga/kirby-navigation, Composer `belugadigital/kirby-navigation`) with page/custom-URL items, drag & drop sorting and one dropdown level; the header falls back to the listed top-level pages while the field is empty.

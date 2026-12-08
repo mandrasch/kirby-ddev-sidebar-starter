@@ -61,7 +61,7 @@ fields:
     status: listed
 
 tabs:
-  content:
+  entries:
     label: Entries
     columns:
       lists:
@@ -73,7 +73,7 @@ tabs:
         width: 2/3
         fields:
           - listed
-  page:
+  index-page-content:
     label: Index page content
     columns:
       main:
