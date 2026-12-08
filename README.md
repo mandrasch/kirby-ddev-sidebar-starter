@@ -271,7 +271,7 @@ The example `gallery` block uses [PhotoSwipe](https://photoswipe.com/) for its l
 
 The **hero is a group of page-level fields, not a block**, so it always has a fixed place above the content blocks. The fields live in `site/blueprints/fields/hero-*.yml` and are used by the homepage and the channel index pages (Blog, Projects, References, Offices, Products). Detail pages only expose the content blocks.
 
-The fields are grouped under a **Hero** headline in the Content tab (homepage) or Page content tab (channel pages), directly above the **Content** blocks field. They are regular inline fields — no table and no slideout. Leaving the headline empty hides the whole hero section on the frontend.
+The fields are grouped under a **Hero** headline, followed by a **Content** headline before the blocks field (labeled **Blocks**), so both sections have the same visual weight. On channel pages this lives in the **Index page content** tab; the Drafts / In Review / Published lists live in the **Entries** tab. The hero fields are regular inline fields — no table and no slideout. Leaving the hero headline empty hides the whole hero section on the frontend.
 
 - `hero` — subline, headline, description, an optional image and an optional **Buttons** blocks field capped at two buttons. Each button has a label, link and `primary`/`secondary` style. The hero is rendered by `site/snippets/hero.php`; the buttons use `site/blueprints/blocks/button.yml` and `site/snippets/button.php`.
 - `image-text` — an optional section headline above, a required headline next to the image, text, an image with left/right position and an optional background theme (`none`, `muted`, `accent`, `light`).

@@ -36,8 +36,12 @@ fields:
   heroButtons:
     extends: fields/hero-buttons
 
+  contentSection:
+    extends: fields/content-section
+
   blocks:
     extends: fields/blocks
+    label: Blocks
 
 tabs:
   content:
@@ -52,5 +56,6 @@ tabs:
           - heroDescription
           - heroImage
           - heroButtons
+          - contentSection
           - blocks
   seo: seo

@@ -42,8 +42,12 @@ fields:
   heroButtons:
     extends: fields/hero-buttons
 
+  contentSection:
+    extends: fields/content-section
+
   blocks:
     extends: fields/blocks
+    label: Blocks
 
   drafts:
     extends: fields/projects
@@ -62,7 +66,7 @@ fields:
 
 tabs:
   content:
-    label: Content
+    label: Entries
     columns:
       lists:
         width: 1/3
@@ -74,7 +78,7 @@ tabs:
         fields:
           - listed
   page:
-    label: Page content
+    label: Index page content
     columns:
       main:
         width: 1/1
@@ -85,5 +89,6 @@ tabs:
           - heroDescription
           - heroImage
           - heroButtons
+          - contentSection
           - blocks
   seo: seo
