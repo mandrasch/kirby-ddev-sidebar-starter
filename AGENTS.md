@@ -133,9 +133,13 @@ but new and edited blueprints MUST use the v6 format.
   `site/config/config.php` are the navigation: **Pages** links to
   `pages`, **Site** links to `site`. Renaming a tab in `site.yml` MUST be
   mirrored in the plugin — a renamed tab silently drops out of its view.
-  The plugin overrides `tabs()`, `tab()` and the page view's `breadcrumb()`
-  of Kirby's `@unstable` Panel PHP layer: check both views and a page view
-  after every `composer update getkirby/cms`.
+  The plugin extends Kirby 6's documented Panel view controllers
+  (`SiteViewController`, `PageViewController`) and overrides `tabs()`,
+  `tab()`, `title()`, `props()` and the page view's `breadcrumb()`. That is
+  supported plugin API, but their abstract base and the UI objects they
+  return are tagged `@unstable`, and the array shapes are not a BC
+  contract: check both views and a page view after every
+  `composer update getkirby/cms`.
   Channel entries do NOT
   link to site views — they link to the channel pages' own Panel views
   (`pages/<slug>`). Do not create a content page just to get a Panel menu

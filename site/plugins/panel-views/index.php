@@ -129,10 +129,12 @@ class SitePageViewController extends PageViewController
  * at `/panel/site`. The tab names above MUST match the tab names in
  * `site.yml` — a renamed tab drops out of its view without an error.
  *
- * Maintenance note: the `tabs()`, `tab()`, `title()`, `props()` and
- * `breadcrumb()` overrides belong to Kirby's `@unstable` Panel PHP
- * layer. Check both site views and a page view after every
- * `composer update getkirby/cms`.
+ * Maintenance note: extending the core view controllers and overriding
+ * their `tabs()`, `tab()`, `title()`, `props()` and `breadcrumb()` is
+ * documented Kirby 6 plugin API. The abstract `ViewController` base and
+ * the returned UI objects are still tagged `@unstable`, and the array
+ * shapes are not a BC contract: check both site views and a page view
+ * after every `composer update getkirby/cms`.
  */
 \Kirby::plugin('mandrasch/panel-views', [
 	'areas' => [
