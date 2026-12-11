@@ -148,19 +148,22 @@ but new and edited blueprints MUST use the v6 format.
 - The pages overview's compact child count comes from the local
   `site/plugins/page-methods` page method `subpageInfo`. It counts published
   children and returns `(n)` or an empty string, so the info stays hidden
-  for pages without children. Keep local page methods this small and
-  Panel-info-only.
+  for pages without children. The content pagelist headlines on the
+  Dashboard use its sibling `subpageLabel`, which returns ` (n)` with the
+  separating space (or an empty string). Keep local page methods this small
+  and Panel-info-only.
 - Page status drives both the menu and indexability: unlisted pages are
   hidden from `listed()` collections and the main menu, and `tobimori/seo`
   marks them `noindex` by default (`robots.followPageStatus`). Drafts are
   not routable. Content pages MUST be created below the listed public
   top-level pages and set to **listed** to be indexable and appear in the
   menu. Utility pages belong in the top bar or bottom navigation.
-- The content pagelists set only `parent: page("<slug>")` in `site.yml`;
-  their shared definitions in `site/blueprints/fields/` stay
-  context-free. The parent slugs MUST match the required pages seeded via
-  the README commands. The Dashboard deliberately does not offer creating
-  the required pages — recovery is re-running the seed commands.
+- The content pagelists set `parent: page("<slug>")` and a Dashboard-only
+  `label` built from `{{ page("<slug>").subpageLabel }}` in `site.yml`;
+  their shared definitions in `site/blueprints/fields/` stay context-free.
+  The parent slugs MUST match the required pages seeded via the README
+  commands. The Dashboard deliberately does not offer creating the required
+  pages — recovery is re-running the seed commands.
 - Channel pages (Blog, Projects, References, Offices, Products) keep
   their own Panel view with the Drafts / In Review / Published lists. Each
   pagelist header on the Dashboard links to its channel page, so both

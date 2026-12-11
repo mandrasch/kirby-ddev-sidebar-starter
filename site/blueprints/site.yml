@@ -30,27 +30,33 @@ fields:
 
   # One pagelist per content type, each parented to its channel page.
   # The shared field definitions live in site/blueprints/fields/ and stay
-  # context-free; only the parent query is set here because it targets a
-  # concrete page. Sorting matches the frontend (date desc).
+  # context-free; the concrete parent query and the Dashboard-only headline
+  # with the published child count are set here. Sorting matches the
+  # frontend (date desc).
   blogPosts:
     extends: fields/blog-posts
     parent: page("blog")
+    label: "Blog posts{{ page('blog').subpageLabel }}"
 
   projects:
     extends: fields/projects
     parent: page("projects")
+    label: "Projects{{ page('projects').subpageLabel }}"
 
   references:
     extends: fields/references
     parent: page("references")
+    label: "References{{ page('references').subpageLabel }}"
 
   offices:
     extends: fields/offices
     parent: page("offices")
+    label: "Offices{{ page('offices').subpageLabel }}"
 
   products:
     extends: fields/products
     parent: page("products")
+    label: "Products{{ page('products').subpageLabel }}"
 
   # The main navigation has no editable field: it follows the page tree.
   # Listed top-level pages are the header items; their listed Default
