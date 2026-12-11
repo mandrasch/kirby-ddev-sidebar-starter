@@ -35,6 +35,7 @@ Items marked **blocked** wait on an upstream release.
 
 ### Testing and QA
 
+- [ ] **Playwright tests for the custom Panel plugin.** Guard the `/panel/pages` and `/panel/site` views, the page-view breadcrumbs and the sidebar highlighting of `mandrasch/panel-views` after every `composer update getkirby/cms`. Full plan: [plans/playwright-testing.md](plans/playwright-testing.md).
 - [ ] Automated test and QA gate: add a test suite and make it a required CI job before deploy. Cover PHP unit tests (Pest/PHPUnit) for `site/config/config.php`, the static-cache loader in `public/index.php` and the local plugins, Playwright smoke tests for the seeded pages, the Panel login and the block registry, a link/HTML check and a blueprint ↔ template/snippet coverage check (the AGENTS.md review checklist as a script). `npm run check` exists but the only CI step is commented out in `.github/workflows/deploy.yml`.
 - [ ] Accessibility: run axe-core (e.g. `@axe-core/playwright`) against every template and block in CI, fix the initial findings (skip link, landmarks, focus states, reduced motion) and document a WCAG 2.2 AA target. Add a manual audit before client handover.
 
