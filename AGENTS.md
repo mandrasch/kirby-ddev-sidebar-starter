@@ -112,82 +112,56 @@ but new and edited blueprints MUST use the v6 format.
 
 ### 7. Panel navigation
 
-- The built-in site view (`/panel/site`, titled **Dashboard** via the
-  blueprint title in `site/blueprints/site.yml`) and the Pages view
-  (`/panel/pages`) both render the same site model and the same
-  blueprint, which stays the single source of truth: its first tab
-  (**Pages**) holds the pages overview (the `pages` pagelist field),
-  followed by a placeholder **Overview** tab, **Navigation** (the
-  editable frontend menu), **Settings** (the site title) and the SEO
-  plugin's tab.
-  The local plugin `site/plugins/panel-views` registers both views and
-  only picks the tabs of each by name, in its own order: `/panel/pages`
-  shows the Pages tab alone (no tab bar), is titled "Pages" (not
-  editable — the site title is changed in the Site view) and reads
-  "Site > Pages" in
-  the breadcrumb; `/panel/site` shows Overview,
-  Navigation, Settings and Metadata & SEO and opens on the Overview
-  placeholder. The Navigation tab is admin-only: editors are read-only
-  on the site model (`site.update: false`).
-  The sidebar entries in
-  `site/config/config.php` are the navigation: **Pages** links to
-  `pages`, **Site** links to `site`. Renaming a tab in `site.yml` MUST be
-  mirrored in the plugin — a renamed tab silently drops out of its view.
-  The plugin extends Kirby 6's documented Panel view controllers
-  (`SiteViewController`, `PageViewController`) and overrides `tabs()`,
-  `tab()`, `title()`, `props()` and the page view's `breadcrumb()`. That is
-  supported plugin API, but their abstract base and the UI objects they
-  return are tagged `@unstable`, and the array shapes are not a
-  backward-compatibility contract: check both views and a page view after
-  every `composer update getkirby/cms`.
-  Channel entries do NOT
-  link to site views — they link to the channel pages' own Panel views
-  (`pages/<slug>`). Do not create a content page just to get a Panel menu
-  entry.
-- Page-view breadcrumbs: a top-level page without a sidebar entry of its
-  own reads "Site > Pages > <Page>", and the **Pages** sidebar entry
-  highlights on it. Channel pages, which have a `panel.menu` entry linking
-  to their view, keep Kirby's default ("Site > Projects" for the channel
-  page, "Site > Projects > <Entry>" for its entries) and highlight their
-  own entry. Both rules are derived from `site/config/config.php` (any
-  menu entry linking to `pages/<slug>`), so a channel set change needs no
-  plugin edit.
-- The Blog menu entry and the four channel entries (Projects, References,
-  Offices, Products) link to their pages' Panel views (`pages/blog`,
-  `pages/projects`, …) and are defined in `site/config/config.php`. Each only
-  appears once its target page exists; each channel page's blueprint carries
-  the Drafts / In Review / Published lists.
+- The Panel uses **core Kirby views only**. There is no custom Panel view
+  controller, no custom Panel route and no `panel.menu` renaming or custom
+  channel entry. The former sidebar PoC (a local `mandrasch/panel-views`
+  plugin plus a full menu override) is preserved as the git tag
+  `sidebar-menu-poc` and was dropped on purpose: extending the `@unstable`
+  Panel view controllers meant the whole Panel had to be re-tested after
+  every `composer update`. Do not reintroduce it without a concrete
+  requirement and an update-testing plan.
+- The site view `/panel/site` is titled **Dashboard** via the blueprint
+  title in `site/blueprints/site.yml` and is the single site entry in the
+  sidebar. Its first tab **Dashboard** holds the pages overview (the
+  `pages` pagelist field) plus one pagelist per content type: Blog posts,
+  Projects, References, Offices, Products. The **Navigation** (editable
+  frontend menu), **Settings** (site title) and the SEO plugin tab follow.
+  The Navigation tab is admin-only: editors are read-only on the site
+  model (`site.update: false`).
+- The content pagelists set only `parent: page("<slug>")` in `site.yml`;
+  their shared definitions in `site/blueprints/fields/` stay
+  context-free. The parent slugs MUST match the required pages seeded via
+  the README commands. The Dashboard deliberately does not offer creating
+  the required pages — recovery is re-running the seed commands.
+- Channel pages (Blog, Projects, References, Offices, Products) keep
+  their own Panel view with the Drafts / In Review / Published lists. Each
+  pagelist header on the Dashboard links to its channel page, so both
+  places stay connected; adding an entry from a Dashboard list creates it
+  as a child of the channel page.
+- The only entry beyond core is the DreamForm **Forms** entry. It uses the
+  plugin's documented `Menu::forms()` helper inside the `panel.menu`
+  closure in `site/config/config.php`; the helper resolves the page, the
+  active state and the `accessForms` permission, and returns `null` for
+  roles without access. Do not hand-write that entry. The `forms` page
+  stays out of the Dashboard pages list (`blueprints.except`).
 - Required pages (Home, Blog, Error, Projects, References, Offices, Products)
   are seeded with the bash commands in the README ("Create the required
   pages") before the first Panel visit — locally and, identically, on the
   server's first deployment via SSH. The commands are blueprint-coupled; see
   the sync rule in section 6.
-- Deletion of the blog page is locked for everyone (`options.delete: false`):
-  it is the channel that carries all posts and the target of the Blog posts
-  sidebar entry — deleting it would orphan the whole posts workflow. The four
-  channel pages (Projects, References, Offices, Products) share the same lock
-  for the same reason: their sidebar entries link to them directly. The site
-  view deliberately does NOT offer creating the required
-  pages — recovery is re-running the seed commands.
-  Creation rights stay admin-only via the role map (`options.create`) as
-  defense in depth; editors can neither create nor delete the channel page,
-  they just work within it (create and edit posts). Role restrictions MUST use
+- Deletion of the channel pages is locked for everyone
+  (`options.delete: false`): the Dashboard pagelists, the frontend channel
+  index and the blog's recent-posts block resolve them as parent, so
+  deleting one would break those lists. Creation rights stay admin-only via
+  the role map (`options.create`) as defense in depth; editors work within
+  the channels (create and edit entries). Role restrictions MUST use
   native options, not custom hooks or custom dialogs.
 - In practice only one page with the `blog` template exists, and likewise
   only one page per channel template (`projects`, `references`, `offices`,
   `products`). Do not create additional pages with these templates.
-- The **Forms** entry links to the DreamForm plugin's own `forms` page
-  (`pages/forms`). That page is created by the plugin on the first Panel
-  visit, is unlisted and locked by the plugin's blueprint, and is content —
-  never commit it and never seed it. Forms and submissions stay admin-only
-  in the role map (`tobimori.dreamform.accessForms` /
-  `accessSubmissions`), and the entry hides itself while the page or the
-  permission is missing. The starter declares the entry inline instead of
-  using the plugin's `Menu::forms()` helper, because `panel.menu` is
-  evaluated before the Panel session exists.
-- If a content page is ever used as a Panel utility, it MUST use a reserved slug,
-  be explicitly `Status: unlisted`, be locked with `options`, be neutralised on
-  the frontend and be excluded from the pages cache.
+- If a content page is ever used as a Panel utility, it MUST use a reserved
+  slug, be explicitly `Status: unlisted`, be locked with `options`, be
+  neutralised on the frontend and be excluded from the pages cache.
 
 ## Review checklist
 
@@ -196,7 +170,8 @@ but new and edited blueprints MUST use the v6 format.
 - [ ] shared `fields/` blueprints contain no hardcoded page queries
 - [ ] blueprint ↔ template ↔ snippet coverage verified
 - [ ] interactive block types have a `data-block="<type>"` root and a matching `src/blocks/<type>.ts`
-- [ ] panel-views tab names match the tabs in `site.yml` (`pages`, `overview`, `navigation`, `settings`, `seo`)
+- [ ] no custom Panel view controllers or menu renames; the Forms entry uses `Menu::forms()`
+- [ ] `site.yml` content pagelist parents match the seeded channel slugs
 - [ ] Panel `sortBy` equals frontend sort
 - [ ] README seed commands match the required-page blueprints
 - [ ] no content, accounts, runtime, license, media or vendor files committed

@@ -4,10 +4,10 @@ icon: box
 # The Projects page is the channel that holds all project pages. Like the
 # Blog page it is a required page and is seeded with the bash commands in
 # the README ("Create the required pages") before the first Panel visit.
-# Deletion is locked for everyone: the sidebar's Projects entry links
-# to this page's Panel view, so removing it would orphan that entry.
-# If it is ever lost, re-run the seed commands — the slug is
-# forced to `projects`.
+# Deletion is locked for everyone: the site dashboard lists the projects as a
+# pagelist parented to this page (and the frontend renders them as
+# entries), so removing it would orphan that list. If it is ever lost,
+# re-run the seed commands — the slug is forced to `projects`.
 create:
   status: unlisted
   slug: projects
@@ -60,12 +60,13 @@ fields:
 
   listed:
     extends: fields/projects
+    limit: 10
     label: Published
     status: listed
 
 tabs:
-  entries:
-    label: Entries
+  projects:
+    icon: edit-line
     columns:
       lists:
         width: 1/3
@@ -76,8 +77,8 @@ tabs:
         width: 2/3
         fields:
           - listed
-  index-page-content:
-    label: Index page content
+  content:
+    icon: paragraph
     columns:
       main:
         width: 1/1

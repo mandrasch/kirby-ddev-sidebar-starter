@@ -4,7 +4,7 @@
 
 # Kirby CMS sidebar starter
 
-A Kirby CMS v6 starter based on the official [getkirby/composerkit](https://github.com/getkirby/composerkit). It adds a sidebar-based Panel navigation, a blocks-based page builder, Vite + Tailwind CSS and a DDEV setup. It is inspired by other templates like [tobimori/kirby-baukasten](https://github.com/tobimori/kirby-baukasten) or [Astrowind](https://github.com/arthelokyo/astrowind/).
+A Kirby CMS v6 starter based on the official [getkirby/composerkit](https://github.com/getkirby/composerkit). It adds a Panel dashboard that lists every content type, a blocks-based page builder, Vite + Tailwind CSS and a DDEV setup. It is inspired by other templates like [tobimori/kirby-baukasten](https://github.com/tobimori/kirby-baukasten) or [Astrowind](https://github.com/arthelokyo/astrowind/).
 
 [**Explore the docs »**](#quick-start)
 
@@ -35,6 +35,7 @@ A Kirby CMS v6 starter based on the official [getkirby/composerkit](https://gith
   - [Fresh install test](#fresh-install-test)
   - [Content is not in Git](#content-is-not-in-git)
   - [Reset the repo](#reset-the-repo)
+  - [Panel](#panel)
   - [Navigation](#navigation)
   - [Frontend: Vite + Tailwind CSS within DDEV](#frontend-vite--tailwind-css-within-ddev)
   - [Caching](#caching)
@@ -52,20 +53,17 @@ A Kirby CMS v6 starter based on the official [getkirby/composerkit](https://gith
 
 ## Features
 
-- **Sidebar Panel navigation (via tiny custom plugin)** — `Pages` and `Site` are separate sidebar entries: `Pages` lists all top-level pages without a tab bar, `Site` opens on an overview with the `Navigation`, `Settings` and `Metadata & SEO` tabs. Both views render the same site blueprint; the ~150-line plugin only picks each view's tabs — [`site/plugins/panel-views/index.php`](site/plugins/panel-views/index.php).
-  - Discussion in kirby forum: [Pages as sidebar menu entry, but with URLs like my-project.xyz/about-us](https://forum.getkirby.com/t/pages-as-sidebar-menu-entry-but-with-urls-like-my-project-xyz-about-us/35946/)
-- **Editable navigation with a collapsible mobile menu** — a **Navigation** tab in the Site view (`chrisbeluga/kirby-navigation`): page or custom-URL items, drag & drop sorting and one submenu level. Parents with children are disclosure buttons with an automatic **Overview** link; below `md` the header opens a full-screen keyboard-accessible **Menu** panel. Until the field is filled, the header falls back to the listed top-level pages. Admin-only, because editors are read-only on the site model. See [Navigation](#navigation).
+- **Core Panel with a content dashboard** — the Panel uses Kirby's own views: a single **Dashboard** entry opens `/panel/site`, whose first tab lists the top-level pages plus Blog posts, Projects, References, Offices and Products as pagelists; **Navigation**, **Settings** and **Metadata & SEO** follow. No custom Panel views, no renamed or extra menu entries. The earlier sidebar PoC is preserved as the git tag `sidebar-menu-poc`; it was dropped because extending the `@unstable` Panel view controllers required a full Panel regression test after every CMS update. See [Panel](#panel).
+- **Editable navigation with a collapsible mobile menu** — a **Navigation** tab in the Dashboard view (`chrisbeluga/kirby-navigation`): page or custom-URL items, drag & drop sorting and one submenu level. Parents with children are disclosure buttons with an automatic **Overview** link; below `md` the header opens a full-screen keyboard-accessible **Menu** panel. Until the field is filled, the header falls back to the listed top-level pages. Admin-only, because editors are read-only on the site model. See [Navigation](#navigation).
 - **Blog and channel pages** — blog posts with author, date and tags, plus Projects, References, Offices and Products as their own Panel views with Drafts / In Review / Published lists.
-- **Forms and submissions in the Panel** — `tobimori/kirby-dreamform` builds contact and multi-step forms in a layout builder, covers spam protection and follow-up actions (email, webhook, newsletter) and stores submissions; own **Forms** sidebar entry. Paid for production sites and currently on the plugin's Kirby 6 beta line, see [Forms (DreamForm)](#forms-dreamform).
+- **Forms and submissions in the Panel** — `tobimori/kirby-dreamform` builds contact and multi-step forms in a layout builder, covers spam protection and follow-up actions (email, webhook, newsletter) and stores submissions; own **Forms** menu entry via the plugin's `Menu::forms()` helper. Paid for production sites and currently on the plugin's Kirby 6 beta line, see [Forms (DreamForm)](#forms-dreamform).
 - **Blocks-based page content with a tiny TypeScript runtime** — Kirby blueprints and snippets plus a `data-block` registry that lazy-loads `src/blocks/*.ts`. Includes a hero, image/text sections, latest blog posts, a PhotoSwipe image gallery and a removable Svelte island example. No Alpine.js or htmx.
 - **Vite + Tailwind CSS in DDEV** — Vite 8 and Tailwind CSS 4, a dev server through DDEV's router and hashed production builds.
 - **Static page cache in production** — `getkirby/staticache` writes full pages to `data/runtime/cache/pages/`, and a small loader in `public/index.php` serves them before Kirby boots. Panel edits flush the cache; see [Caching](#caching).
 
 ## Screenshots
 
-![Panel: Site view](screenshot2-v3.png)
-
-![Panel: Pages view](screenshot1-v3.png)
+![Panel: Dashboard](screenshot2-v3.png)
 
 ![Panel: Blog channel view](screenshot3-v3.png)
 
@@ -143,13 +141,13 @@ This will open https://kirby-ddev-sidebar-starter.ddev.site in your browser. Hav
 
 **No seeding needed for roles.** The `editor` role exists automatically — every file in `site/blueprints/users/*.yml` registers a role. Users themselves are created in the Panel: the first one becomes the admin, an editor can be added afterwards (Users area → Add).
 
-**Creation rights.** Both admins and editors can create generic **Default** pages from the **Pages** view (`/panel/pages`). The required **Home**, **Blog**, **Error**, **Projects**, **References**, **Offices** and **Products** pages are never created in the Panel: they are seeded with the commands in [Create the required pages](#2-create-the-required-pages), and recovery means re-running them (locally or via SSH on the server). The channel pages (**Blog**, **Projects**, **References**, **Offices** and **Products**) themselves stay locked (creation admin-only as defense in depth, deletion locked for everyone).
+**Creation rights.** Both admins and editors can create generic **Default** pages from the Dashboard's pages list (`/panel/site`). The required **Home**, **Blog**, **Error**, **Projects**, **References**, **Offices** and **Products** pages are never created in the Panel: they are seeded with the commands in [Create the required pages](#2-create-the-required-pages), and recovery means re-running them (locally or via SSH on the server). The channel pages (**Blog**, **Projects**, **References**, **Offices** and **Products**) themselves stay locked (creation admin-only as defense in depth, deletion locked for everyone).
 
 **Why do I need to create required pages on first install/deploy?**
 
 - **A blueprint is only a schema.** It defines fields, sections and options for a template — it does not create a page. A page exists only once there is a folder and content file under `data/storage/content/`.
 - **Content is not in Git.** The repository ships blueprints, templates and snippets, but no content — it lives on the server and is excluded from Git. A fresh clone or first deployment therefore has the `home` and `blog` blueprints but none of the pages they describe.
-- **The Panel depends on them.** The _Blog posts_ sidebar entry links to the blog page's Panel view and every post is created as its child — without the seeded blog page, there is no entry point for the posts workflow at all. The same goes for the **Projects**, **References**, **Offices** and **Products** sidebar entries: each links to its channel page's Panel view, whose lists resolve the seeded page as parent, so without those pages there is no entry point for the channel workflows at all (the entries simply do not appear).
+- **The Panel depends on them.** The Dashboard's content pagelists resolve the seeded channel pages as their parent (`parent: page("blog")`, `page("projects")`, …) — without those pages the lists have no target and no entries can be created. The channel pages keep their own views with the Drafts / In Review / Published lists.
 - **Seeding is the content step the blueprint cannot do.** A handful of filesystem writes create the pages before the first Panel visit — no PHP, no DDEV, idempotent — the same approach as the [Kirby Baukasten](https://github.com/tobimori/kirby-baukasten) template, identical locally and over SSH on first deployment.
 - **The file layout carries what the blueprint cannot.** `0_home/` sets the Home page's sort position, the bare `blog/`, `error/`, `projects/`, `references/`, `offices/` and `products/` folders create those pages as unlisted, the file names (`home.txt`/`blog.txt`/…) select the template, and the literal UUIDs keep references stable. Without the error page, Kirby answers 404s with a plain-text exception message instead of the site layout.
 
@@ -242,9 +240,15 @@ Then re-run the commands from [Create the required pages](#2-create-the-required
 
 This reset is destructive and not recoverable — content is never versioned (see above), so pull the production content down first if you need it. On the server, never run `git clean -fdx`: `data/` holds persistent production content there (see [Deployment](#deployment)).
 
+### Panel
+
+The Panel uses Kirby's own views. `/panel/site` (the **Dashboard** menu entry, titled by `site/blueprints/site.yml`) is the single site view: its first tab holds the pages overview and one pagelist per content type (Blog posts, Projects, References, Offices, Products), each parented to its channel page, searchable (`search: true`) and limited to 5 entries per page (blog posts: 10); the Navigation, Settings and SEO tabs follow. Channel pages keep their own views with the Drafts / In Review / Published lists. The Forms entry is the only addition beyond the core menu and comes from DreamForm's `Menu::forms()` helper.
+
+The starter previously shipped a small `mandrasch/panel-views` plugin that split the site blueprint into two sidebar entries (**Pages** at `/panel/pages`, **Site** at `/panel/site`) and added page-view breadcrumbs. It worked, but it extended the Panel view controllers that Kirby tags `@unstable`, so every `composer update getkirby/cms` required re-testing both views, the breadcrumbs and the menu highlighting. The maintenance risk outweighed the convenience for a starter, so the PoC is preserved as the git tag `sidebar-menu-poc` and the Panel is core-only. The trade-off: the content types live on the Dashboard instead of separate sidebar entries.
+
 ### Navigation
 
-The header menu is edited in **Site → Navigation** (admins only; editors are read-only on the site model). It is stored in `site.txt`; until the field is filled, the header falls back to the listed top-level pages.
+The header menu is edited in **Dashboard → Navigation** (admins only; editors are read-only on the site model). It is stored in `site.txt`; until the field is filled, the header falls back to the listed top-level pages.
 
 - Drag items to sort them, indent an item to move it into a submenu (one level, `levels: 2`). Items can be Kirby pages or custom URLs.
 - An item **with children** renders as one button — title plus chevron — and is not a link. If it points at a page, that page is added as the first **Overview** link inside the submenu.
@@ -288,7 +292,7 @@ The **hero is a group of page-level fields, not a block**, so it always has a fi
 
 **Homepage.** The fields are grouped under a **Hero** headline, followed by a **Content** headline before the blocks field (labeled **Blocks**). The homepage keeps the full content blocks field.
 
-**Channel index pages.** These are template-driven: the **Index page content** tab holds the hero and a single **Intro** textarea; the **Entries** tab holds the Drafts / In Review / Published lists. The published children render as entry cards below the intro. Channel index pages deliberately have no free-form blocks, so the list cannot be buried under manually added content. The cards are shared with the latest-posts block via `site/snippets/entry-card.php`.
+**Channel index pages.** These are template-driven: the **Content** tab holds the hero and a single **Intro** textarea; the tab named after the content type (**Blog posts**, **Projects**, **References**, **Offices**, **Products**) holds the Drafts / In Review / Published lists. Drafts and In Review show 5 entries per page, Published shows 10. The published children render as entry cards below the intro. Channel index pages deliberately have no free-form blocks, so the list cannot be buried under manually added content. The cards are shared with the latest-posts block via `site/snippets/entry-card.php`.
 
 - `hero` — subline, headline, description, an optional image and an optional **Call to Action Buttons** blocks field capped at two buttons. Each button has a label, link and `primary`/`secondary` style. The hero is rendered by `site/snippets/hero.php`; the buttons use `site/blueprints/blocks/button.yml` and `site/snippets/button.php`.
 - `image-text` — an optional section headline above, a required headline next to the image, text, an image with left/right position and an optional background theme (`none`, `muted`, `accent`, `light`).
@@ -375,13 +379,12 @@ The cache is switched by a single environment variable (`site/config/config.php`
 | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`arnoson/kirby-vite`](https://plugins.getkirby.com/arnoson/kirby-vite) — Vite                       | `vite()` helper, dev server, manifest assets                                                                                                                                                                      | Composer; see [Frontend](#frontend-vite--tailwind-css-within-ddev)                                                                                                                             |
 | [`tobimori/kirby-seo`](https://plugins.getkirby.com/tobimori/seo) — SEO                              | Meta, Open Graph, JSON-LD, SEO tab on `home`, `default`, `blog`, `blog-post`                                                                                                                                      | Paid for public servers; license in `data/storage/.tm-licenses` (ignored); canonical base from the site URL (`DDEV_PRIMARY_URL` in DDEV, `APP_URL` on servers); currently pinned to `^3.0@rc`  |
-| [`tobimori/kirby-dreamform`](https://plugins.getkirby.com/tobimori/dreamform) — Forms                | Panel form builder: multi-step forms, guards (honeypot, CSRF, captcha, rate limit) and actions (email, webhook, CRM/newsletter), stored submissions, own **Forms** sidebar entry                                  | Paid for public servers; license in `data/storage/.tm-licenses` (ignored); **Kirby 6 needs the `^3.0@beta` line**; needs `DREAMFORM_SECRET`; see [Forms (DreamForm)](#forms-dreamform)         |
-| [`belugadigital/kirby-navigation`](https://plugins.getkirby.com/chrisbeluga/navigation) — Navigation | Editable frontend menu: page or custom-URL items, drag & drop sorting, one dropdown level (`levels: 2`)                                                                                                           | Composer (`chrisbeluga/kirby-navigation`, installed as `site/plugins/kirby-navigation`); **Navigation** tab in the Site view (admin-only); empty field falls back to the listed pages          |
+| [`tobimori/kirby-dreamform`](https://plugins.getkirby.com/tobimori/dreamform) — Forms                | Panel form builder: multi-step forms, guards (honeypot, CSRF, captcha, rate limit) and actions (email, webhook, CRM/newsletter), stored submissions, own **Forms** menu entry via `Menu::forms()`                                  | Paid for public servers; license in `data/storage/.tm-licenses` (ignored); **Kirby 6 needs the `^3.0@beta` line**; needs `DREAMFORM_SECRET`; see [Forms (DreamForm)](#forms-dreamform)         |
+| [`belugadigital/kirby-navigation`](https://plugins.getkirby.com/chrisbeluga/navigation) — Navigation | Editable frontend menu: page or custom-URL items, drag & drop sorting, one dropdown level (`levels: 2`)                                                                                                           | Composer (`chrisbeluga/kirby-navigation`, installed as `site/plugins/kirby-navigation`); **Navigation** tab in the Dashboard view (admin-only); empty field falls back to the listed pages          |
 | [`distantnative/retour-for-kirby`](https://plugins.getkirby.com/distantnative/retour) — Redirects    | Retour area: redirect rules + 404 log                                                                                                                                                                             | `site/config/retour.yml` is server-owned (ignored, excluded from deploys)                                                                                                                      |
 | [`sylvainjule/backups`](https://plugins.getkirby.com/sylvainjule/backups) — Backups                  | Backups area: create, download, delete ZIPs                                                                                                                                                                       | Archives in `data/storage/backups/` (excluded from deploys); temp downloads in `public/assets/backups-temp/`                                                                                   |
 | [`bnomei/kirby-janitor`](https://plugins.getkirby.com/bnomei/janitor) — Janitor                      | Backup engine and `janitor` field type                                                                                                                                                                            | Required by Backups; `getkirby/cli` is a direct (non-dev) dependency of this project for that reason                                                                                           |
 | [`getkirby/staticache`](https://plugins.getkirby.com/getkirby/staticache) — Static cache             | Production pages cache: writes full responses to `data/runtime/cache/pages/` and serves them before Kirby boots                                                                                                   | Composer; loader in `public/index.php`; see [Caching](#caching)                                                                                                                                |
-| [`mandrasch/panel-views`](site/plugins/panel-views/index.php) — Panel views                          | Two views of the site blueprint: Pages (`/panel/pages`, pages list without a tab bar) and Site (`/panel/site`, opened on an Overview placeholder; tab bar with Overview / Navigation / Settings / Metadata & SEO) | Local plugin (not Composer); picks the tabs of each view by name — keep the tab names in sync with `site.yml` and check both views after CMS updates; see `site/plugins/panel-views/index.php` |
 
 ### Forms (DreamForm)
 
@@ -393,9 +396,9 @@ The cache is switched by a single environment variable (`site/config/config.php`
 
 **Secret.** DreamForm encrypts the values it embeds into a form. Set `DREAMFORM_SECRET` in `.env` (already in `.env.local.example` and `.env.production.example`; generate one per environment with `openssl rand -base64 32`). `site/config/config.php` only passes the option when the variable exists; without it the plugin falls back to Kirby's `content.salt`, which this project leaves unset, and HTMX/API submission modes abort with "Secret not set". Never commit the value — HTMX forms and API submissions rely on it.
 
-**The `forms` page creates itself.** On the first Panel visit the plugin creates an unlisted, locked `forms` page that holds all forms and submissions, and exposes it through the **Forms** sidebar entry (`site/config/config.php`). It is content, not code: it is not in Git, it is recreated after a [reset](#reset-the-repo), and it is part of the content backups (Backups plugin). The plugin ships no frontend template for it, so `/forms` returns 404 and the page never surfaces on the site. The entry hides itself while the page or the permission is missing.
+**The `forms` page creates itself.** On the first Panel visit the plugin creates an unlisted, locked `forms` page that holds all forms and submissions, and exposes it through the **Forms** menu entry declared with the plugin's `Menu::forms()` helper (`site/config/config.php`). It is content, not code: it is not in Git, it is recreated after a [reset](#reset-the-repo), and it is part of the content backups (Backups plugin). The plugin ships no frontend template for it, so `/forms` returns 404 and the page never surfaces on the site. The entry hides itself while the page or the permission is missing.
 
-**Roles.** A form defines where submitted data is sent (email actions, webhooks), so editors are locked out by default in `site/blueprints/users/editor.yml`. Set `tobimori.dreamform.accessForms` and `accessSubmissions` to `true` there if editors should manage forms and read submissions. The starter declares the sidebar entry itself instead of using the plugin's `Menu::forms()` helper, because `panel.menu` is evaluated before the Panel session exists; the permission check runs in the entry's `menu` callback instead.
+**Roles.** A form defines where submitted data is sent (email actions, webhooks), so editors are locked out by default in `site/blueprints/users/editor.yml`. Set `tobimori.dreamform.accessForms` and `accessSubmissions` to `true` there if editors should manage forms and read submissions. The starter uses the plugin's documented `Menu::forms()` helper inside the `panel.menu` closure; it resolves the page, the active state and the permission, and the menu skips the entry for roles without access.
 
 **Embedding a form.** The plugin does not ship a block for this starter's registry, so add one per project where a form belongs:
 
@@ -476,8 +479,8 @@ Create the server `.env` as described above. The required pages are content, so
 they are not part of the deploy either: run the
 [Create the required pages](#2-create-the-required-pages) commands from the
 quickstart over SSH in the project root (the commands are identical locally and
-on the server) before the first Panel visit — without them the Blog, Projects,
-References, Offices and Products sidebar entries have no target.
+on the server) before the first Panel visit — without them the Dashboard's
+content pagelists have no target.
 
 Kirby refuses to install the Panel on a remote server by default. Add the option
 to the existing `panel` array in `site/config/config.php` on the server, create
@@ -487,9 +490,6 @@ the first admin, then remove it again — see
 ```php
 'panel' => [
     'install' => true, // remove after the first admin exists
-    'menu' => [
-        // …
-    ],
 ],
 ```
 

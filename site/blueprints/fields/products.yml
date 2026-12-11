@@ -1,9 +1,13 @@
-# Shared pagelist for product items, extended by the Products channel page.
-# No `parent` here — the channel page resolves its own children.
+# Shared pagelist for product items, extended by the Products channel page
+# (which resolves its own children) and by the site dashboard, which
+# sets `parent: page("products")`. No `parent` here — shared field
+# definitions stay context-free.
 type: pagelist
 label: Products
 blueprints: product
 status: all
 create: product
 sortBy: date desc
+search: true
+limit: 5
 empty: No products yet

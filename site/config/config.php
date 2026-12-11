@@ -1,6 +1,7 @@
 <?php
 
 use Dotenv\Dotenv;
+use tobimori\DreamForm\Support\Menu;
 
 // Load .env values before Kirby parses the configuration.
 // Copy .env.local.example (DDEV) or .env.production.example (server)
@@ -67,20 +68,6 @@ if (is_string($dreamformSecret = env('DREAMFORM_SECRET')) && $dreamformSecret !=
     $dreamformOptions['secret'] = $dreamformSecret;
 }
 
-// Sidebar entries for the channel pages link to those pages' own Panel
-// views (pages/<slug>), like the Blog posts entry. They appear only once
-// the seeded page exists and highlight while that view (or one of its
-// sub-pages) is open.
-$channelEntry = function (string $slug): array {
-    return [
-        'link' => 'pages/' . $slug,
-        'current' => fn (string|null $current): bool =>
-            preg_match('#^panel/pages/' . $slug . '(/|\+|$)#', kirby()->path()) === 1,
-        'menu' => fn (...$args): bool =>
-            kirby()->page($slug) !== null,
-    ];
-};
-
 return [
     'debug' => $debug,
     'url' => $appUrl,
@@ -117,120 +104,29 @@ return [
     'tobimori.seo' => $seoOptions,
     // Form builder (tobimori/kirby-dreamform). Forms and submissions live
     // in the plugin's own `forms` page, which it creates on the first
-    // Panel visit; the sidebar entry is defined below.
+    // Panel visit; see the menu entry below.
     'tobimori.dreamform' => $dreamformOptions,
+    // Panel navigation: core only. The site view (`/panel/site`, titled
+    // "Dashboard" by site/blueprints/site.yml) is the single site entry;
+    // it lists the top-level pages and the content pagelists, with the
+    // Navigation, Settings and Metadata & SEO tabs next to it. No entry
+    // is renamed and no channel or blog entry is added.
+    //
+    // The one addition is DreamForm's "Forms" entry, declared with the
+    // plugin's own `Menu` helper (its documented approach): the helper
+    // resolves the forms page, the active state and the `accessForms`
+    // permission. It returns null for roles without access, which the
+    // menu skips. The menu is a closure so it is built while the Panel
+    // renders, when the current user is available.
+    //
+    // The area order matches Kirby's defaults. Editors get no Retour,
+    // Backups or SEO entry because access is denied per role in
+    // site/blueprints/users/editor.yml; unavailable areas are skipped.
     'panel' => [
-        'menu' => [
-            // The site area's two views (see the panel-views plugin),
-            // each with its own sidebar entry: "Site" opens /panel/site
-            // on its Overview tab (placeholder; then the site title and
-            // Metadata & SEO); the Pages
-            // tab is not offered there. "Pages" opens /panel/pages, the
-            // pages list without a tab bar. Both are plain links into
-            // the core site area, so the native permissions apply
-            // unchanged — editors see read-only forms
-            // (`site.update: false`). The path checks keep both entries
-            // dark while a page view is open (page views belong to the
-            // site area too and highlight their own entries, e.g.
-            // "Offices"), with one exception: "Pages" also highlights on
-            // top-level page views that have no entry of their own
-            // (e.g. pages/test-page) — the same rule that adds the
-            // "Pages" breadcrumb crumb in the panel-views plugin. Channel
-            // pages (pages/blog, pages/projects, …) keep highlighting
-            // their own entry. The id `site-settings` is custom; `site`
-            // is the core menu entry, relabeled here.
-            'site-settings' => [
-                'label' => 'Site',
-                'icon'  => 'home',
-                'link'  => 'site',
-                'current' => fn (string|null $current): bool =>
-                    preg_match('#^panel/site(/|$)#', kirby()->path()) === 1,
-            ],
-            'site' => [
-                'label' => 'Pages',
-                'icon'  => 'page',
-                'link'  => 'pages',
-                'current' => function (string|null $current): bool {
-                    // the Pages view itself or a top-level page view
-                    if (preg_match('#^panel/pages(/[^/]+)?$#', kirby()->path()) !== 1) {
-                        return false;
-                    }
-
-                    // a page view with its own entry (a channel page)
-                    // highlights that entry instead
-                    foreach (kirby()->option('panel.menu', []) as $entry) {
-                        if (
-                            is_array($entry) === true &&
-                            ($entry['link'] ?? null) !== 'pages' &&
-                            ($entry['current'] ?? null) instanceof Closure &&
-                            $entry['current']($current) === true
-                        ) {
-                            return false;
-                        }
-                    }
-
-                    return true;
-                },
-            ],
-            // Channel pages (projects, references, offices, products).
-            // Each entry links to the channel page's own Panel view —
-            // the page blueprint carries the Drafts / In Review /
-            // Published lists, the same workflow as the blog posts.
-            'projects' => [
-                'label' => 'Projects',
-                'icon'  => 'box',
-                ...$channelEntry('projects'),
-            ],
-            'references' => [
-                'label' => 'References',
-                'icon'  => 'bookmark',
-                ...$channelEntry('references'),
-            ],
-            'offices' => [
-                'label' => 'Offices',
-                'icon'  => 'pin',
-                ...$channelEntry('offices'),
-            ],
-            'products' => [
-                'label' => 'Products',
-                'icon'  => 'cart',
-                ...$channelEntry('products'),
-            ],
-            // Links to the blog page's Panel view once it exists.
-            // Required pages like the blog channel are seeded once via
-            // the README commands — not through this menu.
-            'blog' => [
-                'icon'  => 'book',
-                'label' => 'Blog posts',
-                'link'  => 'pages/blog',
-                'current' => fn (string|null $current): bool =>
-                    preg_match('#^panel/pages/blog(/|\+|$)#', kirby()->path()) === 1,
-                'menu' => fn (...$args): bool =>
-                    kirby()->page('blog') !== null,
-            ],
-            // DreamForm forms and their submissions. The plugin creates the
-            // `forms` page on the first Panel visit; both the pages list and
-            // the submission lists live in that page's view. The plugin ships
-            // a `Menu::forms()` helper, but it reads the current user and
-            // `panel.menu` is evaluated before the Panel session exists, so
-            // the entry is spelled out here and the permission check moves
-            // into the `menu` callback, which Kirby runs while rendering the
-            // Panel. Editors stay locked out by default (see the editor role
-            // blueprint); grant `tobimori.dreamform.accessForms` to open it.
-            'forms' => [
-                'label' => 'Forms',
-                'icon'  => 'survey',
-                'link'  => 'pages/forms',
-                'current' => fn (string|null $current): bool =>
-                    preg_match('#^panel/pages/forms(/|\+|$)#', kirby()->path()) === 1,
-                'menu' => fn (...$args): bool =>
-                    kirby()->page('forms') !== null &&
-                    kirby()->user()?->role()->permissions()->for('tobimori.dreamform', 'accessForms') !== false,
-            ],
+        'menu' => fn () => [
+            'site' => Menu::site(),
+            'forms' => Menu::forms(),
             '-',
-            // Plugin areas. Access is denied per role in
-            // site/blueprints/users/editor.yml; entries whose plugin is
-            // not installed are skipped automatically.
             'retour',
             'backups',
             'seo',

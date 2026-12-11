@@ -1,9 +1,13 @@
-# Shared pagelist for office items, extended by the Offices channel page.
-# No `parent` here — the channel page resolves its own children.
+# Shared pagelist for office items, extended by the Offices channel page
+# (which resolves its own children) and by the site dashboard, which
+# sets `parent: page("offices")`. No `parent` here — shared field
+# definitions stay context-free.
 type: pagelist
 label: Offices
 blueprints: office
 status: all
 create: office
 sortBy: date desc
+search: true
+limit: 5
 empty: No offices yet

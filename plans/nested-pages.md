@@ -13,7 +13,7 @@ of this starter still need a decision.
 
 ## Why this is on the roadmap
 
-The starter is flat: the Pages view lists top-level pages, and only the
+The starter is flat: the site dashboard lists top-level pages, and only the
 channel pages (Blog, Projects, References, Offices, Products) have children,
 through their fixed entry lists. Editors cannot create a child page under a
 generic page. The related "Sub-pages" roadmap item already anticipated this;
@@ -218,7 +218,7 @@ child blueprint contains a pagelist field. To limit depth:
 
 - The `pagelist` pattern is already this project's model (see the `pages`
   field in `site/blueprints/site.yml`); no legacy sections are needed.
-- Top-level creation already exists: the Pages view's `pages` pagelist allows
+- Top-level creation already exists: the dashboard's `pages` pagelist allows
   creating `default` pages. A recursive children list on `default.yml` only
   covers the next levels.
 - `createChild()`, `move()`, `depth()`, `parents()` and `_drafts` nesting are
@@ -232,17 +232,16 @@ child blueprint contains a pagelist field. To limit depth:
   from a new tab or column. Watch the AGENTS rules: every field defined once,
   list fields only, no `sections:`.
 - **Top-level tree vs. page views:** a `pagestree` field on `site.yml` would
-  replace the flat Pages view list. The same field on `default.yml` would show
+  replace the flat dashboard page list. The same field on `default.yml` would show
   only that page's subtree. Decide whether both are needed (two page-list
-  implementations) or whether the Pages view stays the only tree.
+  implementations) or whether the dashboard list stays the only tree.
 - **Channel pages stay flat:** do not add a children list to `blog.yml`,
   `projects.yml` and the other channel blueprints. Their lists are entries,
   not arbitrary pages.
-- **Panel views plugin:** `SitePageViewController` only adds the `Pages`
-  breadcrumb for top-level pages. Nested pages fall back to Kirby's parent
-  chain (area crumb > parent > child). Decide whether nested pages should
-  also show `Pages` in the crumb, and extend the Playwright suite
-  (`plans/playwright-testing.md`) with nested page cases.
+- **Panel breadcrumbs:** the Panel is core-only again, so nested pages use
+  Kirby's default parent chain (site crumb > parent > child). Decide whether
+  the breadcrumbs need any adjustment and cover nested page cases in the
+  automated Panel tests (see ROADMAP).
 - **Navigation:** `belugadigital/kirby-navigation` is configured with
   `levels: 2`. Deeper nesting either needs a higher level count, a different
   menu pattern, or stays Panel-only.
@@ -297,7 +296,7 @@ production dependency. Prefer the core `pagelist` recursion if the tree is
 only a visual nicety; adopt the plugin only if the Panel tree, drag & drop
 and deep navigation clearly pay for the maintenance cost. If adopted, pin a
 version, add it to the Composer dependency review, and cover it in the
-Playwright Panel suite.
+automated Panel tests.
 
 ## Implementation sketch (if approved)
 
@@ -318,6 +317,6 @@ Playwright Panel suite.
   section pages?
 - One shared `default` blueprint for all levels, or level-specific blueprints
   to control available blocks and the depth?
-- Should the Pages view become a tree, or stay the flat overview?
+- Should the dashboard page list become a tree, or stay the flat overview?
 - Is the tree plugin's UX worth a runtime-generated Panel bundle and a
   single-maintainer dependency?
