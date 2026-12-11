@@ -9,7 +9,7 @@ icon: pin
 # entries), so removing it would orphan that list. If it is ever lost,
 # re-run the seed commands — the slug is forced to `offices`.
 create:
-  status: unlisted
+  status: listed
   slug: offices
 
 options:

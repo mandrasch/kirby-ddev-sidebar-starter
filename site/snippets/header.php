@@ -77,7 +77,7 @@
             <?= snippet('navigation', ['children' => $navigation, 'id' => 'site-menu']) ?>
           <?php else: ?>
             <?php // fallback until the navigation field is filled in the Panel:
-                  // all listed top-level pages (minus Home) plus the unlisted blog channel ?>
+                  // all listed top-level pages (minus Home) ?>
             <ul id="site-menu" class="flex flex-col gap-1 px-6 py-6 text-sm text-body md:flex-row md:items-center md:gap-5 md:p-0">
               <?php foreach ($site->children()->listed()->filter(fn ($item) => $item->isHomePage() === false) as $item): ?>
                 <li>
@@ -89,16 +89,6 @@
                   </a>
                 </li>
               <?php endforeach ?>
-              <?php if ($blog = page('blog')): ?>
-                <li>
-                  <a
-                    href="<?= $blog->url() ?>"
-                    class="block w-full cursor-pointer rounded py-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none md:w-auto md:py-0"
-                    <?= $blog->isOpen() ? 'aria-current="page"' : '' ?>>
-                    <?= $blog->title()->esc() ?>
-                  </a>
-                </li>
-              <?php endif ?>
             </ul>
           <?php endif ?>
         </nav>

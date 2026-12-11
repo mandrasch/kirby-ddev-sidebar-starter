@@ -9,7 +9,7 @@ icon: box
 # entries), so removing it would orphan that list. If it is ever lost,
 # re-run the seed commands — the slug is forced to `projects`.
 create:
-  status: unlisted
+  status: listed
   slug: projects
 
 options:

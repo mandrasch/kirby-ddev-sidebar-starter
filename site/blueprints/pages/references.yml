@@ -9,7 +9,7 @@ icon: bookmark
 # them as entries), so removing it would orphan that list. If it is
 # ever lost, re-run the seed commands — the slug is forced to `references`.
 create:
-  status: unlisted
+  status: listed
   slug: references
 
 options:

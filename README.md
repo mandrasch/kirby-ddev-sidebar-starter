@@ -101,12 +101,12 @@ The environment files and the checkout-derived project URL are explained in [Beh
 
 ```bash
 mkdir -p data/storage/content/0_home && printf 'Title: Home\n\n----\n\nUuid: home\n' > data/storage/content/0_home/home.txt
-mkdir -p data/storage/content/blog && printf 'Title: Blog\n\n----\n\nUuid: blog\n' > data/storage/content/blog/blog.txt
+mkdir -p data/storage/content/1_blog && printf 'Title: Blog\n\n----\n\nUuid: blog\n' > data/storage/content/1_blog/blog.txt
 mkdir -p data/storage/content/error && printf 'Title: Page not found\n\n----\n\nUuid: error\n\n----\n\nText: The requested page could not be found.\n' > data/storage/content/error/error.txt
-mkdir -p data/storage/content/projects && printf 'Title: Projects\n\n----\n\nUuid: projects\n' > data/storage/content/projects/projects.txt
-mkdir -p data/storage/content/references && printf 'Title: References\n\n----\n\nUuid: references\n' > data/storage/content/references/references.txt
-mkdir -p data/storage/content/offices && printf 'Title: Offices\n\n----\n\nUuid: offices\n' > data/storage/content/offices/offices.txt
-mkdir -p data/storage/content/products && printf 'Title: Products\n\n----\n\nUuid: products\n' > data/storage/content/products/products.txt
+mkdir -p data/storage/content/2_projects && printf 'Title: Projects\n\n----\n\nUuid: projects\n' > data/storage/content/2_projects/projects.txt
+mkdir -p data/storage/content/3_references && printf 'Title: References\n\n----\n\nUuid: references\n' > data/storage/content/3_references/references.txt
+mkdir -p data/storage/content/4_offices && printf 'Title: Offices\n\n----\n\nUuid: offices\n' > data/storage/content/4_offices/offices.txt
+mkdir -p data/storage/content/5_products && printf 'Title: Products\n\n----\n\nUuid: products\n' > data/storage/content/5_products/products.txt
 ```
 
 This is explained in [Behind the quick start](#behind-the-quick-start).
@@ -149,7 +149,7 @@ This will open https://kirby-ddev-sidebar-starter.ddev.site in your browser. Hav
 - **Content is not in Git.** The repository ships blueprints, templates and snippets, but no content — it lives on the server and is excluded from Git. A fresh clone or first deployment therefore has the `home` and `blog` blueprints but none of the pages they describe.
 - **The Panel depends on them.** The Dashboard's content pagelists resolve the seeded channel pages as their parent (`parent: page("blog")`, `page("projects")`, …) — without those pages the lists have no target and no entries can be created. The channel pages keep their own views with the Drafts / In Review / Published lists.
 - **Seeding is the content step the blueprint cannot do.** A handful of filesystem writes create the pages before the first Panel visit — no PHP, no DDEV, idempotent — the same approach as the [Kirby Baukasten](https://github.com/tobimori/kirby-baukasten) template, identical locally and over SSH on first deployment.
-- **The file layout carries what the blueprint cannot.** `0_home/` sets the Home page's sort position, the bare `blog/`, `error/`, `projects/`, `references/`, `offices/` and `products/` folders create those pages as unlisted, the file names (`home.txt`/`blog.txt`/…) select the template, and the literal UUIDs keep references stable. Without the error page, Kirby answers 404s with a plain-text exception message instead of the site layout.
+- **The file layout carries what the blueprint cannot.** `0_home/` sets the Home page's sort position; the numbered `1_blog/`, `2_projects/`, `3_references/`, `4_offices/` and `5_products/` folders create the channel pages as **listed** in the intended order, so they are indexable by default and appear in `listed()` collections. The bare `error/` folder stays unlisted. The file names (`home.txt`/`blog.txt`/…) select the template, and the literal UUIDs keep references stable. Without the error page, Kirby answers 404s with a plain-text exception message instead of the site layout.
 
 ### Fresh install test
 
@@ -161,12 +161,12 @@ mkdir "$DIR" && cd "$DIR" && \
 git clone --depth 1 https://github.com/mandrasch/kirby-ddev-sidebar-starter.git . && \
 cp .env.local.example .env && \
 mkdir -p data/storage/content/0_home && printf 'Title: Home\n\n----\n\nUuid: home\n' > data/storage/content/0_home/home.txt && \
-mkdir -p data/storage/content/blog && printf 'Title: Blog\n\n----\n\nUuid: blog\n' > data/storage/content/blog/blog.txt && \
+mkdir -p data/storage/content/1_blog && printf 'Title: Blog\n\n----\n\nUuid: blog\n' > data/storage/content/1_blog/blog.txt && \
 mkdir -p data/storage/content/error && printf 'Title: Page not found\n\n----\n\nUuid: error\n\n----\n\nText: The requested page could not be found.\n' > data/storage/content/error/error.txt && \
-mkdir -p data/storage/content/projects && printf 'Title: Projects\n\n----\n\nUuid: projects\n' > data/storage/content/projects/projects.txt && \
-mkdir -p data/storage/content/references && printf 'Title: References\n\n----\n\nUuid: references\n' > data/storage/content/references/references.txt && \
-mkdir -p data/storage/content/offices && printf 'Title: Offices\n\n----\n\nUuid: offices\n' > data/storage/content/offices/offices.txt && \
-mkdir -p data/storage/content/products && printf 'Title: Products\n\n----\n\nUuid: products\n' > data/storage/content/products/products.txt && \
+mkdir -p data/storage/content/2_projects && printf 'Title: Projects\n\n----\n\nUuid: projects\n' > data/storage/content/2_projects/projects.txt && \
+mkdir -p data/storage/content/3_references && printf 'Title: References\n\n----\n\nUuid: references\n' > data/storage/content/3_references/references.txt && \
+mkdir -p data/storage/content/4_offices && printf 'Title: Offices\n\n----\n\nUuid: offices\n' > data/storage/content/4_offices/offices.txt && \
+mkdir -p data/storage/content/5_products && printf 'Title: Products\n\n----\n\nUuid: products\n' > data/storage/content/5_products/products.txt && \
 ddev start -y && \
 ddev composer install && \
 ddev npm install && \

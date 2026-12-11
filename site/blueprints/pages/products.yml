@@ -9,7 +9,7 @@ icon: cart
 # entries), so removing it would orphan that list. If it is ever lost,
 # re-run the seed commands — the slug is forced to `products`.
 create:
-  status: unlisted
+  status: listed
   slug: products
 
 options:

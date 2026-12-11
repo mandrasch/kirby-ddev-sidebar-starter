@@ -149,6 +149,12 @@ but new and edited blueprints MUST use the v6 format.
   pages") before the first Panel visit — locally and, identically, on the
   server's first deployment via SSH. The commands are blueprint-coupled; see
   the sync rule in section 6.
+- The five channel pages are seeded as **listed** (numbered folders
+  `1_blog`, `2_projects`, `3_references`, `4_offices`, `5_products`), so
+  they are indexable by default through the SEO plugin and included in
+  `listed()` collections. The `error` page stays unlisted (bare folder).
+  Renumbering or unlisting them requires updating the README seed commands
+  and the header fallback, which simply lists `listed()` top-level pages.
 - Deletion of the channel pages is locked for everyone
   (`options.delete: false`): the Dashboard pagelists, the frontend channel
   index and the blog's recent-posts block resolve them as parent, so
