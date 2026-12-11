@@ -13,6 +13,18 @@ fields:
   files:
     extends: fields/files
 
+  # Recursive subpages: every Default page can have children and
+  # grandchildren. The field lists the current page's children and offers
+  # creating another Default page. Channel pages (Blog, Projects, …) keep
+  # their own blueprints and stay flat.
+  subpages:
+    type: pagelist
+    label: Subpages
+    blueprints: default
+    status: all
+    create: default
+    empty: No subpages yet
+
 tabs:
   content:
     label: Content
@@ -25,4 +37,12 @@ tabs:
         width: 1/3
         fields:
           - files
+  subpages:
+    label: Subpages
+    icon: layers
+    columns:
+      main:
+        width: 1/1
+        fields:
+          - subpages
   seo: seo

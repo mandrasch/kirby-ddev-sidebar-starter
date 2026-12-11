@@ -48,22 +48,93 @@ fields:
     extends: fields/products
     parent: page("products")
 
-  # Editable frontend navigation (chrisbeluga/kirby-navigation). Each
-  # item is either a page or a custom URL; drag & drop reorders the
-  # items, indenting an item puts it in a submenu (levels: 2). Items
-  # with children expand as a button; their own page becomes the first
-  # "Overview" link inside the submenu. The value is stored in site.txt —
-  # when it is empty, header.php falls back to the automatic list of
-  # top-level pages.
-  navigation:
-    type: navigation
+  # The main navigation has no editable field: it follows the page tree.
+  # Listed top-level pages are the header items; their listed Default
+  # subpages form the dropdown (see site/snippets/main-navigation.php).
+  # Ordering is the page sort order (drag in the Dashboard pages list and
+  # in each page's Subpages list). The editable menus below are the two
+  # utility navigations that are not part of the page tree.
+  navigationInfo:
+    type: info
     label: Main navigation
-    levels: 2
+    text: >-
+      The main navigation follows the page tree: listed top-level pages appear
+      in the header, their listed Default subpages in the dropdown. Unlisted
+      pages are hidden and, with the SEO plugin defaults, noindex.
+
+  # Top bar navigation: the utility bar above the header (see
+  # site/snippets/meta-navigation.php). Entries can point at a page
+  # (stored as a UUID and resolved on output), an external URL, an email
+  # address or a phone number. The icon and style are presentation-only.
+  metaNavigation:
+    type: structure
+    label: Top bar navigation
     help: >-
-      Drag items to reorder and indent an item to move it into a submenu.
-      An item with children expands as a button; if it links to a page, that
-      page is listed first as "Overview" inside the submenu. For a heading
-      without its own page, add a custom link with "#" as the URL.
+      Utility links shown above the main navigation. Use page links for
+      internal pages (they survive slug changes) and URL, email or tel for
+      external targets.
+    fields:
+      label:
+        type: text
+        label: Label
+        required: true
+      link:
+        type: link
+        label: Link
+        required: true
+        options:
+          - page
+          - url
+          - tel
+          - email
+      icon:
+        type: select
+        label: Icon
+        default: none
+        options:
+          none: None
+          phone: Phone
+          heart: Heart
+          login: Login
+      style:
+        type: select
+        label: Style
+        default: link
+        options:
+          link: Link
+          button: Button
+      target:
+        type: toggle
+        label: Open in a new tab
+        default: false
+
+  # Bottom navigation: the utility links in the footer (see
+  # site/snippets/footer-navigation.php). Page links are stored as UUIDs
+  # and survive slug changes, exactly like the top bar entries.
+  footerNavigation:
+    type: structure
+    label: Bottom navigation
+    help: >-
+      Footer links such as contact, legal notes or the sitemap. Use page
+      links for internal pages; URL, email and tel cover external targets.
+    fields:
+      label:
+        type: text
+        label: Label
+        required: true
+      link:
+        type: link
+        label: Link
+        required: true
+        options:
+          - page
+          - url
+          - email
+          - tel
+      target:
+        type: toggle
+        label: Open in a new tab
+        default: false
 
 tabs:
   # The first tab of the site view (/panel/site, "Dashboard" in the
@@ -87,9 +158,9 @@ tabs:
           - references
           - offices
           - products
-  # Editable frontend navigation: the `navigation` field above
-  # (admin-only — editors are read-only on the site model, see
-  # site/blueprints/users/editor.yml).
+  # The two editable utility navigations plus a hint that the main
+  # navigation follows the page tree (admin-only — editors are read-only
+  # on the site model, see site/blueprints/users/editor.yml).
   navigation:
     label: Navigation
     icon: menu
@@ -97,7 +168,9 @@ tabs:
       main:
         width: 1/1
         fields:
-          - navigation
+          - navigationInfo
+          - metaNavigation
+          - footerNavigation
   # Site-level settings: the site title.
   settings:
     label: Settings

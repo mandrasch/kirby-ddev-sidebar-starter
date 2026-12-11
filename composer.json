@@ -32,7 +32,6 @@
 		"sylvainjule/backups": "^2.0",
 		"bnomei/kirby-janitor": "^6.0",
 		"getkirby/staticache": "^3.0",
-		"belugadigital/kirby-navigation": "^6.0",
 		"tobimori/kirby-dreamform": "^3.0@beta"
 	},
 	"config": {

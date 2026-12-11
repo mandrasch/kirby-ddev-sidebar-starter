@@ -1,5 +1,7 @@
   </main>
   <footer class="border-t border-line">
+    <?php // Editable bottom navigation from Dashboard → Navigation. ?>
+    <?= snippet('footer-navigation') ?>
   	<div class="mx-auto max-w-4xl px-6 py-6 text-sm text-muted">
   		© <?= date('Y') ?> <?= $site->title()->or('Site')->esc() ?> ·
   		Made with Kirby CMS, based on

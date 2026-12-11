@@ -7,4 +7,6 @@
   </div>
 </article>
 
+<?php snippet('subpages') ?>
+
 <?php snippet('footer') ?>

@@ -104,6 +104,14 @@ but new and edited blueprints MUST use the v6 format.
 - Sorting MUST match: the `sortBy` of a `pagelist` (e.g. the blog lists in
   `site/blueprints/pages/blog.yml`) and the frontend sort MUST use the same
   key and direction.
+- Generic **Default** pages are recursive: `site/blueprints/pages/default.yml`
+  holds the `subpages` pagelist (`blueprints: default`, `status: all`, creates
+  `default`) and `site/templates/default.php` renders it via
+  `site/snippets/subpages.php`. Every child page gets its own Subpages tab.
+  Channel blueprints stay flat and MUST NOT gain a subpages list. The header
+  navigation currently renders only two levels — listed top-level pages and
+  their direct listed Default subpages; deeper pages are reachable through
+  the Subpages lists.
 - The required-pages seed commands in the README's install instructions
   mirror the blueprints. Whenever a required page's slug, template, intended
   status or the set of required pages itself changes in a blueprint, the
@@ -124,10 +132,25 @@ but new and edited blueprints MUST use the v6 format.
   title in `site/blueprints/site.yml` and is the single site entry in the
   sidebar. Its first tab **Dashboard** holds the pages overview (the
   `pages` pagelist field) plus one pagelist per content type: Blog posts,
-  Projects, References, Offices, Products. The **Navigation** (editable
-  frontend menu), **Settings** (site title) and the SEO plugin tab follow.
-  The Navigation tab is admin-only: editors are read-only on the site
-  model (`site.update: false`).
+  Projects, References, Offices, Products. The **Navigation** (top bar and
+  bottom navigation), **Settings** (site title) and the SEO plugin tab
+  follow. The Navigation tab is admin-only: editors are read-only on the
+  site model (`site.update: false`).
+- The **main navigation has no editable field**: it follows the page tree.
+  Listed top-level pages are the header items; their listed direct children
+  with the `default` template form the dropdown. Ordering is the page sort
+  order (Dashboard pages list and each page's Subpages list). The
+  **Navigation** tab holds `navigationInfo` (an info field explaining the
+  tree), `metaNavigation` for the top utility bar (page/URL/email/tel links,
+  optional icon and button style) and `footerNavigation` for the footer
+  links. Do not reintroduce a navigation field or the
+  `belugadigital/kirby-navigation` plugin.
+- Page status drives both the menu and indexability: unlisted pages are
+  hidden from `listed()` collections and the main menu, and `tobimori/seo`
+  marks them `noindex` by default (`robots.followPageStatus`). Drafts are
+  not routable. Content pages MUST be created below the listed public
+  top-level pages and set to **listed** to be indexable and appear in the
+  menu. Utility pages belong in the top bar or bottom navigation.
 - The content pagelists set only `parent: page("<slug>")` in `site.yml`;
   their shared definitions in `site/blueprints/fields/` stay
   context-free. The parent slugs MUST match the required pages seeded via
@@ -154,7 +177,7 @@ but new and edited blueprints MUST use the v6 format.
   they are indexable by default through the SEO plugin and included in
   `listed()` collections. The `error` page stays unlisted (bare folder).
   Renumbering or unlisting them requires updating the README seed commands
-  and the header fallback, which simply lists `listed()` top-level pages.
+  and the main navigation, which simply lists `listed()` top-level pages.
 - Deletion of the channel pages is locked for everyone
   (`options.delete: false`): the Dashboard pagelists, the frontend channel
   index and the blog's recent-posts block resolve them as parent, so
@@ -178,6 +201,9 @@ but new and edited blueprints MUST use the v6 format.
 - [ ] interactive block types have a `data-block="<type>"` root and a matching `src/blocks/<type>.ts`
 - [ ] no custom Panel view controllers or menu renames; the Forms entry uses `Menu::forms()`
 - [ ] `site.yml` content pagelist parents match the seeded channel slugs
+- [ ] main navigation derives from `listed()` pages; no navigation field/plugin; top bar and bottom nav are structures
+- [ ] recursive `subpages` field rendered; channel blueprints have no subpages; header navigation stays at two levels
+- [ ] README documents that indexable content pages must be listed and below the public top-level pages
 - [ ] Panel `sortBy` equals frontend sort
 - [ ] README seed commands match the required-page blueprints
 - [ ] no content, accounts, runtime, license, media or vendor files committed

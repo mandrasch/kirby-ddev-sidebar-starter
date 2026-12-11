@@ -1,26 +1,27 @@
 <?php
 
 /**
- * Markup for the editable navigation (site/blueprints/site.yml, field
- * `navigation`). This overrides the snippet of the same name shipped by
- * the chrisbeluga/kirby-navigation plugin, so `toNavigationMarkup()`
- * and direct snippet calls both use the Tailwind markup below.
+ * Markup for a nested navigation list. The header builds the items from the
+ * page tree in site/snippets/main-navigation.php; the snippet is generic
+ * enough for any list with url/text/attributes/children.
  *
- * @var array $children Nested items from $site->navigation()->toNavigationArray()
+ * @var array $children Nested items with url, text, attributes and children
  * @var int|null $depth Nesting level of the items (1 = top level)
  * @var string|null $id Id for the rendered <ul>; the header passes
  *                     `site-menu` for the top level and submenu buttons
  *                     reference the nested lists via aria-controls
  * @var string|null $prefix Prefix for the ids of nested lists
  *
- * The markup supports one dropdown level (`levels: 2` in site.yml).
+ * The markup supports nested lists. The header currently supplies one
+ * subpage level (see site/snippets/main-navigation.php).
  * Deeper levels reuse the same disclosure buttons and positioning.
  *
  * Items with children are a single disclosure button (WAI-ARIA APG
  * Disclosure Navigation Menu): the whole title plus chevron expands the
  * submenu, there is no separate parent link. When such an item points at a
- * real URL, that page is added as the first "Overview" link inside the
- * submenu. src/index.css derives the panel's visibility from the
+ * real URL, that page is added as the first link inside the submenu,
+ * labelled with the item's text (usually the page title). src/index.css
+ * derives the panel's visibility from the
  * aria-expanded state, src/lib/nav.ts handles Escape, focus and the mobile
  * panel. The `#` URL is a CMS-only placeholder for a heading without its own
  * page and is never rendered as a link.
@@ -40,8 +41,7 @@ if (isset($children['multilang'])) {
 $depth  ??= 1;
 $id     ??= '';
 // A prefix derived from the items keeps nested ids unique when more than one
-// navigation is rendered on the same page (e.g. header plus toNavigationMarkup()
-// in a template) and stable between requests.
+// navigation is rendered on the same page and stable between requests.
 $prefix ??= 'submenu' . substr(md5(serialize($children)), 0, 6);
 
 // top level: a row from md up, a column inside the mobile panel
@@ -75,12 +75,10 @@ $itemIndex = 0;
 				}
 			}
 
-			$overviewAttributes['aria-label'] = 'Overview: ' . ($item['text'] ?? '');
-
 			array_unshift($submenuItems, [
 				'url'        => $url,
 				'anchor'     => $item['anchor'] ?? '',
-				'text'       => 'Overview',
+				'text'       => $item['text'] ?? 'Overview',
 				'attributes' => $overviewAttributes,
 				'children'   => [],
 			]);

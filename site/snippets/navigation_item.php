@@ -1,8 +1,7 @@
 <?php
 
 /**
- * One link of the editable navigation. Overrides the snippet of the same
- * name from the chrisbeluga/kirby-navigation plugin.
+ * One link of the navigation, used by site/snippets/navigation.php.
  *
  * @var string $url
  * @var string $text

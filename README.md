@@ -37,6 +37,7 @@ A Kirby CMS v6 starter based on the official [getkirby/composerkit](https://gith
   - [Reset the repo](#reset-the-repo)
   - [Panel](#panel)
   - [Navigation](#navigation)
+  - [Nested pages](#nested-pages)
   - [Frontend: Vite + Tailwind CSS within DDEV](#frontend-vite--tailwind-css-within-ddev)
   - [Caching](#caching)
 - [Plugins](#plugins)
@@ -54,7 +55,8 @@ A Kirby CMS v6 starter based on the official [getkirby/composerkit](https://gith
 ## Features
 
 - **Core Panel with a content dashboard** — the Panel uses Kirby's own views: a single **Dashboard** entry opens `/panel/site`, whose first tab lists the top-level pages plus Blog posts, Projects, References, Offices and Products as pagelists; **Navigation**, **Settings** and **Metadata & SEO** follow. No custom Panel views, no renamed or extra menu entries. The earlier sidebar PoC is preserved as the git tag `sidebar-menu-poc`; it was dropped because extending the `@unstable` Panel view controllers required a full Panel regression test after every CMS update. See [Panel](#panel).
-- **Editable navigation with a collapsible mobile menu** — a **Navigation** tab in the Dashboard view (`chrisbeluga/kirby-navigation`): page or custom-URL items, drag & drop sorting and one submenu level. Parents with children are disclosure buttons with an automatic **Overview** link; below `md` the header opens a full-screen keyboard-accessible **Menu** panel. Until the field is filled, the header falls back to the listed top-level pages. Admin-only, because editors are read-only on the site model. See [Navigation](#navigation).
+- **Tree-driven main navigation plus editable top bar and bottom navigation** — the main menu is generated from the page tree: listed top-level pages appear in the header, their listed **Default** subpages in the dropdown; order comes from dragging in the Pages and Subpages lists. A `metaNavigation` structure fills the top utility bar (infotelephone, login, contact, donation), and `footerNavigation` fills the footer links. Parents with children are disclosure buttons; below `md` the header opens a full-screen keyboard-accessible **Menu** panel. The two utility menus are admin-only, because editors are read-only on the site model. See [Navigation](#navigation).
+- **Recursive subpages** — generic **Default** pages nest to any depth through the **Subpages** tab; each page lists its direct children on the frontend, and the header renders the listed top-level pages plus their direct subpages. Channel pages stay flat. See [Nested pages](#nested-pages).
 - **Blog and channel pages** — blog posts with author, date and tags, plus Projects, References, Offices and Products as their own Panel views with Drafts / In Review / Published lists.
 - **Forms and submissions in the Panel** — `tobimori/kirby-dreamform` builds contact and multi-step forms in a layout builder, covers spam protection and follow-up actions (email, webhook, newsletter) and stores submissions; own **Forms** menu entry via the plugin's `Menu::forms()` helper. Paid for production sites and currently on the plugin's Kirby 6 beta line, see [Forms (DreamForm)](#forms-dreamform).
 - **Blocks-based page content with a tiny TypeScript runtime** — Kirby blueprints and snippets plus a `data-block` registry that lazy-loads `src/blocks/*.ts`. Includes a hero, image/text sections, latest blog posts, a PhotoSwipe image gallery and a removable Svelte island example. No Alpine.js or htmx.
@@ -141,7 +143,7 @@ This will open https://kirby-ddev-sidebar-starter.ddev.site in your browser. Hav
 
 **No seeding needed for roles.** The `editor` role exists automatically — every file in `site/blueprints/users/*.yml` registers a role. Users themselves are created in the Panel: the first one becomes the admin, an editor can be added afterwards (Users area → Add).
 
-**Creation rights.** Both admins and editors can create generic **Default** pages from the Dashboard's pages list (`/panel/site`). The required **Home**, **Blog**, **Error**, **Projects**, **References**, **Offices** and **Products** pages are never created in the Panel: they are seeded with the commands in [Create the required pages](#2-create-the-required-pages), and recovery means re-running them (locally or via SSH on the server). The channel pages (**Blog**, **Projects**, **References**, **Offices** and **Products**) themselves stay locked (creation admin-only as defense in depth, deletion locked for everyone).
+**Creation rights.** Both admins and editors can create generic **Default** pages from the Dashboard's pages list (`/panel/site`) and nest them through each page's **Subpages** tab. The required **Home**, **Blog**, **Error**, **Projects**, **References**, **Offices** and **Products** pages are never created in the Panel: they are seeded with the commands in [Create the required pages](#2-create-the-required-pages), and recovery means re-running them (locally or via SSH on the server). The channel pages (**Blog**, **Projects**, **References**, **Offices** and **Products**) themselves stay locked (creation admin-only as defense in depth, deletion locked for everyone).
 
 **Why do I need to create required pages on first install/deploy?**
 
@@ -248,13 +250,46 @@ The starter previously shipped a small `mandrasch/panel-views` plugin that split
 
 ### Navigation
 
-The header menu is edited in **Dashboard → Navigation** (admins only; editors are read-only on the site model). It is stored in `site.txt`; until the field is filled, the header falls back to the listed top-level pages.
+The **main navigation is generated from the page tree**; there is no separate main-menu field. The two utility navigations that are not part of the tree are edited in **Dashboard → Navigation** (admins only; editors are read-only on the site model).
 
-- Drag items to sort them, indent an item to move it into a submenu (one level, `levels: 2`). Items can be Kirby pages or custom URLs.
-- An item **with children** renders as one button — title plus chevron — and is not a link. If it points at a page, that page is added as the first **Overview** link inside the submenu.
-- For a heading without its own page, add a custom link with `#` as the URL. It becomes a submenu-only button; the placeholder is never rendered as a link.
+**Main navigation.**
+
+- Listed top-level pages (minus Home) are the header items, in page sort order. Drag them in the Dashboard pages list to reorder.
+- Their listed direct children with the **Default** template form the dropdown, in the order of each page's **Subpages** list.
+- Channel entries (blog posts, projects, references, offices, products) use their own templates and never appear in the dropdown.
+- An item **with children** renders as one button — title plus chevron — and is not a link. The page itself is added as the first link inside the submenu, labelled with the title.
+- **Current limitation:** the header renders two levels — the listed top-level pages and their direct subpages. Deeper pages are reachable through each page's Subpages list; recursive header navigation is a follow-up.
 - The submenu opens on click/tap (never hover). `Escape` or moving focus out of the header closes it. Below the `md` breakpoint the same navigation opens as a full-screen panel below the header, with the page behind scroll-locked; without JavaScript the buttons stay hidden and all links remain visible.
-- The markup lives in `site/snippets/navigation.php` (it overrides the plugin snippet) and is used by the header and by `toNavigationMarkup()`.
+
+**Status and indexability.** The page status drives both the menu and the SEO defaults:
+
+- **Listed** pages appear in the main menu (top level) and, when they are Default pages, in their parent's dropdown. They are indexable when the SEO plugin's robots settings allow it.
+- **Unlisted** pages are reachable by URL but hidden from `listed()` collections and the main menu. `tobimori/seo` marks them **`noindex`** by default (`robots.followPageStatus`), so they are also excluded from the sitemap.
+- **Drafts** have no public URL.
+- By default, create all content pages **below the listed public top-level pages** (for example `/als-erste-studieren/studienfinanzierung`) and set each page to **listed**. Only listed pages are indexable and appear in the main menu. Use the top bar or bottom navigation for utility pages (contact, legal, events) that should not be in the main menu.
+
+**Top bar navigation.** The `metaNavigation` structure fills the utility bar above the main navigation. Each entry has a label, a link (page, URL, email or tel), an optional icon (phone, heart, login) and a link/button style. Internal page links are stored as UUIDs and survive slug changes. The bar is not rendered while the field is empty.
+
+**Bottom navigation.** The `footerNavigation` structure fills the links above the copyright row in the footer. Each entry has a label, a link (page, URL, email or tel) and an optional new-tab toggle. Page links are stored as UUIDs, like the top bar.
+
+The markup lives in `site/snippets/main-navigation.php`, `site/snippets/meta-navigation.php`, `site/snippets/footer-navigation.php` and `site/snippets/navigation.php`.
+
+### Nested pages
+
+Generic **Default** pages nest to any depth. Create a page, open it, switch to **Subpages** and create the next level; the child page gets its own Subpages tab. URLs follow the tree:
+
+```text
+/als-erste-studieren
+/als-erste-studieren/studienfinanzierung
+```
+
+- `site/blueprints/pages/default.yml` holds the recursive `subpages` pagelist (`status: all`, creates `default`). `site/templates/default.php` renders the listed children as links via `site/snippets/subpages.php`; every child page lists its own children again.
+- The Panel order (drag & drop in the Subpages list) is the order on the frontend and in the header submenu.
+- Channel pages (Blog, Projects, References, Offices, Products) stay flat; their entries are not subpages.
+- The header navigation currently renders two levels (listed top-level pages plus direct subpages). Deeper pages remain reachable through the Subpages lists.
+- **Indexability:** create content pages below the listed public top-level pages and set them to **listed**. `tobimori/seo` marks unlisted pages `noindex` by default (`robots.followPageStatus`), so unlisted pages do not appear in the main menu or the sitemap.
+- Slugs are generated from the title and can be edited before saving. German titles do not always produce the desired URL: set `Als Erste:r studieren` to `als-erste-studieren` and `Über uns` to `ueber-uns` manually.
+- The four section pages are content, not required pages: create them in the Panel. The seed commands in [Create the required pages](#2-create-the-required-pages) only cover the required pages.
 
 ### Frontend: Vite + Tailwind CSS within DDEV
 
@@ -380,7 +415,6 @@ The cache is switched by a single environment variable (`site/config/config.php`
 | [`arnoson/kirby-vite`](https://plugins.getkirby.com/arnoson/kirby-vite) — Vite                       | `vite()` helper, dev server, manifest assets                                                                                                                                                                      | Composer; see [Frontend](#frontend-vite--tailwind-css-within-ddev)                                                                                                                             |
 | [`tobimori/kirby-seo`](https://plugins.getkirby.com/tobimori/seo) — SEO                              | Meta, Open Graph, JSON-LD, SEO tab on `home`, `default`, `blog`, `blog-post`                                                                                                                                      | Paid for public servers; license in `data/storage/.tm-licenses` (ignored); canonical base from the site URL (`DDEV_PRIMARY_URL` in DDEV, `APP_URL` on servers); currently pinned to `^3.0@rc`  |
 | [`tobimori/kirby-dreamform`](https://plugins.getkirby.com/tobimori/dreamform) — Forms                | Panel form builder: multi-step forms, guards (honeypot, CSRF, captcha, rate limit) and actions (email, webhook, CRM/newsletter), stored submissions, own **Forms** menu entry via `Menu::forms()`                                  | Paid for public servers; license in `data/storage/.tm-licenses` (ignored); **Kirby 6 needs the `^3.0@beta` line**; needs `DREAMFORM_SECRET`; see [Forms (DreamForm)](#forms-dreamform)         |
-| [`belugadigital/kirby-navigation`](https://plugins.getkirby.com/chrisbeluga/navigation) — Navigation | Editable frontend menu: page or custom-URL items, drag & drop sorting, one dropdown level (`levels: 2`)                                                                                                           | Composer (`chrisbeluga/kirby-navigation`, installed as `site/plugins/kirby-navigation`); **Navigation** tab in the Dashboard view (admin-only); empty field falls back to the listed pages          |
 | [`distantnative/retour-for-kirby`](https://plugins.getkirby.com/distantnative/retour) — Redirects    | Retour area: redirect rules + 404 log                                                                                                                                                                             | `site/config/retour.yml` is server-owned (ignored, excluded from deploys)                                                                                                                      |
 | [`sylvainjule/backups`](https://plugins.getkirby.com/sylvainjule/backups) — Backups                  | Backups area: create, download, delete ZIPs                                                                                                                                                                       | Archives in `data/storage/backups/` (excluded from deploys); temp downloads in `public/assets/backups-temp/`                                                                                   |
 | [`bnomei/kirby-janitor`](https://plugins.getkirby.com/bnomei/janitor) — Janitor                      | Backup engine and `janitor` field type                                                                                                                                                                            | Required by Backups; `getkirby/cli` is a direct (non-dev) dependency of this project for that reason                                                                                           |
@@ -504,7 +538,6 @@ ddev composer create-project getkirby/composerkit .
 ddev composer require arnoson/kirby-vite vlucas/phpdotenv
 ddev composer require getkirby/cli
 ddev composer require getkirby/staticache:^3.0
-ddev composer require belugadigital/kirby-navigation:^6.0
 ddev composer require tobimori/kirby-seo:^3.0@rc distantnative/retour-for-kirby \
   sylvainjule/backups bnomei/kirby-janitor gearsdigital/periscope-for-kirby \
   johannschopplich/kirbylog

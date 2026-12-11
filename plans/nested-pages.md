@@ -1,8 +1,33 @@
 # Nested pages (arbitrary depth)
 
-Status: **needs evaluation** — not scheduled. The blueprint pattern below is
-expected to work, but the Panel tree plugin and the interaction with the rest
-of this starter still need a decision.
+Status: **implemented (2026-12-11)** — recursive Default pages, a recursive
+frontend list and the navigation integration are in place. The header
+navigation deliberately renders only the listed top-level pages plus their
+direct subpages; deeper pages are reached through each page's Subpages list.
+The Panel tree plugin was evaluated and not adopted.
+
+## Decision (implemented)
+
+- **Content model:** the shared `default` blueprint gains a recursive
+  `subpages` pagelist (`status: all`, creates `default`) on a new
+  **Subpages** tab. Every Default page can have children and grandchildren;
+  channel blueprints stay flat.
+- **Frontend:** `site/templates/default.php` renders the direct listed
+  children via `site/snippets/subpages.php`. Each child page lists its own
+  children, so the tree is browsable at any depth.
+- **Navigation:** the main navigation follows the page tree. Listed
+  top-level pages are the header items; their listed direct Default children
+  form the dropdown. Ordering is the page sort order. There is no separate
+  main-menu field and no `belugadigital/kirby-navigation` dependency.
+- **Limitation:** the header renders two levels (listed top-level pages +
+  direct subpages). Recursive header navigation/flyouts is a follow-up; the
+  content model already supports arbitrary depth.
+- **Not adopted:** `fendinger/kirby-pagestree-section`. The core pagelist
+  recursion covers the workflow; the plugin remains an option for a future
+  collapsible Panel tree.
+- **Utility navigation:** `metaNavigation` (top bar) and `footerNavigation`
+  (footer) are separate structures in `site.yml`. Neither is part of the
+  page tree; internal links use page UUIDs.
 
 ## References
 
@@ -242,9 +267,11 @@ child blueprint contains a pagelist field. To limit depth:
   Kirby's default parent chain (site crumb > parent > child). Decide whether
   the breadcrumbs need any adjustment and cover nested page cases in the
   automated Panel tests (see ROADMAP).
-- **Navigation:** `belugadigital/kirby-navigation` is configured with
-  `levels: 2`. Deeper nesting either needs a higher level count, a different
-  menu pattern, or stays Panel-only.
+- **Navigation:** the `belugadigital/kirby-navigation` field and plugin were
+  removed during implementation. The main navigation now follows the listed
+  page tree (`site/snippets/main-navigation.php`); `metaNavigation` (top bar)
+  and `footerNavigation` (footer) are separate structures. Deeper nesting
+  could either raise the header depth or stay content-only.
 - **Frontend:** decide which templates render the tree (a recursive snippet
   on a section page, or only a specific template), how deep the menu goes, and
   how nested URLs affect SEO (canonical, breadcrumbs), the static cache and
@@ -298,25 +325,35 @@ and deep navigation clearly pay for the maintenance cost. If adopted, pin a
 version, add it to the Composer dependency review, and cover it in the
 automated Panel tests.
 
-## Implementation sketch (if approved)
+## Implementation (done)
 
-1. Add the recursive `children` pagelist to `default.yml` (and decide about a
-   tree on `site.yml`); verify the v6 blueprint rules and the
-   blueprint ↔ template coverage.
-2. Add the recursive frontend snippet and render it on the intended template;
-   check navigation, SEO, static cache and 404 behaviour.
-3. Optionally evaluate `fendinger/kirby-pagestree-section` in a branch
-   (`composer require`, add the field, test create/move/delete, check assets).
-4. Extend the Playwright suite with nested create/open, Panel URLs
-   (`parent+child+grandchild`), breadcrumbs and frontend rendering.
-5. Update the README (editor workflow, depth limit) and this roadmap entry.
+1. Added the recursive `subpages` pagelist to `default.yml` on a **Subpages**
+   tab; the shared `default` blueprint is used for every level.
+2. Added `site/snippets/subpages.php` and rendered it from
+   `site/templates/default.php`. Channel pages stay flat.
+3. Kept the `fendinger/kirby-pagestree-section` plugin out; the core
+   pagelist recursion covers the workflow.
+4. Repurposed the Dashboard `navigation` field as the main-items selector and
+   added `site/snippets/main-navigation.php` for the automatic Default
+   children. Added the separate `metaNavigation` structure.
+5. Updated the README (Navigation, Nested pages), AGENTS.md and this
+   roadmap entry. Playwright coverage for nested create/open and the
+   navigation is still pending.
 
-## Open questions
+## Resolved questions
 
-- Which pages may have children: every `default` page, or only designated
-  section pages?
-- One shared `default` blueprint for all levels, or level-specific blueprints
-  to control available blocks and the depth?
-- Should the dashboard page list become a tree, or stay the flat overview?
-- Is the tree plugin's UX worth a runtime-generated Panel bundle and a
-  single-maintainer dependency?
+- **Which pages may have children?** Every generic `default` page. Channel
+  pages stay flat.
+- **One blueprint for all levels or level-specific blueprints?** One
+  recursive `default` blueprint.
+- **Tree in the Panel?** No; the Dashboard stays a flat overview and each
+  page carries its own Subpages list. The pagestree plugin remains a future
+  option.
+- **Header depth?** Two levels for now (listed top-level pages + direct
+  subpages); deeper pages are linked from the Subpages lists.
+- **Navigation source?** The listed page tree: listed top-level pages are
+  the items, their listed direct Default children the dropdown. The
+  navigation plugin and its field were removed; `metaNavigation` (top bar)
+  and `footerNavigation` (footer) are separate utility structures.
+- **Tree plugin worth it?** No for now — single-maintainer dependency and
+  runtime-generated assets, while the pagelist workflow is sufficient.

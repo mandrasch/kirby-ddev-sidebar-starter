@@ -42,6 +42,9 @@
     class="absolute -top-full left-4 z-50 rounded-lg bg-page px-4 py-2 text-sm font-medium text-ink shadow-lg ring-2 ring-ink focus:top-4"
   >Skip to content</a>
   <header class="relative z-20 border-b border-line">
+    <?php // Utility links (infotelephone, login, contact, donate) above the
+          // main navigation. The snippet renders nothing while the field is empty. ?>
+    <?= snippet('meta-navigation') ?>
     <div class="mx-auto flex max-w-4xl items-center justify-between gap-6 px-6 py-5">
       <a href="<?= $site->url() ?>" class="text-lg font-semibold tracking-tight">
         <?= $site->title()->or('Site')->esc() ?>
@@ -72,25 +75,10 @@
             </svg>
             <span>Menu</span>
           </button>
-          <?php $navigation = $site->navigation()->isNotEmpty() ? $site->navigation()->toNavigationArray() : [] ?>
-          <?php if ($navigation): ?>
-            <?= snippet('navigation', ['children' => $navigation, 'id' => 'site-menu']) ?>
-          <?php else: ?>
-            <?php // fallback until the navigation field is filled in the Panel:
-                  // all listed top-level pages (minus Home) ?>
-            <ul id="site-menu" class="flex flex-col gap-1 px-6 py-6 text-sm text-body md:flex-row md:items-center md:gap-5 md:p-0">
-              <?php foreach ($site->children()->listed()->filter(fn ($item) => $item->isHomePage() === false) as $item): ?>
-                <li>
-                  <a
-                    href="<?= $item->url() ?>"
-                    class="block w-full cursor-pointer rounded py-2 hover:text-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none md:w-auto md:py-0"
-                    <?= $item->isOpen() ? 'aria-current="page"' : '' ?>>
-                    <?= $item->title()->esc() ?>
-                  </a>
-                </li>
-              <?php endforeach ?>
-            </ul>
-          <?php endif ?>
+          <?php // Main navigation from the page tree: listed top-level
+                // pages plus their listed Default subpages. Deeper levels
+                // stay in the page's Subpages list. ?>
+          <?= snippet('main-navigation') ?>
         </nav>
         <button
           type="button"
