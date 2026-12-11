@@ -17,6 +17,10 @@ fields:
     label: Pages
     parent: site
     status: all
+    # Show the number of published child pages in parentheses, only when
+    # there is at least one. The page method lives in
+    # site/plugins/page-methods (Panel info helper).
+    info: "{{ page.subpageInfo }}"
     create:
       - default
     blueprints:

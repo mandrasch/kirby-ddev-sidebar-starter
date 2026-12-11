@@ -145,6 +145,11 @@ but new and edited blueprints MUST use the v6 format.
   optional icon and button style) and `footerNavigation` for the footer
   links. Do not reintroduce a navigation field or the
   `belugadigital/kirby-navigation` plugin.
+- The pages overview's compact child count comes from the local
+  `site/plugins/page-methods` page method `subpageInfo`. It counts published
+  children and returns `(n)` or an empty string, so the info stays hidden
+  for pages without children. Keep local page methods this small and
+  Panel-info-only.
 - Page status drives both the menu and indexability: unlisted pages are
   hidden from `listed()` collections and the main menu, and `tobimori/seo`
   marks them `noindex` by default (`robots.followPageStatus`). Drafts are
