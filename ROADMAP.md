@@ -27,6 +27,7 @@ Items marked **blocked** wait on an upstream release.
 - [ ] Entry detail pages (e.g. `/blog/hello-world`): decide whether they need a fixed hero as well or if this is predefined in agency projects. If yes, a compact header with cover, title and date/author would replace the current bare title.
 - [ ] Blog posts: maybe add an optional hero image above the title, separate from the current cover image used in listings and below the title.
 - [ ] `blog.php`: filter listed children by the `blog-post` template.
+- [ ] Paginated channel pages (`/offices/page:2`) and the Offices search (`?q=`) canonicalize to `/offices`: `tobimori/seo` builds `Meta::canonicalUrl()` from `$page->url()`, which ignores the request. This is a deliberate consolidation (all detail pages are in `sitemap.xml`); if listing page 2+ should be indexed, add a `components.meta` override that self-canonicalizes `page:n` and appends a "Page n" title suffix — and leaves `?q=` filtered. Revisit when a channel itself needs to rank.
 
 ### Performance
 

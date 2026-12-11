@@ -53,6 +53,10 @@ Icon
 !/data/runtime/logs/.gitkeep
 !/data/runtime/sessions/.gitkeep
 
+# Kirby's default cache root, used by tools that boot an App without the
+# custom roots from public/index.php (e.g. the Vite Kirby plugin on build)
+/site/cache/
+
 # Accounts
 # -------------
 
