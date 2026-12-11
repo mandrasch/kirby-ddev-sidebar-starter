@@ -137,9 +137,9 @@ but new and edited blueprints MUST use the v6 format.
   (`SiteViewController`, `PageViewController`) and overrides `tabs()`,
   `tab()`, `title()`, `props()` and the page view's `breadcrumb()`. That is
   supported plugin API, but their abstract base and the UI objects they
-  return are tagged `@unstable`, and the array shapes are not a BC
-  contract: check both views and a page view after every
-  `composer update getkirby/cms`.
+  return are tagged `@unstable`, and the array shapes are not a
+  backward-compatibility contract: check both views and a page view after
+  every `composer update getkirby/cms`.
   Channel entries do NOT
   link to site views — they link to the channel pages' own Panel views
   (`pages/<slug>`). Do not create a content page just to get a Panel menu
