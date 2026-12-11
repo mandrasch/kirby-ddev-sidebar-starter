@@ -4,14 +4,15 @@ on:
   push:
     branches:
       - main
-    # Docs-only pushes skip the pipeline: README.md and AGENTS.md are
-    # already excluded from rsync (see .rsync-exclude), ROADMAP.md is
+    # Docs-only pushes skip the pipeline: README.md, AGENTS.md and plans/
+    # are already excluded from rsync (see .rsync-exclude), ROADMAP.md is
     # documentation only. Any other changed file in the same push still
     # triggers a deploy. workflow_dispatch runs ignore this filter.
     paths-ignore:
       - README.md
       - ROADMAP.md
       - AGENTS.md
+      - 'plans/**'
   workflow_dispatch:
 
 concurrency:

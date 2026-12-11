@@ -10,6 +10,7 @@
 /.rsync-exclude
 /AGENTS.md
 /README.md
+/plans/
 /node_modules/
 /src/
 /package.json
