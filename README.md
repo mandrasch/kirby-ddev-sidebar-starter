@@ -138,7 +138,9 @@ Keep that list in sync when a form moves to another template. Forms with the CSR
 
 ![Panel: Projects channel](screenshot-projects.png)
 
-![Frontend: Home page](screenshot-frontend.png)
+![Frontend: Home page (dark theme)](screenshot-frontend-dark.png)
+
+![Frontend: Home page (light theme)](screenshot-frontend-light.png)
 
 ## Roadmap
 
