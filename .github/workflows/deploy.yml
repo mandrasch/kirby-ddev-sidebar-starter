@@ -1,18 +1,10 @@
 name: Deploy
 
+# The starter does not deploy itself. This workflow is a working example:
+# add the RSYNC_* secrets, then run it manually (Actions → Deploy → Run
+# workflow). Add a push trigger only when this repository owns a real
+# deployment.
 on:
-  push:
-    branches:
-      - main
-    # Docs-only pushes skip the pipeline: README.md, AGENTS.md and plans/
-    # are already excluded from rsync (see .rsync-exclude), ROADMAP.md is
-    # documentation only. Any other changed file in the same push still
-    # triggers a deploy. workflow_dispatch runs ignore this filter.
-    paths-ignore:
-      - README.md
-      - ROADMAP.md
-      - AGENTS.md
-      - 'plans/**'
   workflow_dispatch:
 
 concurrency:
