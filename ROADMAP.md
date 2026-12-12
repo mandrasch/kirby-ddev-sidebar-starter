@@ -80,6 +80,11 @@ downstream project.
 ### Release readiness
 
 - [ ] Verify deployment works (GitHub action)
+- [ ] Change the demo URL: `https://kirby-ddev-sidebar-starter.mandrasch.eu/`
+  still carries the old name in the domain and server path and serves the
+  five-channel starter. Move it to a neutral domain, update the `RSYNC_PATH`
+  secret and `APP_URL`, deploy the projects-only site, then link the new URL
+  from the README again.
 - [ ] Let reviewers check for best practice
 - [ ] Record a new walkthrough video and screenshots for the projects-only
   starter (the old video and screenshots were removed with the channel trim).
