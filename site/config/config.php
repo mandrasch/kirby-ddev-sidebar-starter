@@ -5,7 +5,8 @@ use tobimori\DreamForm\Support\Menu;
 
 // Load .env values before Kirby parses the configuration.
 // Copy .env.local.example (DDEV) or .env.production.example (server)
-// to .env; an optional .env.local overrides values from .env.
+// to .env; an optional .env.local overrides single values because it is
+// loaded last (the last value wins within one Dotenv load).
 // Based on the Kirby Baukasten setup:
 // https://github.com/tobimori/kirby-baukasten/blob/main/site/config/config.php
 Dotenv::createImmutable(
@@ -108,9 +109,9 @@ return [
     'tobimori.dreamform' => $dreamformOptions,
     // Panel navigation: core only. The site view (`/panel/site`, titled
     // "Dashboard" by site/blueprints/site.yml) is the single site entry;
-    // it lists the top-level pages and the content pagelists, with the
+    // it lists the top-level pages and the Projects pagelist, with the
     // Navigation, Settings and Metadata & SEO tabs next to it. No entry
-    // is renamed and no channel or blog entry is added.
+    // is renamed and no channel entry is added.
     //
     // The one addition is DreamForm's "Forms" entry, declared with the
     // plugin's own `Menu` helper (its documented approach): the helper

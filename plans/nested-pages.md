@@ -39,10 +39,10 @@ The Panel tree plugin was evaluated and not adopted.
 ## Why this is on the roadmap
 
 The starter is flat: the site dashboard lists top-level pages, and only the
-channel pages (Blog, Projects, References, Offices, Products) have children,
-through their fixed entry lists. Editors cannot create a child page under a
-generic page. The related "Sub-pages" roadmap item already anticipated this;
-this plan makes the full recursive case explicit.
+channel page (Projects) has children, through its fixed entry list. Editors
+cannot create a child page under a generic page. The related "Sub-pages"
+roadmap item already anticipated this; this plan makes the full recursive case
+explicit.
 
 ## Draft plan (as provided)
 
@@ -260,9 +260,9 @@ child blueprint contains a pagelist field. To limit depth:
   replace the flat dashboard page list. The same field on `default.yml` would show
   only that page's subtree. Decide whether both are needed (two page-list
   implementations) or whether the dashboard list stays the only tree.
-- **Channel pages stay flat:** do not add a children list to `blog.yml`,
-  `projects.yml` and the other channel blueprints. Their lists are entries,
-  not arbitrary pages.
+- **Channel pages stay flat:** do not add a children list to `projects.yml`
+  and the channel blueprints added later. Their lists are entries, not
+  arbitrary pages.
 - **Panel breadcrumbs:** the Panel is core-only again, so nested pages use
   Kirby's default parent chain (site crumb > parent > child). Decide whether
   the breadcrumbs need any adjustment and cover nested page cases in the

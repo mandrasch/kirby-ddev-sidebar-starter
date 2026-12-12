@@ -20,11 +20,13 @@ There is no root `kirby/` directory. Never add one.
 - Content lives in `data/storage/content/` and MUST NOT be committed to Git.
 - Accounts, runtime files, the license and `public/media/` MUST NOT be
   committed either.
-- The repository ships no demo content. Required pages (Home, Blog, Error,
-  Projects, References, Offices, Products) are seeded with the bash commands
-  documented in the README ("Create the required pages") before the first
-  Panel visit; all other pages are created in the Panel.
+- The repository ships no demo content. Required pages (Home, Projects,
+  Error) are seeded with the bash commands documented in the README
+  ("Create the required pages") before the first Panel visit; all other pages
+  are created in the Panel.
 - Back up production content separately; Git only versions code.
+- The starter ships one worked channel, **Projects**. It is the reference for
+  every additional channel; see the channel rule in section 6.
 
 ## Dependencies and updates
 
@@ -50,6 +52,9 @@ but new and edited blueprints MUST use the v6 format.
   NOT contain field definitions (`type:`, nested `fields:`).
 - Shared fields MUST live in `site/blueprints/fields/<name>.yml` and be pulled
   in with `extends: fields/<name>` or the `name: fields/<name>` shorthand.
+- The channel item fields `date`, `author` and `tags` live in
+  `site/blueprints/fields/entry-*.yml` and are referenced by `project.yml`.
+  Additional channels MUST reuse them instead of repeating the definitions.
 - Fields that appear on more than one model (e.g. the shared `blocks` field in
   `fields/blocks.yml`) MUST NOT be copy-pasted between page blueprints.
 
@@ -89,7 +94,8 @@ but new and edited blueprints MUST use the v6 format.
         - date
   ```
 
-- Wrap fields in `columns` only when a multi-column layout is needed.
+- Wrap fields in `columns` only when a multi-column layout is needed. A tab with
+  one column lists its fields directly.
 
 ### 6. Blueprint, template and snippet must stay in sync
 
@@ -101,8 +107,8 @@ but new and edited blueprints MUST use the v6 format.
 - An interactive block MUST render a root with `data-block="<type>"` and ship a
   matching `src/blocks/<type>.ts` module; the registry lazy-loads it. Static
   blocks need neither.
-- Sorting MUST match: the `sortBy` of a `pagelist` (e.g. the blog lists in
-  `site/blueprints/pages/blog.yml`) and the frontend sort MUST use the same
+- Sorting MUST match: the `sortBy` of a `pagelist` (e.g. the Projects lists in
+  `site/blueprints/pages/projects.yml`) and the frontend sort MUST use the same
   key and direction.
 - Generic **Default** pages are recursive: `site/blueprints/pages/default.yml`
   holds the `subpages` pagelist (`blueprints: default`, `status: all`, creates
@@ -112,11 +118,25 @@ but new and edited blueprints MUST use the v6 format.
   navigation currently renders only two levels — listed top-level pages and
   their direct listed Default subpages; deeper pages are reachable through
   the Subpages lists.
-- The required-pages seed commands in the README's install instructions
-  mirror the blueprints. Whenever a required page's slug, template, intended
-  status or the set of required pages itself changes in a blueprint, the
-  README commands MUST be updated in the same change. Check them in every
-  change that touches `site/blueprints/pages/*`.
+- **Adding a channel MUST follow the Projects pattern**:
+  1. item blueprint (`pages/<item>.yml`) extending `fields/entry-*`,
+     `fields/cover`, `fields/blocks` and `fields/files`;
+  2. channel blueprint (`pages/<channel>.yml`) with a forced slug, hero,
+     intro, files, the three status pagelists and the `seo: seo` tab;
+  3. shared pagelist (`fields/<channel>.yml`) with the matching `sortBy`;
+  4. `templates/<channel>.php` via `snippet('channel')` and
+     `templates/<item>.php` via `snippet('article')`;
+  5. a Dashboard pagelist in `site.yml` with `parent: page("<channel>")` and
+     a `subpageLabel` headline;
+  6. a seed command for the required channel page in the README.
+  Channel pages stay flat, entries are never nested below them, and the
+  `latest-entries` block needs no code change (the editor picks the source).
+- The required-pages seed commands in the README's install instructions mirror
+  the blueprints. Whenever a required page's slug, template, intended status or
+  the set of required pages itself changes in a blueprint, the README commands
+  MUST be updated in the same change. Check them in every change that touches
+  `site/blueprints/pages/*`. The commands are idempotent (`[ -f … ] ||`), so
+  re-running them never overwrites existing content.
 
 ### 7. Panel navigation
 
@@ -131,11 +151,10 @@ but new and edited blueprints MUST use the v6 format.
 - The site view `/panel/site` is titled **Dashboard** via the blueprint
   title in `site/blueprints/site.yml` and is the single site entry in the
   sidebar. Its first tab **Dashboard** holds the pages overview (the
-  `pages` pagelist field) plus one pagelist per content type: Blog posts,
-  Projects, References, Offices, Products. The **Navigation** (top bar and
-  bottom navigation), **Settings** (site title) and the SEO plugin tab
-  follow. The Navigation tab is admin-only: editors are read-only on the
-  site model (`site.update: false`).
+  `pages` pagelist field) plus the **Projects** pagelist. The **Navigation**
+  (top bar and bottom navigation), **Settings** (site title) and the SEO
+  plugin tab follow. The Navigation tab is admin-only: editors are read-only
+  on the site model (`site.update: false`).
 - The **main navigation has no editable field**: it follows the page tree.
   Listed top-level pages are the header items; their listed direct children
   with the `default` template form the dropdown. Ordering is the page sort
@@ -148,8 +167,8 @@ but new and edited blueprints MUST use the v6 format.
 - The pages overview's compact child count comes from the local
   `site/plugins/page-methods` page method `subpageInfo`. It counts published
   children and returns `(n)` or an empty string, so the info stays hidden
-  for pages without children. The content pagelist headlines on the
-  Dashboard use its sibling `subpageLabel`, which returns ` (n)` with the
+  for pages without children. The content pagelist headline on the
+  Dashboard uses its sibling `subpageLabel`, which returns ` (n)` with the
   separating space (or an empty string). Keep local page methods this small
   and Panel-info-only.
 - Page status drives both the menu and indexability: unlisted pages are
@@ -158,60 +177,66 @@ but new and edited blueprints MUST use the v6 format.
   not routable. Content pages MUST be created below the listed public
   top-level pages and set to **listed** to be indexable and appear in the
   menu. Utility pages belong in the top bar or bottom navigation.
-- The content pagelists set `parent: page("<slug>")` and a Dashboard-only
-  `label` built from `{{ page("<slug>").subpageLabel }}` in `site.yml`;
-  their shared definitions in `site/blueprints/fields/` stay context-free.
-  The parent slugs MUST match the required pages seeded via the README
-  commands. The Dashboard deliberately does not offer creating the required
-  pages — recovery is re-running the seed commands.
-- Channel pages (Blog, Projects, References, Offices, Products) keep
-  their own Panel view with the Drafts / In Review / Published lists. Each
-  pagelist header on the Dashboard links to its channel page, so both
-  places stay connected; adding an entry from a Dashboard list creates it
-  as a child of the channel page.
+- The Projects pagelist sets `parent: page("projects")` and a Dashboard-only
+  `label` built from `{{ page("projects").subpageLabel }}` in `site.yml`;
+  the shared definition in `site/blueprints/fields/projects.yml` stays
+  context-free. The parent slug MUST match the required page seeded via the
+  README commands. The Dashboard deliberately does not offer creating the
+  required pages — recovery is re-running the seed commands.
+- The Projects channel keeps its own Panel view with the Drafts / In Review /
+  Published lists (`?tab=projects`), next to the default **Content** tab
+  (`?tab=content`) with the hero and intro. The Dashboard pagelist header
+  links to it, so both places stay connected; adding an entry from the
+  Dashboard list creates it as a child of the Projects page.
 - The only entry beyond core is the DreamForm **Forms** entry. It uses the
   plugin's documented `Menu::forms()` helper inside the `panel.menu`
   closure in `site/config/config.php`; the helper resolves the page, the
   active state and the `accessForms` permission, and returns `null` for
   roles without access. Do not hand-write that entry. The `forms` page
   stays out of the Dashboard pages list (`blueprints.except`).
-- Required pages (Home, Blog, Error, Projects, References, Offices, Products)
-  are seeded with the bash commands in the README ("Create the required
-  pages") before the first Panel visit — locally and, identically, on the
-  server's first deployment via SSH. The commands are blueprint-coupled; see
-  the sync rule in section 6.
-- The five channel pages are seeded as **listed** (numbered folders
-  `1_blog`, `2_projects`, `3_references`, `4_offices`, `5_products`), so
-  they are indexable by default through the SEO plugin and included in
-  `listed()` collections. The `error` page stays unlisted (bare folder).
-  Renumbering or unlisting them requires updating the README seed commands
-  and the main navigation, which simply lists `listed()` top-level pages.
-- Deletion of the channel pages is locked for everyone
-  (`options.delete: false`): the Dashboard pagelists, the frontend channel
-  index and the blog's recent-posts block resolve them as parent, so
-  deleting one would break those lists. Creation rights stay admin-only via
-  the role map (`options.create`) as defense in depth; editors work within
-  the channels (create and edit entries). Role restrictions MUST use
-  native options, not custom hooks or custom dialogs.
-- In practice only one page with the `blog` template exists, and likewise
-  only one page per channel template (`projects`, `references`, `offices`,
-  `products`). Do not create additional pages with these templates.
+- Required pages (Home, Projects, Error) are seeded with the bash commands in
+  the README ("Create the required pages") before the first Panel visit —
+  locally and, identically, on the server's first deployment via SSH. The
+  commands are blueprint-coupled; see the sync rule in section 6.
+- The Projects channel page is seeded as **listed** (numbered folder
+  `1_projects`), so it is indexable by default through the SEO plugin and
+  included in `listed()` collections. The `error` page stays unlisted (bare
+  folder). Renumbering or unlisting it requires updating the README seed
+  commands and the main navigation, which simply lists `listed()` top-level
+  pages.
+- Deletion of the Projects page is locked for everyone (`options.delete: false`):
+  the Dashboard pagelist and the frontend channel index resolve it as parent,
+  so deleting it would break both. Creation rights stay admin-only via the
+  role map (`options.create`) as defense in depth; editors work within the
+  channel (create and edit entries). Role restrictions MUST use native
+  options, not custom hooks or custom dialogs.
+- In practice only one page with the `projects` template exists, and likewise
+  only one page per channel template added later. Do not create additional
+  pages with these templates.
 - If a content page is ever used as a Panel utility, it MUST use a reserved
   slug, be explicitly `Status: unlisted`, be locked with `options`, be
   neutralised on the frontend and be excluded from the pages cache.
 
+### 8. Multi-language
+
+Multi-language content is NOT part of this starter yet (see the
+**Internationalisation** roadmap item). Do not add ad-hoc language fields,
+hardcoded language switches or per-language templates in feature work; the
+language plumbing ships as its own opt-in change.
+
 ## Review checklist
 
-- [ ] no field defined more than once
+- [ ] no field defined more than once; channel items use `fields/entry-*`
 - [ ] no `sections:`, no presets, no deprecated field aliases
 - [ ] shared `fields/` blueprints contain no hardcoded page queries
 - [ ] blueprint ↔ template ↔ snippet coverage verified
 - [ ] interactive block types have a `data-block="<type>"` root and a matching `src/blocks/<type>.ts`
+- [ ] new channels follow the Projects pattern and stay flat
 - [ ] no custom Panel view controllers or menu renames; the Forms entry uses `Menu::forms()`
-- [ ] `site.yml` content pagelist parents match the seeded channel slugs
+- [ ] `site.yml` Projects pagelist parent matches the seeded `1_projects` slug
 - [ ] main navigation derives from `listed()` pages; no navigation field/plugin; top bar and bottom nav are structures
 - [ ] recursive `subpages` field rendered; channel blueprints have no subpages; header navigation stays at two levels
 - [ ] README documents that indexable content pages must be listed and below the public top-level pages
 - [ ] Panel `sortBy` equals frontend sort
-- [ ] README seed commands match the required-page blueprints
+- [ ] README seed commands match the required-page blueprints and stay idempotent
 - [ ] no content, accounts, runtime, license, media or vendor files committed
