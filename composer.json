@@ -1,11 +1,15 @@
 {
-	"name": "mandrasch/kirby-ddev-sidebar-starter",
-	"description": "Kirby CMS v6 starter with a sidebar Panel, blog, blocks builder, DDEV, Vite and Tailwind CSS",
+	"name": "mandrasch/kirby-ddev-vite-starter",
+	"description": "My opinionated starter template, with DDEV, Vite and full site caching",
 	"type": "project",
 	"keywords": [
 		"kirby",
 		"cms",
-		"composerkit"
+		"composerkit",
+		"ddev",
+		"vite",
+		"tailwindcss",
+		"starter"
 	],
 	"license": "MIT",
 	"authors": [

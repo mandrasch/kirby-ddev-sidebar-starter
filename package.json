@@ -1,5 +1,6 @@
 {
-  "name": "kirby-ddev-sidebar-starter",
+  "name": "kirby-ddev-vite-starter",
+  "description": "My opinionated starter template, with DDEV, Vite and full site caching",
   "private": true,
   "type": "module",
   "scripts": {

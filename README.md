@@ -2,17 +2,15 @@
 
 <div align="center">
 
-# Kirby CMS sidebar starter
+# Kirby DDEV Vite starter
 
-A Kirby CMS v6 starter based on the official [getkirby/composerkit](https://github.com/getkirby/composerkit). It adds a Panel dashboard that lists every content type, a blocks-based page builder, Vite + Tailwind CSS and a DDEV setup. It is inspired by other templates like [tobimori/kirby-baukasten](https://github.com/tobimori/kirby-baukasten) or [Astrowind](https://github.com/arthelokyo/astrowind/).
+My opinionated starter template, with DDEV, Vite and full site caching
 
-[**Explore the docs »**](#quick-start)
+A Kirby CMS v6 starter based on the official [getkirby/composerkit](https://github.com/getkirby/composerkit). It adds a Panel dashboard, a blocks-based page builder, a worked **Projects** channel, Vite + Tailwind CSS and a DDEV setup. Inspired by [tobimori/kirby-baukasten](https://github.com/tobimori/kirby-baukasten) and [Astrowind](https://github.com/arthelokyo/astrowind/).
 
-[Watch the walkthrough](https://www.youtube.com/watch?v=92V6R6lrelg) &middot; [Screenshots](#screenshots) &middot; [Roadmap](#roadmap) &middot; [Report Bug](https://github.com/mandrasch/kirby-ddev-sidebar-starter/issues)
+[**Explore the docs »**](#quick-start) &middot; [Screenshots](#screenshots) &middot; [Roadmap](#roadmap) &middot; [Report Bug](https://github.com/mandrasch/kirby-ddev-vite-starter/issues)
 
 🚧 Work in progress. Made by a developer who worked with Craft CMS before, beware: Kirby newbie! 🚧
-
-<a href="https://www.youtube.com/watch?v=92V6R6lrelg"><img src="walkthrough-preview.jpg" alt="Quick walkthrough (YouTube)" width="640"></a>
 
 </div>
 
@@ -77,8 +75,6 @@ A Kirby CMS v6 starter based on the official [getkirby/composerkit](https://gith
 
 ![Frontend: Home page](screenshot7-v3.png)
 
-Frontend demo: https://kirby-ddev-sidebar-starter.mandrasch.eu/
-
 ## Roadmap
 
 See [ROADMAP.md](ROADMAP.md) for the full list and the open design questions.
@@ -88,8 +84,8 @@ See [ROADMAP.md](ROADMAP.md) for the full list and the open design questions.
 ### 1. Install dependencies
 
 ```bash
-git clone git@github.com:mandrasch/kirby-ddev-sidebar-starter.git && \
-cd kirby-ddev-sidebar-starter && \
+git clone git@github.com:mandrasch/kirby-ddev-vite-starter.git && \
+cd kirby-ddev-vite-starter && \
 cp .env.local.example .env && \
 ddev start && \
 ddev composer install && \
@@ -131,7 +127,7 @@ ddev npm run dev
 
 - `ddev launch`
 
-This will open https://kirby-ddev-sidebar-starter.ddev.site in your browser. Have fun!
+This will open https://kirby-ddev-vite-starter.ddev.site in your browser. Have fun!
 
 ## Technical documentation
 
@@ -160,7 +156,7 @@ Clean install from the public repository in a throwaway folder. Run it from a sc
 ```bash
 DIR="kirby6-fresh-$(date +%Y%m%d-%H%M%S)" && \
 mkdir "$DIR" && cd "$DIR" && \
-git clone --depth 1 https://github.com/mandrasch/kirby-ddev-sidebar-starter.git . && \
+git clone --depth 1 https://github.com/mandrasch/kirby-ddev-vite-starter.git . && \
 cp .env.local.example .env && \
 mkdir -p data/storage/content/0_home && printf 'Title: Home\n\n----\n\nUuid: home\n' > data/storage/content/0_home/home.txt && \
 mkdir -p data/storage/content/1_blog && printf 'Title: Blog\n\n----\n\nUuid: blog\n' > data/storage/content/1_blog/blog.txt && \
@@ -530,8 +526,8 @@ the first admin, then remove it again — see
 ## How was this created
 
 ```bash
-mkdir kirby-ddev-sidebar-starter
-cd kirby-ddev-sidebar-starter/
+mkdir kirby-ddev-vite-starter
+cd kirby-ddev-vite-starter/
 ddev config --php-version=8.4 --omit-containers=db --webserver-type=apache-fpm
 ddev start
 ddev composer create-project getkirby/composerkit .

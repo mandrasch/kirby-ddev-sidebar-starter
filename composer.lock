@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "84a24cceb9c01e460256f1b66b3c56fb",
+    "content-hash": "8081ccc459135e2a724b74281d304327",
     "packages": [
         {
             "name": "arnoson/kirby-vite",
