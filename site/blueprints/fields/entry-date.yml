@@ -1,0 +1,5 @@
+# Shared entry field for channel items (project.yml is the worked example).
+# Defined once here so a second channel does not repeat the definition.
+type: date
+time: true
+default: now

@@ -1,18 +1,23 @@
 <?php
-$blog = page('blog');
+// Channel-agnostic "latest entries" block: the editor picks the source
+// page, the snippet lists its listed children by date. No template name
+// is hardcoded, so the same block works for Projects and any channel added
+// later. It renders nothing without a source, when the source is empty, or
+// when the block sits on the source page itself (the channel index already
+// lists its children below).
+$source = $block->source()->toPage();
 
-if (!$blog) {
+if (!$source || $source->is($page)) {
     return;
 }
 
 $limit = (int) $block->limit()->or(3)->value();
-$posts = $blog->children()
+$items = $source->children()
     ->listed()
-    ->filter(fn ($post) => $post->template()->name() === 'blog-post')
     ->sortBy('date', 'desc')
     ->limit(max(1, $limit));
 
-if ($posts->isEmpty()) {
+if ($items->isEmpty()) {
     return;
 }
 
@@ -36,15 +41,15 @@ $showAllLink = $block->showAllLink()->toBool();
     </div>
 
     <?php if ($showAllLink): ?>
-      <a href="<?= $blog->url() ?>" class="text-sm font-semibold text-body hover:text-ink">
-        View all posts →
+      <a href="<?= $source->url() ?>" class="text-sm font-semibold text-body hover:text-ink">
+        View all →
       </a>
     <?php endif ?>
   </div>
 
   <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-    <?php foreach ($posts as $post): ?>
-      <?php snippet('entry-card', ['item' => $post, 'showImage' => $showImages]) ?>
+    <?php foreach ($items as $item): ?>
+      <?php snippet('entry-card', ['item' => $item, 'showImage' => $showImages]) ?>
     <?php endforeach ?>
   </ul>
 </section>

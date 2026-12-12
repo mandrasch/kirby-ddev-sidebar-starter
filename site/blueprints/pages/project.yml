@@ -23,14 +23,13 @@ fields:
     extends: fields/cover
 
   date:
-    type: date
-    time: true
-    default: now
+    extends: fields/entry-date
 
   author:
-    type: userpicker
+    extends: fields/entry-author
 
-  tags: true
+  tags:
+    extends: fields/entry-tags
 
   files:
     extends: fields/files
