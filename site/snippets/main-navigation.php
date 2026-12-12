@@ -5,8 +5,8 @@
  *
  * Listed top-level pages (minus Home) are the main items. Their listed
  * direct children with the Default template form the dropdown; channel
- * entries (blog posts, projects, references, offices, products) use their
- * own templates and never appear there. The order follows the page sort
+ * entries (projects) use their own template and never appear there. The
+ * order follows the page sort
  * order: drag pages in the Dashboard pages list and the Subpages list.
  *
  * The header renders two levels. Deeper pages are linked from each page's

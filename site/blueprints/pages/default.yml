@@ -3,8 +3,8 @@ icon: 📝
 
 # Generic pages are creatable by admins and editors alike — the
 # default `options.create` (true for every role) applies. Only the
-# required pages (Home, Blog, Error) are locked on their own blueprints
-# and seeded via the README instead.
+# required pages (Home, Projects, Error) are locked on their own
+# blueprints and seeded via the README instead.
 
 fields:
   blocks:
@@ -15,8 +15,8 @@ fields:
 
   # Recursive subpages: every Default page can have children and
   # grandchildren. The field lists the current page's children and offers
-  # creating another Default page. Channel pages (Blog, Projects, …) keep
-  # their own blueprints and stay flat.
+  # creating another Default page. Channel pages (Projects) keep their own
+  # blueprint and stay flat.
   subpages:
     type: pagelist
     label: Subpages

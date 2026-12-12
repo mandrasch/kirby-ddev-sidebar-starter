@@ -1,7 +1,6 @@
-<?php // Item rendering shared by the blog post and channel item templates
-      // (project, reference, office, product): title, optional cover, date,
-      // author, tags and the blocks field, as defined in the matching page
-      // blueprints. ?>
+<?php // Item rendering shared by the channel item templates (project):
+      // title, optional cover, date, author, tags and the blocks field, as
+      // defined in the matching page blueprint. ?>
 
 <?php $cover = $page->cover()->toFile(); ?>
 

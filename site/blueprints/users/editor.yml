@@ -3,7 +3,7 @@ description: Writes and publishes content. No access to users, system or site se
 
 # Native role permissions (Kirby 6 categories). Page-level restrictions stay
 # on the blueprints themselves (options.create / options.delete), e.g. the
-# required Home and Blog pages are admin-only to create.
+# required Home and Projects pages are admin-only to create.
 permissions:
   access:
     account: true

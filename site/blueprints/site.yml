@@ -7,11 +7,11 @@ fields:
 
   # The dashboard's page overview: all top-level pages. Generic "Default"
   # pages are creatable here by admins and editors alike. The required
-  # Home, Blog, Error, Projects, References, Offices and Products pages
-  # are seeded with the bash commands from the README instead — recovery
-  # is re-running those commands, never the Panel. The DreamForm `forms`
-  # page is a Panel utility and stays out of this list; its own Forms
-  # menu entry opens it (see site/config/config.php).
+  # Home, Projects and Error pages are seeded with the bash commands from
+  # the README instead — recovery is re-running those commands, never the
+  # Panel. The DreamForm `forms` page is a Panel utility and stays out of
+  # this list; its own Forms menu entry opens it (see
+  # site/config/config.php).
   pages:
     type: pagelist
     label: Pages
@@ -25,38 +25,17 @@ fields:
       - default
     blueprints:
       except:
-        - blog-post
         - forms
 
-  # One pagelist per content type, each parented to its channel page.
-  # The shared field definitions live in site/blueprints/fields/ and stay
-  # context-free; the concrete parent query and the Dashboard-only headline
-  # with the published child count are set here. Sorting matches the
-  # frontend (date desc).
-  blogPosts:
-    extends: fields/blog-posts
-    parent: page("blog")
-    label: "Blog posts{{ page('blog').subpageLabel }}"
-
+  # The worked channel. The shared field definition lives in
+  # site/blueprints/fields/projects.yml and stays context-free; the
+  # concrete parent query and the Dashboard-only headline with the
+  # published child count are set here. Sorting matches the frontend
+  # (date desc).
   projects:
     extends: fields/projects
     parent: page("projects")
     label: "Projects{{ page('projects').subpageLabel }}"
-
-  references:
-    extends: fields/references
-    parent: page("references")
-    label: "References{{ page('references').subpageLabel }}"
-
-  offices:
-    extends: fields/offices
-    parent: page("offices")
-    label: "Offices{{ page('offices').subpageLabel }}"
-
-  products:
-    extends: fields/products
-    parent: page("products")
-    label: "Products{{ page('products').subpageLabel }}"
 
   # The main navigation has no editable field: it follows the page tree.
   # Listed top-level pages are the header items; their listed Default
@@ -148,26 +127,17 @@ fields:
 
 tabs:
   # The first tab of the site view (/panel/site, "Dashboard" in the
-  # sidebar). It combines the top-level page list with the five content
-  # pagelists, so every content type is reachable from one place. Each
-  # list header links to its channel page, whose own view keeps the
-  # Drafts / In Review / Published lists.
+  # sidebar). It combines the top-level page list with the Projects
+  # pagelist, so the worked channel is reachable from one place. The
+  # list header links to the Projects channel page, whose own view keeps
+  # the Drafts / In Review / Published lists. A single column needs no
+  # columns wrapper.
   dashboard:
     label: Dashboard
     icon: dashboard
-    columns:
-      main:
-        width: 2/3
-        fields:
-          - pages
-          - blogPosts
-      sidebar:
-        width: 1/3
-        fields:
-          - projects
-          - references
-          - offices
-          - products
+    fields:
+      - pages
+      - projects
   # The two editable utility navigations plus a hint that the main
   # navigation follows the page tree (admin-only — editors are read-only
   # on the site model, see site/blueprints/users/editor.yml).

@@ -1,4 +1,4 @@
-<?php // Shared entry card for channel index pages and the latest-posts block.
+<?php // Shared entry card for channel index pages and the latest-entries block.
       // Expects $item (a page) and optional $showImage / $headingLevel.
       // Renders an <li>, so it must be called inside a <ul>. ?>
 

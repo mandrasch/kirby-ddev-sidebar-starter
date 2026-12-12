@@ -1,13 +1,13 @@
 title: Projects
 icon: box
 
-# The Projects page is the channel that holds all project pages. Like the
-# Blog page it is a required page and is seeded with the bash commands in
-# the README ("Create the required pages") before the first Panel visit.
-# Deletion is locked for everyone: the site dashboard lists the projects as a
-# pagelist parented to this page (and the frontend renders them as
-# entries), so removing it would orphan that list. If it is ever lost,
-# re-run the seed commands — the slug is forced to `projects`.
+# The Projects page is the worked channel that holds all project pages.
+# It is a required page and is seeded with the bash commands in the README
+# ("Create the required pages") before the first Panel visit. Deletion is
+# locked for everyone: the site dashboard lists the projects as a pagelist
+# parented to this page (and the frontend renders them as entries), so
+# removing it would orphan that list. If it is ever lost, re-run the seed
+# commands — the slug is forced to `projects`.
 create:
   status: listed
   slug: projects
