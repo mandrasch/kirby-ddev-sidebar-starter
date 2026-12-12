@@ -14,6 +14,14 @@ A Kirby CMS v6 starter based on the official [getkirby/composerkit](https://gith
 
 </div>
 
+> **Looking for a battle-tested starting point?** This starter is a work in
+> progress. For production projects, refer to
+> [tobimori/kirby-baukasten](https://github.com/tobimori/kirby-baukasten) or
+> one of the official Kirby kits: [Demokit](https://github.com/getkirby/demokit),
+> [Starterkit](https://github.com/getkirby/starterkit),
+> [Composerkit](https://github.com/getkirby/composerkit) and
+> [Plainkit](https://github.com/getkirby/plainkit).
+
 <details>
 <summary>Table of Contents</summary>
 
