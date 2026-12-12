@@ -2,9 +2,11 @@
 
 <div align="center">
 
+🚧 Work in progress 🚧
+
 # Kirby DDEV Vite starter
 
-My opinionated starter template for Kirby v6, with DDEV, Vite and full site caching.
+My opinionated starter template for Kirby v6, DDEV, Vite and full site caching.
 
 Based on the official [getkirby/composerkit](https://github.com/getkirby/composerkit) and Inspired by [tobimori/kirby-baukasten](https://github.com/tobimori/kirby-baukasten) and [Astrowind](https://github.com/arthelokyo/astrowind/).
 
